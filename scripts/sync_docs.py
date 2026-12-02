@@ -47,10 +47,14 @@ PROTECTED_TOKENS = [
     "@opencode/client/effect",
     "@opencode/client/promise",
     "@opencode/client/solid",
+    "@opencode/client/service",
     "@opencode/client",
     "@opencode/plugin",
     "@opencode/schema",
     "@opencode/sdk",
+    "{ OpenCode }",
+    "{ OpenCode,",
+    "OpenCode.make",
     "OpenCodeClient",
     "OpenCodeEvent",
     "opencode:///api/",
@@ -80,7 +84,6 @@ def unmask_protected(text: str, mapping: dict[str, str]) -> str:
 
 
 def rewrite_doc_links(text: str, existing_slugs: set[str]) -> str:
-    # Rewrite explicit opencode.ai/docs links to raw redcode-docs markdown URLs.
     text = text.replace("https://opencode.ai/docs/llms.txt", f"{RAW_BASE}/llms.txt")
     text = text.replace("https://opencode.ai/docs/openapi.json", f"{RAW_BASE}/api.md")
 
@@ -99,7 +102,6 @@ def rewrite_doc_links(text: str, existing_slugs: set[str]) -> str:
     text = text.replace("https://opencode.ai/docs/", f"{RAW_BASE}/index.md")
     text = text.replace("https://opencode.ai/docs", f"{RAW_BASE}/index.md")
 
-    # Rewrite relative docs links like ](/config) or ](/cli/keybinds#leader)
     def replace_rel_link(match: re.Match[str]) -> str:
         raw_slug = match.group(1).strip("/")
         anchor = match.group(2) or ""
@@ -123,7 +125,6 @@ def rebrand_markdown(text: str, existing_slugs: set[str]) -> str:
     text, mapping = mask_protected(text)
     text = rewrite_doc_links(text, existing_slugs)
 
-    # Filesystem, DB, log, and config paths
     path_replacements = [
         ("~/.config/opencode/", "~/.config/redcode/"),
         ("~/.config/opencode", "~/.config/redcode"),
@@ -134,8 +135,10 @@ def rebrand_markdown(text: str, existing_slugs: set[str]) -> str:
         ("~/.local/state/opencode/", "~/.local/state/redcode/"),
         ("~/.local/state/opencode", "~/.local/state/redcode"),
         ("/Library/Application Support/opencode", "/Library/Application Support/redcode"),
+        ("%ProgramData%\\opencode", "%ProgramData%\\redcode"),
         ("/etc/opencode", "/etc/redcode"),
         ("ai.opencode.managed.plist", "ai.redcode.managed.plist"),
+        ("ai.opencode.managed", "ai.redcode.managed"),
         ("opencode.jsonc", "redcode.jsonc"),
         ("opencode.json", "redcode.json"),
         (".opencode/", ".redcode/"),
@@ -151,7 +154,6 @@ def rebrand_markdown(text: str, existing_slugs: set[str]) -> str:
     for old, new in path_replacements:
         text = text.replace(old, new)
 
-    # CLI commands and flags
     cli_verbs = (
         "run|serve|mcp|service|api|auth|upgrade|uninstall|mini|acp|pair|reload|models|session|plugin|"
         "debug|web|completion|attach|agent|stats|--version|-v|--help|-h|--standalone|--port"
@@ -166,9 +168,10 @@ def rebrand_markdown(text: str, existing_slugs: set[str]) -> str:
     text = text.replace("OPENCODE_SERVER_PASSWORD", "REDCODE_SERVER_PASSWORD")
     text = text.replace("OPENCODE_DB", "REDCODE_DB")
 
-    # Product branding
     text = text.replace("OpenCode", "Redcode")
     text = text.replace("Opencode", "Redcode")
+    text = text.replace("an Redcode", "a Redcode")
+    text = text.replace("An Redcode", "A Redcode")
     text = text.replace("https://redcode.ai/v1/docs/", "https://opencode.ai/v1/docs/")
 
     text = unmask_protected(text, mapping)
@@ -183,7 +186,6 @@ def sync(src_root: Path, out_root: Path) -> None:
         shutil.rmtree(docs_out)
     docs_out.mkdir(parents=True, exist_ok=True)
 
-    # Collect English MDX docs
     mdx_files: list[tuple[str, Path]] = []
     for path in sorted(content_dir.rglob("*.mdx")):
         rel = path.relative_to(content_dir)
@@ -206,7 +208,6 @@ def sync(src_root: Path, out_root: Path) -> None:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(converted, encoding="utf-8")
 
-        # Also mirror foo/index.md -> foo.md for clean link resolution
         if slug.endswith("/index"):
             alias_slug = slug[: -len("/index")]
             alias_path = docs_out / f"{alias_slug}.md"
@@ -215,7 +216,6 @@ def sync(src_root: Path, out_root: Path) -> None:
 
         llms_entries.append((title, f"{RAW_BASE}/{slug}.md"))
 
-    # Copy & adapt built-in API markdown reference
     if api_dir.is_dir():
         for md_path in sorted(api_dir.rglob("*.md")):
             rel = md_path.relative_to(api_dir)
