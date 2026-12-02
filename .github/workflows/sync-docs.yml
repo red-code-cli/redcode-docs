@@ -1,0 +1,51 @@
+name: sync-redcode-docs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sync_docs.py"
+      - ".github/workflows/sync-docs.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    name: Sync & Rebrand Redcode Docs
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Fetch upstream docs source (v2.4.3)
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 6 --retry-delay 5 \
+            -o src.tar.gz "https://codeload.github.com/anomalyco/opencode/tar.gz/refs/tags/v2.4.3"
+          mkdir -p upstream
+          tar -xzf src.tar.gz -C upstream --strip-components=1
+
+      - name: Generate Redcode docs
+        run: |
+          set -euo pipefail
+          python3 scripts/sync_docs.py upstream .
+          test -f docs/llms.txt
+          test -f docs/config.md
+          test -f docs/index.md
+          grep -q "redcode.json" docs/config.md
+          grep -q "@opencode/client" docs/build/client/index.md
+
+      - name: Commit generated docs
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "docs: sync and rebrand Redcode v2.4.3 docs [skip ci]"
+          git push
