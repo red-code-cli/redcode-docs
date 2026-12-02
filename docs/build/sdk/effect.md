@@ -90,7 +90,7 @@ hooks, transforms, tools, and the complete plugin context.
 Use `Redcode.layer()` when the embedded host should be an application service.
 
 ```ts
-import { Redcode } from "@opencode/sdk/effect"
+import { OpenCode } from "@opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {

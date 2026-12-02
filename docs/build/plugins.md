@@ -1,6 +1,6 @@
 ---
 title: "Building plugins"
-description: "Build an Redcode plugin: one package with a server part, a TUI part, a GUI part, or any combination."
+description: "Build a Redcode plugin: one package with a server part, a TUI part, a GUI part, or any combination."
 ---
 
 Plugins modify Redcode's behavior and add new features. A plugin is one package with a server part, a TUI part, a GUI

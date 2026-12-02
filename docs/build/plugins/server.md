@@ -1,6 +1,6 @@
 ---
 title: "Server"
-description: "Build the server part of an Redcode plugin: tools, hooks, integrations, commands, and agents."
+description: "Build the server part of a Redcode plugin: tools, hooks, integrations, commands, and agents."
 ---
 
 The server part of a plugin runs in the Redcode server. It modifies Redcode's behavior and adds features: tools,

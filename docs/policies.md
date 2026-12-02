@@ -276,7 +276,7 @@ configuration and the connected Console always outrank user and project files.
 | Authority   | Source                                                                                                         |
 | ----------- | -------------------------------------------------------------------------------------------------------------- |
 | 1 (highest) | macOS managed preferences (`/Library/Managed Preferences/ai.redcode.managed.plist`)                           |
-| 2           | System `redcode.json(c)` (`/Library/Application Support/redcode`, `/etc/redcode`, `%ProgramData%\opencode`) |
+| 2           | System `redcode.json(c)` (`/Library/Application Support/redcode`, `/etc/redcode`, `%ProgramData%\redcode`) |
 | 3           | Connected Redcode Console workspace                                                                           |
 | 4           | Global `~/.config/redcode/redcode.json(c)`                                                                   |
 | 5           | Direct `redcode.json(c)`; outer directories beat inner ones                                                   |

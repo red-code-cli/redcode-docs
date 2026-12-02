@@ -14,9 +14,9 @@ Put the policies in the system configuration file:
 | -------- | ----------------------------------------------------- |
 | macOS    | `/Library/Application Support/redcode/redcode.json` |
 | Linux    | `/etc/redcode/redcode.json`                         |
-| Windows  | `%ProgramData%\opencode\redcode.json`                |
+| Windows  | `%ProgramData%\redcode\redcode.json`                |
 
-On macOS, you can also deploy them with MDM as managed preferences for the `ai.opencode.managed` domain. See
+On macOS, you can also deploy them with MDM as managed preferences for the `ai.redcode.managed` domain. See
 [config locations](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/config.md#locations).
 
 ```jsonc title="/etc/redcode/redcode.json"

@@ -1,6 +1,6 @@
 ---
 title: "Members"
-description: "Invite people to an Redcode Console workspace, manage their roles, and remove them."
+description: "Invite people to a Redcode Console workspace, manage their roles, and remove them."
 ---
 
 Owners and admins manage people from **Settings › Members**. Open a member to see their usage and budget policies.

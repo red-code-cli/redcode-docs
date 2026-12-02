@@ -1,6 +1,6 @@
 ---
 title: "Building TUI plugins"
-description: "Build the TUI part of an Redcode plugin for the terminal UI using @opencode/plugin/tui."
+description: "Build the TUI part of a Redcode plugin for the terminal UI using @opencode/plugin/tui."
 ---
 
 TUI plugins extend the terminal UI with commands, routes, slots, Markdown renderers, notifications, and local state. A
@@ -19,7 +19,7 @@ export default Plugin.define({
 ```
 
 Import `@opencode/plugin/tui` directly. Redcode resolves this import at runtime, so local TUI plugins do not need an
-absolute path to an Redcode checkout.
+absolute path to a Redcode checkout.
 
 ## Context
 

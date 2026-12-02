@@ -3,7 +3,7 @@ title: "Harnesses"
 description: "Use Console and Go models from other coding agents and AI apps."
 ---
 
-Console works with coding agents other than Redcode. Point a harness at the Console gateway with an API key to use any
+Console works with coding agents other tha Redcode. Point a harness at the Console gateway with an API key to use any
 paid or Go model, and usage is billed to your workspace like any other request.
 
 | Harness                                       | Pay-as-you-go | Go        | MCP |

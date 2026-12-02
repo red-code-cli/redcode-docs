@@ -22,7 +22,7 @@ bun add @opencode/sdk
 release its router, Location services, fibers, and scoped plugin registrations:
 
 ```ts
-import { Redcode } from "@opencode/sdk"
+import { OpenCode } from "@opencode/sdk"
 
 await using opencode = await Redcode.create()
 const session = await opencode.sessions.create({
@@ -78,7 +78,7 @@ the embedded host starts:
 
 ```ts
 import { Plugin } from "@opencode/plugin"
-import { Redcode } from "@opencode/sdk"
+import { OpenCode } from "@opencode/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",

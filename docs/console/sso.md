@@ -1,6 +1,6 @@
 ---
 title: "SSO"
-description: "Sign in to an Redcode Console workspace through your identity provider with OIDC or SAML."
+description: "Sign in to a Redcode Console workspace through your identity provider with OIDC or SAML."
 ---
 
 Single sign-on (SSO) sends workspace members through your company's identity provider when they sign in. Owners

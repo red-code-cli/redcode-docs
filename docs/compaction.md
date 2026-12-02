@@ -1,6 +1,6 @@
 ---
 title: "Compaction"
-description: "Compaction summarizes older conversation, automatically or on request, so an Redcode session can keep going past the model's context limit."
+description: "Compaction summarizes older conversation, automatically or on request, so a Redcode session can keep going past the model's context limit."
 ---
 
 Compaction makes room in a long session by replacing older conversation with a

@@ -79,7 +79,7 @@ they target.
 
 ## Migrate the context
 
-The V2 context is both an Redcode client and the plugin API. Most operations are grouped by domain instead of
+The V2 context is both a Redcode client and the plugin API. Most operations are grouped by domain instead of
 living on a separate `client` property.
 
 | V1                                      | V2                                                                  |

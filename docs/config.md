@@ -34,7 +34,7 @@ Put managed, machine-wide settings in the system configuration directory:
 | -------- | --------------------------------------- |
 | macOS    | `/Library/Application Support/redcode` |
 | Linux    | `/etc/redcode`                         |
-| Windows  | `%ProgramData%\opencode`                |
+| Windows  | `%ProgramData%\redcode`                |
 
 The system directory works like the global directory. Besides
 `redcode.json(c)`, it loads `agents/`, `commands/`, `skills/`, and `plugins/`
@@ -49,7 +49,7 @@ for every user on the machine:
 ```
 
 On macOS, Redcode also reads managed preferences that MDM tools deploy for the
-`ai.opencode.managed` domain. A user-specific profile replaces the
+`ai.redcode.managed` domain. A user-specific profile replaces the
 machine-wide one:
 
 ```text

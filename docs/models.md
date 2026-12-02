@@ -74,7 +74,7 @@ redcode service set env OPENCODE_DISABLE_FREE_MODELS 1
 
 Free means an `redcode` or `opencode-go` model with no input price. These models disappear from the catalog and defaults;
 explicitly selecting one fails with `Model unavailable`. Signed out, the `redcode` provider is absent until you connect
-an Redcode Console account or set `OPENCODE_API_KEY`, which restores its paid models.
+a Redcode Console account or set `OPENCODE_API_KEY`, which restores its paid models.
 
 To block free models for everyone in an organization, use a policy instead. See [Enterprise](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/enterprise.md#block-free-models).
 

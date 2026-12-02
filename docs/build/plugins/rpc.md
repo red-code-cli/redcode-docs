@@ -176,14 +176,14 @@ Once the RPC is registered, it can be called over HTTP or from another plugin.
 
 ### HTTP
 
-Create an Redcode client, then use `client.rpc` to create a subclient for the
+Create a Redcode client, then use `client.rpc` to create a subclient for the
 RPC:
 
 ```ts
-import { Redcode } from "@opencode/client"
+import { OpenCode } from "@opencode/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
-const client = Redcode.make({
+const client = OpenCode.make({
   baseUrl: "http://localhost:4444",
 })
 
@@ -193,7 +193,7 @@ const result = await acme.search({ query: "hello" })
 
 ### Plugin
 
-Plugins already have an Redcode client. For example, a TUI plugin can create
+Plugins already have a Redcode client. For example, a TUI plugin can create
 the same RPC subclient from `context.client`:
 
 ```ts title="src/tui.ts"

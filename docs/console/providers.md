@@ -1,6 +1,6 @@
 ---
 title: "Console providers"
-description: "Connect your own model provider accounts to an Redcode Console workspace and choose which models members can use."
+description: "Connect your own model provider accounts to a Redcode Console workspace and choose which models members can use."
 ---
 
 Connect provider accounts you already pay for, such as Anthropic, OpenAI, or AWS Bedrock, and share their models

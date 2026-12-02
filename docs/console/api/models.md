@@ -26,7 +26,7 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
-Any workspace member can call it: from a browser session, an Redcode login, a [personal API key](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/api/index.md#personal-api-keys),
+Any workspace member can call it: from a browser session, a Redcode login, a [personal API key](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/api/index.md#personal-api-keys),
 or a [service account key](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/api/index.md#service-accounts) with **Models › Read**. It uses the same rules as the Redcode
 config Console generates, so the list matches what `/models` shows in Redcode. The response is never cached
 (`Cache-Control: private, no-store`).

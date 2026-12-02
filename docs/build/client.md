@@ -1,10 +1,10 @@
 ---
 title: "JavaScript"
-description: "Connect your application to an Redcode server with @opencode/client, the TypeScript client for the Redcode HTTP API."
+description: "Connect your application to a Redcode server with @opencode/client, the TypeScript client for the Redcode HTTP API."
 ---
 
 `@opencode/client` is the TypeScript client for the Redcode HTTP
-API. Use it when your application connects to an Redcode server over the
+API. Use it when your application connects to a Redcode server over the
 network. Its native types and methods are generated from the same contract as the
 [API reference](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md). Plugin RPC types come from imported RPC definitions.
 
@@ -19,9 +19,9 @@ bun add @opencode/client
 Create a client with the server URL, then call methods grouped by API resource:
 
 ```ts
-import { Redcode } from "@opencode/client"
+import { OpenCode } from "@opencode/client"
 
-const client = Redcode.make({
+const client = OpenCode.make({
   baseUrl: "http://localhost:4444",
 })
 
@@ -37,14 +37,14 @@ await client.session.prompt({
 
 ## Headers and requests
 
-Pass default authentication or application headers to `Redcode.make` with
+Pass default authentication or application headers to `OpenCode.make` with
 `headers`. You can also supply a custom `fetch` implementation. Each operation
 accepts request options as its final argument for an `AbortSignal` or
 per-request headers. Event subscriptions are the exception: they accept only
 subscriber-local cancellation and use the base client's headers.
 
 ```ts
-const client = Redcode.make({
+const client = OpenCode.make({
   baseUrl: "https://opencode.example.com",
   headers: {
     authorization: `Bearer ${process.env.OPENCODE_TOKEN}`,
@@ -91,7 +91,7 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 Import a plugin's shared contract and pass it to `client.rpc`:
 
 ```ts
-import { Redcode } from "@opencode/client"
+import { OpenCode } from "@opencode/client"
 import { Acme } from "opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
@@ -158,11 +158,11 @@ API from `@opencode/client/service`.
 - `Service.headers(endpoint)` creates the authentication headers for a client.
 
 ```ts
-import { Redcode } from "@opencode/client"
+import { OpenCode } from "@opencode/client"
 import { Service } from "@opencode/client/service"
 
 const endpoint = await Service.ensure()
-const client = Redcode.make({
+const client = OpenCode.make({
   baseUrl: endpoint.url,
   headers: Service.headers(endpoint),
 })

@@ -54,7 +54,7 @@ V2 reads existing system, global, and project configuration from the same locati
 ```text
 /Library/Application Support/redcode/redcode.json(c)
 /etc/redcode/redcode.json(c)
-%ProgramData%\opencode\redcode.json(c)
+%ProgramData%\redcode\redcode.json(c)
 /Library/Managed Preferences/<user>/ai.redcode.managed.plist
 /Library/Managed Preferences/ai.redcode.managed.plist
 ~/.config/redcode/redcode.json(c)

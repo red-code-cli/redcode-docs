@@ -1,6 +1,6 @@
 ---
 title: "GUI"
-description: "Build the GUI part of an Redcode plugin for Redcode Desktop with @opencode/plugin/gui."
+description: "Build the GUI part of a Redcode plugin for Redcode Desktop with @opencode/plugin/gui."
 ---
 
 A GUI plugin adds panels, commands, settings pages, and native integrations to Redcode Desktop with the GUI plugin SDK,
