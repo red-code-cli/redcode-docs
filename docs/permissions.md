@@ -119,7 +119,8 @@ currently use these actions and resources:
 | `question`           | `*`                                                                         |
 | `webfetch`           | Requested URL                                                               |
 | `websearch`          | Search query                                                                |
-| `generate_image` | Selected image model as `providerID/modelID`, plus `#variant` when set |
+| `download_image`     | Requested URL or search query                                               |
+| `generate_image`     | Selected image model as `providerID/modelID`, plus `#variant` when set     |
 | `external_directory` | Canonical external directory boundary, normally ending in `/*`              |
 | `<server>_<tool>`    | `*` for an MCP tool; both names keep letters, digits, `_` and `-`, and any other character becomes `_` |
 | `opencode_list_mcp_resources` | MCP server name                                                    |
@@ -144,21 +145,15 @@ For example, allow one skill and deny all other skills:
 
 ## Directories
 
-A path outside both the active Location and its non-root project worktree is
-checked against `external_directory` before its `read` or `edit` rules. The
-default policy allows `external_directory`, so external paths are not prompted
-unless you add a rule. To be asked before any access outside the project:
+A path outside the active Location, its non-root project worktree, and Redcode's
+isolated default workspace (`~/redcode-workspace` / `REDCODE_WORKSPACE_DIR`) is
+checked against `external_directory` before its `read`, `edit`, or `download_image`
+rules. Built-in agents default `external_directory` to `ask` (while allowing
+Redcode's internal `shell`/`tool-output`/`tmp`/`config`/`workspace` runtime folders),
+so agents work strictly inside your workspace unless outside access is required
+and approved.
 
-```jsonc
-{
-  "$schema": "https://opencode.ai/config.json",
-  "permissions": [
-    { "action": "external_directory", "resource": "*", "effect": "ask" },
-  ],
-}
-```
-
-Narrower rules after it can allow or deny specific directories:
+To pre-approve external paths in `redcode.jsonc`:
 
 ```jsonc
 {
@@ -167,6 +162,17 @@ Narrower rules after it can allow or deny specific directories:
     { "action": "external_directory", "resource": "~/projects/reference/*", "effect": "allow" },
     { "action": "read", "resource": "~/projects/reference/*", "effect": "allow" },
     { "action": "edit", "resource": "~/projects/reference/*", "effect": "deny" },
+  ],
+}
+```
+
+Or allow all external directories explicitly if you want unattended cross-repo access:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "external_directory", "resource": "*", "effect": "allow" },
   ],
 }
 ```

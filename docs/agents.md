@@ -346,3 +346,15 @@ color: "#ff6b6b"
 </Callout>
 
 Do not use legacy top-level fields such as `temperature`, `top_p`, `prompt`, `permission`, `tools`, `disable`, or `maxSteps` in new V2 agent configuration.
+
+## Built-in Agents
+
+Redcode includes **14 built-in agents** covering primary modes and specialist subagents:
+
+- **Primary Agents:**
+  - `build`: Default full-capability engineering agent inside the active workspace (`external_directory` defaults to `ask`).
+  - `plan`: Read/research-focused architecture & 5-phase planning mode.
+  - `chat`: Fast Q&A and public lookup mode restricted strictly to `websearch` (no local file, shell, or workspace mutation tools).
+- **Specialist Subagents:** `general`, `explore`, `architect`, `reviewer`, `debugger`, `tester`, `critic`, `swarm`, `strategist`, `tournament`, and `coordinator`.
+
+All built-in agents enforce workspace containment (`external_directory: ask`) unless explicitly approved, and internal built-in system prompts are protected from accidental runtime override or API leakage.

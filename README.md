@@ -1,9 +1,11 @@
 # Redcode Docs
 
-Documentation for **Redcode CLI** (`redcode`, default port `4444`, config at `~/.config/redcode/redcode.json(c)` and project `.redcode/`).
+Documentation for **Redcode CLI** (`redcode`, `v2.4.24`, default port `4444`, config at `~/.config/redcode/redcode.json(c)`, project `.redcode/`, default workspace `~/redcode-workspace` or `REDCODE_WORKSPACE_DIR`).
 
 - Agent index (`llms.txt`): https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/llms.txt
 - Redcode CLI repo: https://github.com/red-code-cli/redcodecli
+
+> **New in `v2.4.24`:** Dedicated default workspace (`~/redcode-workspace`) with strict `external_directory: ask` workspace containment, `download_image` (`/fetch-image`) multi-source fallback media downloader, autonomous on-demand invocation of skills/MCPs/plugins/verification gates (`smart_gate`, `spec_guard`, `equiv_check`), 14 built-in agents, 16 built-in skills, and 23 `/` composer workflows.
 
 ## Documentation Index
 

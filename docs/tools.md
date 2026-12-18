@@ -102,8 +102,8 @@ Use patch to rename src/old.ts to src/new.ts and update its exported name.
 Redcode exposes `patch` for supported GPT models; other models receive `edit`
 and `write` instead. Permission: `edit` with every affected path as a resource.
 
-Paths outside the active Location or its project worktree are also checked
-against `external_directory`, which is allowed by default. See
+Paths outside the active Location, its project worktree, or the default Redcode workspace (`~/redcode-workspace` / `REDCODE_WORKSPACE_DIR`) are checked
+against `external_directory`, which defaults to `ask` so Redcode stays inside your workspace unless outside access is strictly needed and approved. See
 [Permissions](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/permissions.md) for path normalization, rule order, and saved
 approvals. To make outside material
 available by name, configure [References](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/references.md).
@@ -159,6 +159,18 @@ Permission: `websearch` with the query as its resource. See [Web search](https:/
 for providers, selection, rate limits, and disabling the tool.
 
 ## Images
+
+### Image download
+
+`download_image` retrieves an external image and saves it cleanly inside your active workspace (default `assets/images/<slug>-<hash>.<ext>`). Pass a primary `url`, optional `fallbackUrls`, and/or a search `query`.
+
+```text
+Download the hero product photo using https://example.com/page or fallback search "minimalist desk workspace" into assets/images/hero.png.
+```
+
+If the primary URL fails or returns an HTML page instead of binary image bytes, `download_image` extracts OpenGraph/meta/page candidates and automatically cascades across **Wikimedia Commons**, **Openverse**, configured **`WebSearch`** integrations, and non-gated **Google Images** search (skipping any CAPTCHA or anti-bot gate immediately). Every downloaded file is verified by real magic-byte signatures (`PNG`, `JPEG`, `WebP`, `GIF`, `AVIF`, `BMP`, `ICO`, and script-free `SVG`) with strict SSRF private-IP, DNS-rebinding, and manual redirect checks.
+
+Permissions: `download_image` (with the URL or search query), `edit` on the workspace target path, and `external_directory` if saving outside the active workspace.
 
 ### Image generate
 
@@ -303,10 +315,18 @@ browser operations do not issue individual permission prompts.
 [MCP servers](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/mcp-servers.md) add tools whose names and inputs come from each
 connected server. Their permission action is `<server>_<tool>` with resource
 `*`. They are not a fixed part of the built-in catalog. By default, agents reach
-them through `execute` under the server's namespace; set `codemode: false` on a
+them through `execute` under the server's namespace (or discover them via `search(...)`); set `codemode: false` on a
 server to list its tools directly.
 
-[Skills](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/skills.md) add task instructions rather than new executable tools.
+[Skills](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/skills.md) add task instructions that agents proactively load via `skill` when relevant.
 [Attachments](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/attachments.md) put user-selected content into a prompt, while
 [References](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/references.md) provide named outside directories. These features
 complement tools without bypassing their permission checks.
+
+## Intelligence, Verification & Security Tools
+
+Redcode ships 28+ built-in engineering, verification, security, and orchestration tools ready without extra installs:
+
+- **Navigation & Semantics:** `repo_map` (PageRank symbol map), `lsp` (diagnostics, definition, references, hover, symbols), `ast_search` (structural `$VAR` / `$$$ARGS` queries & outlines), `codebase_search` (BM25 identifier-aware search), `dep_graph` (`blast_radius`, `cycles`, `hubs`), `repo_pack`, `refactor`, `memory`.
+- **History, Data & Verification Gates:** `git_intel` (`hotspots`, `churn`, `diff_audit`, `bisect_run`), `db_intel` (read-only schema & SQL queries), `smart_gate` (incremental blast-radius typecheck + impacted test runner, `/gate`), `spec_guard` (stateful invariant prover + concurrency race checker + minimal counterexample shrinker, `/spec`), `equiv_check` (differential equivalence oracle against git `HEAD` or baseline file, `/equiv`), `test_mutate`, `perf_bench`, `causal_trace`, `semantic_diff`, `verify_claims`.
+- **Security & Multi-Agent Runtime:** `secret_scan` (`secrets` + live OSV `audit`), `taint_trace` (source-to-sink dataflow audit), `fuzz_probe` (adversarial property fuzzing), `blackboard` (Swarm coordination & file leases), `workflow_graph` (`/graph`), `handoff` (`/handoff`), `agent_eval` (`/eval`), `context_guard` (`/condense`), `structured_contract`, `sdk_bridge`.

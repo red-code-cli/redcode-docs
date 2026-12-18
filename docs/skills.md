@@ -244,3 +244,13 @@ If a skill is missing or loads the wrong content:
 4. Check `opencode/autoinvoke` and the selected agent's `skill` permissions.
 5. Look for a later source that defines the same ID.
 6. For HTTP catalogs, verify `index.json`, same-origin file paths, and a changed `version`.
+
+## Built-in Skills & Autonomous Use
+
+Redcode ships **16 built-in skills** that agents proactively inspect and load autonomously via the `skill` tool whenever the task matches—no manual prompting required:
+
+- **Engineering & Review:** `init`, `code-review`, `security-review`, `simplify`, `debug`, `verify`, `run`, `ship`, `batch`
+- **Design & Media:** `frontend-design`, `dataviz`
+- **Documents & Knowledge:** `file-reading`, `pdf-reading`, `consolidate-memory`, `deep-research`, `skill-creator`
+
+Custom skills placed in `~/.config/redcode/skills/` or `.redcode/skills/` are advertised alongside built-in skills and loaded on demand in the exact same way.

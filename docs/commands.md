@@ -259,3 +259,13 @@ Review only the staged changes: !`git diff --cached`
 ```
 
 Saving this file updates `/review` without restarting Redcode.
+
+## Built-in Workflows
+
+Redcode includes **23** built-in `/` composer commands ready out of the box:
+
+- **Core Coding & Planning:** `/init`, `/review`, `/architect`, `/debug`, `/test`, `/security`
+- **Verification Gates & Proofs:** `/gate` (`smart_gate` incremental blast-radius check), `/spec` (`spec_guard` stateful invariant prover), `/equiv` (`equiv_check` differential baseline comparison)
+- **Media:** `/fetch-image` (`download_image` multi-source verified workspace downloader)
+- **Deep Audit, Analysis & Performance:** `/critic`, `/perf`, `/pentest`, `/fuzz`, `/trace`
+- **Multi-Agent & SDK Workflows:** `/swarm`, `/issue`, `/compete`, `/tot`, `/graph`, `/eval`, `/condense`, `/handoff`

@@ -170,3 +170,5 @@ TUI-only plugins are configured separately and remain active when connected to a
 <Card title="Build a plugin" href="/build/plugins">
   Create plugins that add tools, hooks, integrations, commands, agents, and other behavior.
 </Card>
+
+When enabled plugins register new tools, skills, or Code Mode helpers, Redcode agents discover and invoke them autonomously on demand when the task calls for them, while honoring configured permissions and workspace boundaries.

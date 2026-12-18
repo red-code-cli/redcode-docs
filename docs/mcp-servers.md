@@ -565,3 +565,11 @@ Disconnecting a server in `/mcps` does not change configuration. Edit configurat
   },
 }
 ```
+
+## Built-in Presets & Autonomous Invocation
+
+Redcode ships 6 pre-configured MCP presets (`disabled: true` by default so startup stays instant until you enable what you want in config or **Settings → MCPs**):
+
+`context7`, `sequential-thinking`, `memory-graph`, `playwright`, `repomix`, `dbhub`.
+
+Once any MCP server is enabled and connected, Redcode agents autonomously discover its tools via Code Mode (`search(...)` inside `execute` and `tools.<server>`), direct tool calls (when `codemode: false`), and `list_mcp_resources` / `read_mcp_resource` whenever external docs, repositories, browser sessions, or databases match the task.
