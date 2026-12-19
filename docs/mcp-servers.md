@@ -573,3 +573,11 @@ Redcode ships 6 pre-configured MCP presets (`disabled: true` by default so start
 `context7`, `sequential-thinking`, `memory-graph`, `playwright`, `repomix`, `dbhub`.
 
 Once any MCP server is enabled and connected, Redcode agents autonomously discover its tools via Code Mode (`search(...)` inside `execute` and `tools.<server>`), direct tool calls (when `codemode: false`), and `list_mcp_resources` / `read_mcp_resource` whenever external docs, repositories, browser sessions, or databases match the task.
+
+## MCP Skills (`io.modelcontextprotocol/skills`)
+
+RedCode supports the experimental MCP Skills extension (`io.modelcontextprotocol/skills`) exposed by compatible MCP servers:
+
+- **Discovery:** RedCode queries `skills/list` to discover available skills; invalid entries are logged and skipped without reading files.
+- **Direct lookup:** Individual skills can also be fetched by their `SKILL.md` URI using `skills/get`.
+- **Integrity verification:** When reading `SKILL.md` or supporting files, RedCode verifies the file's size, digest, and `SKILL.md` frontmatter against the server's listing entry before exposing it to the model.

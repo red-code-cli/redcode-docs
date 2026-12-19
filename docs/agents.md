@@ -49,10 +49,11 @@ Redcode discovers project `.redcode` directories from the current directory to t
 
 ### Markdown
 
-Frontmatter accepts the same fields as an `agents` configuration entry. The Markdown body becomes the agent's `system` prompt:
+Frontmatter accepts the same fields as an `agents` configuration entry, plus an optional `name` field that overrides the filename-derived agent ID. The Markdown body becomes the agent's `system` prompt:
 
 ```md title=".redcode/agents/explainer.md"
 ---
+name: explainer
 description: Explains code without changing it
 mode: subagent
 ---

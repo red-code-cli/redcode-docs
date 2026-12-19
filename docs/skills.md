@@ -137,7 +137,7 @@ Prepare the changelog, version bump, tag, and release notes.
 | ------------------------------ | ----------------------------------------------------------------- |
 | `name`                         | Display name; defaults to the path-derived ID                     |
 | `description`                  | Summary used to show the skill to the model                       |
-| `metadata.redcode/autoinvoke` | Set to `false` to omit the skill from the model's available list  |
+| `metadata.opencode/autoinvoke` | Set to `false` to omit the skill from the model's available list  |
 | `disable-model-invocation`     | Set to `true` for the same effect as `opencode/autoinvoke: false` |
 
 All frontmatter is optional at runtime. Add a clear `description` when the model should discover the skill; skills without one are not advertised.
@@ -254,3 +254,13 @@ Redcode ships **16 built-in skills** that agents proactively inspect and load au
 - **Documents & Knowledge:** `file-reading`, `pdf-reading`, `consolidate-memory`, `deep-research`, `skill-creator`
 
 Custom skills placed in `~/.config/redcode/skills/` or `.redcode/skills/` are advertised alongside built-in skills and loaded on demand in the exact same way.
+
+## MCP Skills (`io.modelcontextprotocol/skills`)
+
+RedCode supports the experimental MCP Skills extension (`io.modelcontextprotocol/skills`). When a connected MCP server advertises skills:
+
+- RedCode lists available skills via `skills/list` (invalid entries are logged and skipped without reading files).
+- Individual skills can be resolved via `skills/get` by their `SKILL.md` URI.
+- Every fetched file (`SKILL.md` and referenced files) is verified for size, digest, and (for `SKILL.md`) matching frontmatter before loading into context.
+
+Because this extension is beta in the MCP specification, details may evolve alongside the protocol.

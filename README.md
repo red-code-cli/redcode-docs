@@ -1,11 +1,27 @@
 # Redcode Docs
 
-Documentation for **Redcode CLI** (`redcode`, `v2.4.24`, default port `4444`, config at `~/.config/redcode/redcode.json(c)`, project `.redcode/`, default workspace `~/redcode-workspace` or `REDCODE_WORKSPACE_DIR`).
+Documentation for **Redcode CLI** (`redcode`, `v2.5.0`, default port `4444`, config at `~/.config/redcode/redcode.json(c)`, project `.redcode/`, default workspace `~/redcode-workspace` or `REDCODE_WORKSPACE_DIR`).
 
 - Agent index (`llms.txt`): https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/llms.txt
 - Redcode CLI repo: https://github.com/red-code-cli/redcodecli
+- Latest release: https://github.com/red-code-cli/redcodecli/releases/latest
 
-> **New in `v2.4.24`:** Dedicated default workspace (`~/redcode-workspace`) with strict `external_directory: ask` workspace containment, `download_image` (`/fetch-image`) multi-source fallback media downloader, autonomous on-demand invocation of skills/MCPs/plugins/verification gates (`smart_gate`, `spec_guard`, `equiv_check`), 14 built-in agents, 16 built-in skills, and 23 `/` composer workflows.
+## 30-Second Quickstart: Install → First Prompt (Linux ARM64)
+
+```bash
+BASE="https://github.com/red-code-cli/redcodecli/releases/latest/download"
+curl -fsSL -o SHA256SUMS "$BASE/SHA256SUMS"
+curl -fsSL -o redcode-linux-arm64.tar.gz "$BASE/redcode-linux-arm64.tar.gz"
+sha256sum -c SHA256SUMS --ignore-missing
+mkdir -p "$HOME/.redcode/bin"
+tar -xzf redcode-linux-arm64.tar.gz -C "$HOME/.redcode/bin" redcode
+chmod +x "$HOME/.redcode/bin/redcode"
+export PATH="$HOME/.redcode/bin:$PATH"
+redcode --version
+redcode run "Summarize the files in this folder"
+```
+
+> **Updated in `v2.5.0`:** `/update` and `redcode upgrade` check `red-code-cli/redcodecli` GitHub Releases with `SHA256SUMS` verification, Question tool concurrent settlement + Hindi/Unicode input hardening, per-file locking across `write`/`edit`/`patch`/`refactor`/`test_mutate`/`download_image`, serialized `blackboard` file leases, and synced documentation (agent `name` frontmatter, consistent `metadata.opencode/autoinvoke`, accurate Code Mode namespaces, and experimental MCP Skills `io.modelcontextprotocol/skills`).
 
 ## Documentation Index
 

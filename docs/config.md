@@ -3,7 +3,7 @@ title: "Config"
 description: "Configure Redcode in redcode.json or redcode.jsonc, and see where config files live, how they take precedence, and how to substitute variables."
 ---
 
-Create `redcode.jsonc` in your project to configure Redcode. Add the schema for editor validation, then set only the options you need.
+Create `redcode.jsonc` in your project to configure Redcode. Add the schema for editor validation (`https://opencode.ai/config.json` is kept intentionally for JSON schema compatibility), then set only the options you need.
 
 ```jsonc title="redcode.jsonc"
 {

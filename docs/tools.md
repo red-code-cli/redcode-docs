@@ -273,7 +273,7 @@ Rename this session to "Timeout cleanup", then move it to the new worktree.
 
 ### Worktrees
 
-The `redcode` namespace manages worktrees for the session's project:
+The `opencode` Code Mode namespace manages worktrees for the session's project:
 
 - `worktree_create` creates a worktree from a `name` and returns its
   `directory`. The project's worktree configuration selects the destination and
