@@ -5,14 +5,48 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import shutil
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = ROOT / "docs"
 OUT_DIR = ROOT / "site"
+SITE_URL = "https://redcode-docs.netlify.app"
+REPO_URL = "https://github.com/red-code-cli/redcodecli"
+DOCS_REPO_URL = "https://github.com/red-code-cli/redcode-docs"
+REDCODE_VERSION = "2.5.1"
+BUILD_DATE = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+GSC_VERIFICATION = os.environ.get("GSC_VERIFICATION", "").strip()
 RAW_PREFIX = "https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/"
+
+FAVICON_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#101114"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#ff4655" stroke-width="3"/>
+  <text x="32" y="41" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="26" font-weight="800" fill="#ff4655">RC</text>
+</svg>
+'''
+
+CORE_LLMS_FULL = [
+    "docs/index.md",
+    "docs/quickstart.md",
+    "docs/platforms.md",
+    "docs/workspaces.md",
+    "docs/agents.md",
+    "docs/tools.md",
+    "docs/skills.md",
+    "docs/commands.md",
+    "docs/config.md",
+    "docs/providers.md",
+    "docs/websearch.md",
+    "docs/cli/index.md",
+    "docs/cli/commands.md",
+    "docs/cli/tui.md",
+    "docs/cli/web.md",
+    "docs/troubleshooting.md",
+]
 
 ALERT_LABELS = {
     "NOTE": ("Note", "note"),
@@ -535,6 +569,12 @@ a:hover { text-decoration: underline; }
   color: var(--accent); background: var(--accent-soft); font-weight: 600;
 }
 .content { padding: 32px 44px 72px; max-width: 860px; width: 100%; }
+.breadcrumb {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--muted); margin-bottom: 12px;
+}
+.breadcrumb a { color: var(--muted); }
+.breadcrumb a:hover { color: var(--text); }
 .content h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 10px; letter-spacing: -0.02em; }
 .page-desc { color: var(--muted); font-size: 1.02rem; margin: 0 0 24px; }
 .content h2 {
@@ -753,38 +793,161 @@ def build() -> None:
         toc_block = f'<aside class="toc"><div class="toc-title">On this page</div>{toc_html}</aside>' if toc else '<aside class="toc"></aside>'
         edit_url = f"https://github.com/red-code-cli/redcode-docs/blob/main/{rel}"
 
+        canonical = f"{SITE_URL}{url}"
+        meta_desc = (desc or snippet).strip()
+        gsc_meta = (
+            f'\n  <meta name="google-site-verification" content="{html.escape(GSC_VERIFICATION, quote=True)}">'
+            if GSC_VERIFICATION
+            else ""
+        )
+        if url == "/":
+            ld_data = {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebSite",
+                        "name": "RedCode Docs",
+                        "url": f"{SITE_URL}/",
+                        "description": "Official documentation for RedCode CLI on Linux ARM64 (glibc and musl).",
+                        "inLanguage": "en",
+                    },
+                    {
+                        "@type": "SoftwareApplication",
+                        "name": "RedCode CLI",
+                        "applicationCategory": "DeveloperApplication",
+                        "operatingSystem": "Linux ARM64 (glibc, musl)",
+                        "softwareVersion": REDCODE_VERSION,
+                        "url": f"{SITE_URL}/",
+                        "downloadUrl": f"{REPO_URL}/releases/latest",
+                        "codeRepository": REPO_URL,
+                        "author": {"@type": "Person", "name": "Roshan Hacker"},
+                        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "What is RedCode CLI?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "RedCode CLI is a terminal and web coding agent for Linux ARM64 (glibc and musl) with Chat, Plan, and Build modes, 16 built-in skills, 23 slash workflows, and verified standalone releases."
+                                },
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How do I install RedCode CLI on Linux ARM64?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Download redcode-linux-arm64.tar.gz (or redcode-linux-arm64-musl.tar.gz on Alpine with libstdc++) and SHA256SUMS from red-code-cli/redcodecli GitHub Releases, verify with sha256sum -c SHA256SUMS --ignore-missing, extract to ~/.redcode/bin, and add it to PATH."
+                                },
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How do I update RedCode CLI?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Run /update inside the TUI or redcode upgrade from the shell. The updater fetches matching Linux ARM64 releases from red-code-cli/redcodecli, verifies SHA256SUMS, and replaces the binary atomically."
+                                },
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What is the default agent and Web UI port in RedCode CLI?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The default primary agent is Chat (websearch-only for safety; switch to Plan or Build for code inspection and edits). The default Web UI port is 4444 and the default workspace is ~/redcode-workspace."
+                                },
+                            },
+                        ],
+                    },
+                ],
+            }
+            breadcrumb_html = ""
+        else:
+            ld_data = {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "TechArticle",
+                        "headline": title,
+                        "description": meta_desc,
+                        "url": canonical,
+                        "dateModified": BUILD_DATE,
+                        "inLanguage": "en",
+                        "mainEntityOfPage": canonical,
+                        "isPartOf": {"@type": "WebSite", "name": "RedCode Docs", "url": f"{SITE_URL}/"},
+                        "author": {"@type": "Person", "name": "Roshan Hacker"},
+                        "publisher": {"@type": "Organization", "name": "RedCode", "url": f"{SITE_URL}/"},
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            {"@type": "ListItem", "position": 1, "name": "Docs", "item": f"{SITE_URL}/"},
+                            {"@type": "ListItem", "position": 2, "name": group, "item": canonical},
+                            {"@type": "ListItem", "position": 3, "name": title, "item": canonical},
+                        ],
+                    },
+                ],
+            }
+            breadcrumb_html = (
+                f'<nav class="breadcrumb" aria-label="Breadcrumb">'
+                f'<a href="/">Docs</a><span>/</span><span>{html.escape(group)}</span>'
+                f'<span>/</span><span>{html.escape(title)}</span></nav>'
+            )
+        ld_json = json.dumps(ld_data, ensure_ascii=False).replace("</", r"<\/")
+        full_title = "RedCode Docs — Official RedCode CLI Documentation" if url == "/" else f"{title} · RedCode Docs"
+
         page = f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(title)} · RedCode Docs</title>
-  <meta name="description" content="{html.escape(desc or snippet, quote=True)}">
+  <title>{html.escape(full_title)}</title>
+  <meta name="description" content="{html.escape(meta_desc, quote=True)}">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#101114">{gsc_meta}
+  <link rel="canonical" href="{html.escape(canonical, quote=True)}">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="text/plain" title="LLMs Index" href="/llms.txt">
+  <meta property="og:type" content="{"website" if url == "/" else "article"}">
+  <meta property="og:site_name" content="RedCode Docs">
+  <meta property="og:title" content="{html.escape(full_title, quote=True)}">
+  <meta property="og:description" content="{html.escape(meta_desc, quote=True)}">
+  <meta property="og:url" content="{html.escape(canonical, quote=True)}">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{html.escape(full_title, quote=True)}">
+  <meta name="twitter:description" content="{html.escape(meta_desc, quote=True)}">
   <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">{ld_json}</script>
 </head>
 <body>
   <header class="topbar">
     <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation">Menu</button>
     <a class="brand" href="/"><span class="brand-mark">RC</span>RedCode Docs</a>
-    <span class="version-pill">v2.5.1</span>
+    <span class="version-pill">v{REDCODE_VERSION}</span>
     <div class="search-wrap">
       <input class="search-input" id="search-input" type="search" placeholder="Search docs (Ctrl+K)" autocomplete="off" aria-label="Search documentation">
       <div class="search-results" id="search-results"></div>
     </div>
     <a class="top-link" href="/llms.txt">llms.txt</a>
-    <a class="top-link" href="https://github.com/red-code-cli/redcodecli/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
-    <a class="top-link" href="https://github.com/red-code-cli/redcode-docs" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="top-link" href="{REPO_URL}/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+    <a class="top-link" href="{DOCS_REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
     <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
   </header>
   <div class="layout">
     <nav class="sidebar" id="sidebar" aria-label="Documentation navigation">{render_sidebar(rel)}</nav>
     <main class="content">
-      {head_html}
-      {desc_html}
-      {html_body}
+      <article>
+        {breadcrumb_html}
+        {head_html}
+        {desc_html}
+        {html_body}
+      </article>
       <footer class="page-footer">
-        <span>RedCode CLI documentation</span>
-        <a href="{edit_url}" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
+        <span>RedCode CLI documentation · v{REDCODE_VERSION}</span>
+        <span><a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <a href="{edit_url}" target="_blank" rel="noopener noreferrer">View source</a></span>
       </footer>
     </main>
     {toc_block}
@@ -802,6 +965,74 @@ def build() -> None:
         encoding="utf-8",
     )
 
+    # SEO / AEO / GEO static assets
+    (OUT_DIR / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
+    (OUT_DIR / "site.webmanifest").write_text(
+        json.dumps(
+            {
+                "name": "RedCode Docs",
+                "short_name": "RedCode",
+                "description": "Official documentation for RedCode CLI on Linux ARM64.",
+                "start_url": "/",
+                "display": "standalone",
+                "background_color": "#101114",
+                "theme_color": "#ff4655",
+                "icons": [{"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml"}],
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    sitemap_urls = []
+    for _group, _label, rel in ordered:
+        url = rel_to_url(rel)
+        prio = "1.0" if url == "/" else ("0.9" if rel in CORE_LLMS_FULL else "0.7")
+        sitemap_urls.append(
+            f"  <url>\n"
+            f"    <loc>{html.escape(SITE_URL + url)}</loc>\n"
+            f"    <lastmod>{BUILD_DATE}</lastmod>\n"
+            f"    <changefreq>weekly</changefreq>\n"
+            f"    <priority>{prio}</priority>\n"
+            f"  </url>"
+        )
+    (OUT_DIR / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(sitemap_urls)
+        + "\n</urlset>\n",
+        encoding="utf-8",
+    )
+
+    (OUT_DIR / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\n"
+        "User-agent: Googlebot\nAllow: /\n\n"
+        "User-agent: Bingbot\nAllow: /\n\n"
+        "User-agent: GPTBot\nAllow: /\n\n"
+        "User-agent: OAI-SearchBot\nAllow: /\n\n"
+        "User-agent: ClaudeBot\nAllow: /\n\n"
+        "User-agent: PerplexityBot\nAllow: /\n\n"
+        "User-agent: Google-Extended\nAllow: /\n\n"
+        f"Sitemap: {SITE_URL}/sitemap.xml\n"
+        f"Host: {SITE_URL}\n",
+        encoding="utf-8",
+    )
+
+    full_parts = [
+        f"# RedCode CLI — Full Core Documentation (v{REDCODE_VERSION})",
+        f"> Canonical site: {SITE_URL}/",
+        f"> GitHub releases: {REPO_URL}/releases/latest",
+        f"> Schemas: {SITE_URL}/schema/config.json | {SITE_URL}/schema/cli.json | {SITE_URL}/schema/desktop-theme.json",
+        "",
+    ]
+    for rel in CORE_LLMS_FULL:
+        fp = ROOT / rel
+        if fp.exists():
+            full_parts.append(f"\n---\n## Source: {SITE_URL}{rel_to_url(rel)} ({rel})\n")
+            full_parts.append(fp.read_text(encoding="utf-8").strip())
+    (OUT_DIR / "llms-full.txt").write_text("\n".join(full_parts) + "\n", encoding="utf-8")
+
     # Custom 404 page
     (OUT_DIR / "404.html").write_text(
         """<!doctype html>
@@ -810,6 +1041,8 @@ def build() -> None:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Not Found · RedCode Docs</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>

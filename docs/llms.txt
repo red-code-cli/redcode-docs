@@ -2,6 +2,12 @@
 
 > Official documentation for using, configuring, and extending RedCode CLI (`redcode`, v2.5.1, Linux ARM64 glibc/musl, default port `4444`, default primary agent `chat`, default workspace `~/redcode-workspace`, config at `~/.config/redcode/redcode.json(c)` and `.redcode/`, database at `~/.local/share/redcode/redcode.db`).
 
+- Website: https://redcode-docs.netlify.app/
+- Full core corpus (`llms-full.txt`): https://redcode-docs.netlify.app/llms-full.txt
+- Sitemap: https://redcode-docs.netlify.app/sitemap.xml
+- Releases: https://github.com/red-code-cli/redcodecli/releases/latest
+- JSON Schemas: https://redcode-docs.netlify.app/schema/config.json | https://redcode-docs.netlify.app/schema/cli.json | https://redcode-docs.netlify.app/schema/desktop-theme.json
+
 ## Getting Started
 
 - [Introduction](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/index.md)
