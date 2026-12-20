@@ -19,7 +19,7 @@ REPO_URL = "https://github.com/red-code-cli/redcodecli"
 DOCS_REPO_URL = "https://github.com/red-code-cli/redcode-docs"
 REDCODE_VERSION = "2.5.1"
 BUILD_DATE = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-GSC_VERIFICATION = os.environ.get("GSC_VERIFICATION", "").strip()
+GSC_VERIFICATION = os.environ.get("GSC_VERIFICATION", "7DSAh1mScvsPquHmPYGdvwdsNh6ZRRWQO06CZdfEyMU").strip()
 RAW_PREFIX = "https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/"
 
 FAVICON_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
@@ -740,6 +740,8 @@ def build() -> None:
     shutil.copytree(DOCS_DIR, OUT_DIR / "docs")
     if (ROOT / "schema").exists():
         shutil.copytree(ROOT / "schema", OUT_DIR / "schema")
+    if (ROOT / "static").exists():
+        shutil.copytree(ROOT / "static", OUT_DIR, dirs_exist_ok=True)
 
     # Collect known pages in nav order + any ungrouped fallback
     nav_lookup: dict[str, tuple[str, str]] = {}
