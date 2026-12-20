@@ -1,6 +1,6 @@
 ---
 title: "Compaction"
-description: "Compaction summarizes older conversation, automatically or on request, so a Redcode session can keep going past the model's context limit."
+description: "Compaction summarizes older conversation, automatically or on request, so a RedCode session can keep going past the model's context limit."
 ---
 
 Compaction makes room in a long session by replacing older conversation with a
@@ -8,7 +8,7 @@ summary, so the session can keep going past the model's context limit.
 
 ## How it works
 
-When a session approaches the model's context limit, Redcode summarizes the
+When a session approaches the model's context limit, RedCode summarizes the
 entire current conversation. It also keeps the most recent conversation, about
 15,000 tokens by default, beside the summary so exact recent details remain
 available.
@@ -68,7 +68,7 @@ redcode api post /api/session/ses_example/compact --data '{"id":"msg_compact_onc
 
 ## Settings
 
-Add `compaction` to any [Redcode configuration file](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/config.md):
+Add `compaction` to any [RedCode configuration file](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/config.md):
 
 ```jsonc title="redcode.jsonc"
 {
@@ -107,7 +107,7 @@ Add `compaction` to any [Redcode configuration file](https://raw.githubuserconte
 ### Window
 
 The window is the model's input limit (`limit.input`), capped at its context limit (`limit.context`). A model with
-only one of the two uses that one. A model with neither has no automatic compaction; Redcode compacts once when the
+only one of the two uses that one. A model with neither has no automatic compaction; RedCode compacts once when the
 provider rejects a request as too long.
 
 Limit overrides in config replace one field at a time. When the catalog sets both limits, raising only
@@ -129,7 +129,7 @@ Limit overrides in config replace one field at a time. When the catalog sets bot
 
 ## Model
 
-By default Redcode writes the summary itself, using the session's model. Set
+By default RedCode writes the summary itself, using the session's model. Set
 `agents.compaction.model` to use another model for summaries:
 
 ```jsonc title="redcode.jsonc"
@@ -141,11 +141,11 @@ By default Redcode writes the summary itself, using the session's model. Set
 }
 ```
 
-If that model cannot be resolved, Redcode falls back to the session's model.
+If that model cannot be resolved, RedCode falls back to the session's model.
 
 ## Background compaction
 
-Redcode writes the summary ahead of time, while the session keeps going, and swaps it in when compaction is due.
+RedCode writes the summary ahead of time, while the session keeps going, and swaps it in when compaction is due.
 Automatic compaction then doesn't pause the session to write one:
 
 ```text
@@ -196,9 +196,9 @@ provider or model with `settings.compaction`:
 ```
 
 A model setting overrides the provider setting. `native` uses the provider's
-compaction; `summary` uses Redcode's own.
+compaction; `summary` uses RedCode's own.
 
-With native compaction, Redcode sends the conversation to the provider's
+With native compaction, RedCode sends the conversation to the provider's
 compaction endpoint. The provider returns an opaque, encrypted item that stands
 in for the older conversation. Your recent messages and attachments, up to
 `keep.tokens`, are kept alongside it:
@@ -213,7 +213,7 @@ after    [ encrypted checkpoint + recent user messages ]
 | Support | OpenAI Responses models. Support varies by deployment and model. |
 | Threshold | Same `auto` and `buffer` settings as summary compaction. Manual requests work too. |
 | Portability | An encrypted checkpoint only works with the same provider and model. If you switch models, the session continues from the original conversation instead. |
-| Too long | If the provider rejects a compaction as too long, Redcode retries it with a smaller request. It does not switch to a summary. |
+| Too long | If the provider rejects a compaction as too long, RedCode retries it with a smaller request. It does not switch to a summary. |
 
 ## Summaries
 
@@ -242,7 +242,7 @@ session's baseline; see [Instructions](https://raw.githubusercontent.com/red-cod
 | --- | --- |
 | Model | Summary compaction honors `agents.compaction.model`; otherwise it uses the session's model. Native compaction always uses the session's model. |
 | History | Compaction needs older conversation to replace. It cannot create room when a request is mostly fixed instructions and tool schemas. |
-| Size | If the conversation to compact is itself too long, Redcode sends a shortened text version and may leave out the oldest exchanges. |
+| Size | If the conversation to compact is itself too long, RedCode sends a shortened text version and may leave out the oldest exchanges. |
 | Recovery | A request rejected as too long is compacted and retried once. A second rejection is returned as an error. |
 | Storage | Earlier messages remain stored even when they are no longer sent to the model. |
 

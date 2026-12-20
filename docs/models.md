@@ -9,7 +9,7 @@ Choose a model for the current session with `/models`:
 /models
 ```
 
-Redcode lists models from [models.dev](https://models.dev), provider integrations, and your configuration. The selector
+RedCode lists models from [models.dev](https://models.dev), provider integrations, and your configuration. The selector
 only shows enabled models whose provider is available in the current project. Connect providers in
 [Providers](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/providers.md).
 
@@ -49,7 +49,7 @@ Set `model` in `redcode.json` or `redcode.jsonc` to choose the default for new w
 }
 ```
 
-The configured model becomes the catalog default when it is enabled and its provider is available. Otherwise, Redcode
+The configured model becomes the catalog default when it is enabled and its provider is available. Otherwise, RedCode
 falls back to the newest available supported model.
 
 - A model already selected for a session takes precedence over the configured default.
@@ -60,7 +60,7 @@ See [Config](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/do
 
 ## Free models
 
-Set `OPENCODE_DISABLE_FREE_MODELS=1` (or `true`) on the server process to hide [free Redcode models](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/models.md#free-models):
+Set `OPENCODE_DISABLE_FREE_MODELS=1` (or `true`) on the server process to hide [free RedCode models](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/models.md#free-models):
 
 ```bash
 OPENCODE_DISABLE_FREE_MODELS=1 redcode serve
@@ -74,7 +74,7 @@ redcode service set env OPENCODE_DISABLE_FREE_MODELS 1
 
 Free means an `redcode` or `opencode-go` model with no input price. These models disappear from the catalog and defaults;
 explicitly selecting one fails with `Model unavailable`. Signed out, the `redcode` provider is absent until you connect
-a Redcode Console account or set `OPENCODE_API_KEY`, which restores its paid models.
+a RedCode Console account or set `OPENCODE_API_KEY`, which restores its paid models.
 
 To block free models for everyone in an organization, use a policy instead. See [Enterprise](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/enterprise.md#block-free-models).
 
@@ -127,7 +127,7 @@ Define new variants, or replace catalog variants with the same ID, in the model'
 Each variant can contain `settings`, `headers`, and `body`. Its values are applied after provider and model values.
 
 To replace a model's reasoning variants, describe its reasoning controls in `capabilities.reasoning`, using the
-[models.dev](https://models.dev) v2 shape. Redcode builds the variants for the model's package from them:
+[models.dev](https://models.dev) v2 shape. RedCode builds the variants for the model's package from them:
 
 ```jsonc title="redcode.jsonc"
 {
@@ -192,7 +192,7 @@ Provider and model entries can customize requests with `settings`, `headers`, an
 | `headers`  | Additional HTTP request headers.                                 |
 | `body`     | Provider-specific request body fields.                            |
 
-Redcode applies provider values first, model values second, and the selected variant last.
+RedCode applies provider values first, model values second, and the selected variant last.
 
 - Nested `settings` and `body` objects are merged.
 - Later arrays and scalar values replace earlier values.
@@ -231,13 +231,13 @@ Use `modelID` to give an API model a friendlier catalog ID:
 ```
 
 Here, `openai/coding-default` is the selectable reference and `gpt-6.1-sol` is sent to the provider. For a model that is not
-already in the catalog, Redcode assumes:
+already in the catalog, RedCode assumes:
 
 - JSON tool support, text and image input, and text output. No freeform tool input unless `capabilities.freeform` lists the format.
 - A 200,000-token context limit and 32,000-token output limit.
 - An unspecified input limit.
 
-Redcode recognizes `text`, `regex`, and `lark`. Other format names from models.dev are ignored without dropping the model or its tools. If a proxy in front of a catalog model rejects freeform tools, set `capabilities.freeform` to `[]` on that model.
+RedCode recognizes `text`, `regex`, and `lark`. Other format names from models.dev are ignored without dropping the model or its tools. If a proxy in front of a catalog model rejects freeform tools, set `capabilities.freeform` to `[]` on that model.
 
 These are fallback assumptions, not detected capabilities. Set accurate `capabilities` and `limit` values when known;
 explicit values replace the fallbacks. Automatic compaction uses `limit.input` capped at `limit.context`; see
@@ -278,14 +278,14 @@ For an OpenAI-compatible model that streams reasoning in a custom assistant-mess
 }
 ```
 
-Redcode recognizes `reasoning`, `reasoning_content`, and `reasoning_text`, and also accepts another provider-specific
+RedCode recognizes `reasoning`, `reasoning_content`, and `reasoning_text`, and also accepts another provider-specific
 string. It reads streamed reasoning from that field and restores the field when sending prior assistant messages back to
 the model. See [Compatibility](#compatibility) for the related `requireReasoning` field.
 
 ## Prompt caching
 
-Redcode places prompt-cache breakpoints automatically on routes that are known to need them, such as Anthropic. When
-Claude models are served through an OpenAI-compatible proxy such as LiteLLM, Redcode cannot tell that they need
+RedCode places prompt-cache breakpoints automatically on routes that are known to need them, such as Anthropic. When
+Claude models are served through an OpenAI-compatible proxy such as LiteLLM, RedCode cannot tell that they need
 Anthropic-style `cache_control` breakpoints. Set `compatibility.cacheFormat` on those Claude models:
 
 ```jsonc title="redcode.jsonc"
@@ -309,7 +309,7 @@ Anthropic-style `cache_control` breakpoints. Set `compatibility.cacheFormat` on 
 }
 ```
 
-Redcode then marks the last tool definition, the system prompt, and the latest message with
+RedCode then marks the last tool definition, the system prompt, and the latest message with
 `cache_control: { "type": "ephemeral" }`, which uses the endpoint's default five-minute cache lifetime. Use `"alibaba"`
 for Alibaba Model Studio models, which accept the same markers but ignore them on tool definitions. Set
 `compatibility.cacheFormat` on the provider instead when every model it serves accepts the same format. See
@@ -317,7 +317,7 @@ for Alibaba Model Studio models, which accept the same markers but ignore them o
 
 ### Cache lifetime
 
-Redcode doesn't send a cache lifetime by default, so each provider uses its own default, such as five minutes on
+RedCode doesn't send a cache lifetime by default, so each provider uses its own default, such as five minutes on
 Anthropic. Set `settings.cache.ttl` on a provider or model to request a different one. A model setting overrides the
 provider setting.
 
@@ -334,7 +334,7 @@ provider setting.
 }
 ```
 
-`ttl` takes a number and a unit: `ms`, `s`, `m`, `h` or `d`, such as `"5m"`, `"1h"` or `"24h"`. Redcode sends it as
+`ttl` takes a number and a unit: `ms`, `s`, `m`, `h` or `d`, such as `"5m"`, `"1h"` or `"24h"`. RedCode sends it as
 given, so use a value the provider accepts:
 
 | API | Where the lifetime goes |
@@ -370,7 +370,7 @@ takes effect when that API reads it. Other fields are ignored.
 ```
 
 Provider `compatibility` applies to every model of that provider. A model's own `compatibility` overrides it field by
-field: Redcode starts from the values [models.dev](https://models.dev) publishes for the model's API (`reasoningField`,
+field: RedCode starts from the values [models.dev](https://models.dev) publishes for the model's API (`reasoningField`,
 `maxTokensField`, and `mediaInput`, and `supportsEffortUpdates` and `supportsSystemUpdates` when models.dev marks the
 API as supporting them), then applies the model's configuration. Unset fields keep the provider package's built-in
 default or detection. `supportsThinkingBlockBinding`, `supportsEffortUpdates` and `supportsSystemUpdates` are
@@ -393,7 +393,7 @@ model-only.
 
 ## Local
 
-Redcode automatically discovers models from Ollama, LM Studio, and vLLM at their default local addresses. You can also
+RedCode automatically discovers models from Ollama, LM Studio, and vLLM at their default local addresses. You can also
 configure any OpenAI-compatible server manually.
 
 ```text
@@ -413,7 +413,7 @@ With Ollama listening at `http://127.0.0.1:11434`, select a discovered model wit
 }
 ```
 
-Redcode refreshes the inventory in the background and reads context, vision, and tool-use capabilities from Ollama.
+RedCode refreshes the inventory in the background and reads context, vision, and tool-use capabilities from Ollama.
 Embedding-only models are excluded.
 
 For another host or port, set Ollama's OpenAI-compatible URL. Discovery still uses the native Ollama API at the same
@@ -447,7 +447,7 @@ provider ID:
 }
 ```
 
-Redcode refreshes the inventory in the background and reads context, vision, and tool-use capabilities from LM Studio.
+RedCode refreshes the inventory in the background and reads context, vision, and tool-use capabilities from LM Studio.
 Embedding models are excluded.
 
 For another host or port, set the OpenAI-compatible URL. Models are still discovered automatically:
@@ -479,7 +479,7 @@ With vLLM listening at `http://127.0.0.1:8000`, select a discovered model with t
 }
 ```
 
-Redcode checks `/health`, refreshes `/v1/models` in the background, uses the reported `max_model_len` as the context
+RedCode checks `/health`, refreshes `/v1/models` in the background, uses the reported `max_model_len` as the context
 limit, and includes only model cards owned by `vllm`.
 
 Discovered models advertise text input and output, but not vision or tools. vLLM enables tool calling with server flags
@@ -539,7 +539,7 @@ For another OpenAI-compatible server, define its provider package, endpoint, and
 }
 ```
 
-Use the server's real model name, limits, input and output types, and tool support. Redcode cannot detect whether the
+Use the server's real model name, limits, input and output types, and tool support. RedCode cannot detect whether the
 custom-model fallback values are accurate. If the endpoint requires a key, add `apiKey` to `settings` with an environment
 substitution such as `"apiKey": "{env:LOCAL_API_KEY}"`; do not commit secrets.
 

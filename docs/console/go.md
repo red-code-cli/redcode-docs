@@ -3,7 +3,7 @@ title: "Go"
 description: "Reliable access to open coding models with three plans, for one person or a whole team."
 ---
 
-Redcode Go gives you reliable access to popular open coding models, with three monthly plans:
+RedCode Go gives you reliable access to popular open coding models, with three monthly plans:
 
 | Plan         | Price                                  | Included usage                                                             |
 | ------------ | -------------------------------------- | -------------------------------------------------------------------------- |
@@ -11,14 +11,14 @@ Redcode Go gives you reliable access to popular open coding models, with three m
 | **Go Plus**  | **$40/month**                          | Higher usage limits across the models below                                |
 | **Go Teams** | **$20/member/month**, 2-member minimum | Every member gets their own limits, $5/month higher than Go on every model |
 
-Go works like any other provider in Redcode. You subscribe to Redcode Go and get your API key. It's **completely optional** and you don't need it to use Redcode.
+Go works like any other provider in RedCode. You subscribe to RedCode Go and get your API key. It's **completely optional** and you don't need it to use RedCode.
 
 The service is designed primarily for international users and provides stable global access.
 
 ## How it works
 
-1. Sign in to the [Redcode Console](https://opencode.ai/console), subscribe to Go, Go Plus, or Go Teams, add your billing details, and copy your API key.
-2. Run `/connect` in the TUI, select **Redcode Go**, and paste your API key.
+1. Sign in to the [RedCode Console](https://opencode.ai/console), subscribe to Go, Go Plus, or Go Teams, add your billing details, and copy your API key.
+2. Run `/connect` in the TUI, select **RedCode Go**, and paste your API key.
 
    ```text
    /connect
@@ -30,13 +30,12 @@ The service is designed primarily for international users and provides stable gl
    /models
    ```
 
-<Callout>
-  Go and Go Plus cover the member who subscribes and the workspace's API keys. Other members you invite use free models
-  or the workspace balance. Either can upgrade to Go Teams at any time, with the unused part of the month's allowance
-  credited. Go Teams covers every member of the workspace at $20 per member per month, with a 2-member minimum
-  ($40/month). The second seat covers the next member who joins at no extra charge; after that, a member who joins
-  mid-period is charged $20 and gets a full monthly allowance. Service accounts are not covered by Go Teams.
-</Callout>
+> [!NOTE]
+> Go and Go Plus cover the member who subscribes and the workspace's API keys. Other members you invite use free models
+> or the workspace balance. Either can upgrade to Go Teams at any time, with the unused part of the month's allowance
+> credited. Go Teams covers every member of the workspace at $20 per member per month, with a 2-member minimum
+> ($40/month). The second seat covers the next member who joins at no extra charge; after that, a member who joins
+> mid-period is charged $20 and gets a full monthly allowance. Service accounts are not covered by Go Teams.
 
 See the [current list of models](https://opencode.ai/console/go#models). It may change as we test and add new ones.
 
@@ -69,7 +68,7 @@ the payment method when you subscribe, or later in **Manage subscription**. This
 
 ## Where can I use it?
 
-Redcode Go is designed for [Redcode](https://opencode.ai) and other coding agents
+RedCode Go is designed for [RedCode](https://opencode.ai) and other coding agents
 that produce similar types of requests. Traffic is monitored for abuse that
 degrades the experience for other users.
 
@@ -88,19 +87,19 @@ See [Harnesses](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main
 
 ### Validated clients
 
-Besides Redcode, the following clients have been validated to work properly
-with Redcode Go, although we do not guarantee that they will continue to work in the future.
+Besides RedCode, the following clients have been validated to work properly
+with RedCode Go, although we do not guarantee that they will continue to work in the future.
 
 | Client            | Session support                                                                                                                                                                                                                             |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hermes**        | Update to **v0.21.6 or later**, which sends the header on main and auxiliary Redcode requests ([PR #101864](https://github.com/NousResearch/hermes-agent/pull/101864)).                                                                    |
+| **Hermes**        | Update to **v0.21.6 or later**, which sends the header on main and auxiliary RedCode requests ([PR #101864](https://github.com/NousResearch/hermes-agent/pull/101864)).                                                                    |
 | **Claude Code**   | Go recognizes its native session header. No custom-header wrapper is needed.                                                                                                                                                                |
 | **Codex**         | Go recognizes its native session header. Some versions and proxy setups still omit it; preserve the session header when forwarding requests.                                                                                                |
 | **ZCode**         | Go recognizes its native session header. Our [request for `x-opencode-session`](https://github.com/zai-org/feedback/issues/492) remains open, but it is no longer necessary to send that specific header.                                   |
-| **Pi**            | Current builds send session information for Redcode. Update older installations.                                                                                                                                                           |
+| **Pi**            | Current builds send session information for RedCode. Update older installations.                                                                                                                                                           |
 | **jcode**         | Update to **v0.81.6 or later**, which includes the [session-header fix](https://github.com/1jehuang/jcode/issues/1167).                                                                                                                     |
 | **OpenClaw**      | Current builds send `x-opencode-session` on Go requests. Browser sign-in needs **2026.11.7 or later**.                                                                                                                                      |
-| **Kilo Code CLI** | Builds containing [PR #13752](https://github.com/Kilo-Org/kilocode/pull/13752) restore Redcode session headers. This fix covers the CLI, not the VS Code extension. See [issue #13723](https://github.com/Kilo-Org/kilocode/issues/13723). |
+| **Kilo Code CLI** | Builds containing [PR #13752](https://github.com/Kilo-Org/kilocode/pull/13752) restore RedCode session headers. This fix covers the CLI, not the VS Code extension. See [issue #13723](https://github.com/Kilo-Org/kilocode/issues/13723). |
 | **MiMo Code**     | Update to **v0.1.16 or later**, which sends `x-opencode-session` on Go requests ([PR #2655](https://github.com/XiaomiMiMo/MiMo-Code/pull/2655)).                                                                                            |
 
 ### Known problematic clients
@@ -148,7 +147,8 @@ typical Go usage patterns. Actual usage varies.
 
 You can track your current usage in the [console](https://opencode.ai/console), or with the [usage endpoint](#usage).
 
-<Callout type="tip">If you reach the usage limit, you can continue using the free models.</Callout>
+> [!TIP]
+> If you reach the usage limit, you can continue using the free models.
 
 Usage limits may change as we learn from early usage and feedback.
 
@@ -179,7 +179,7 @@ You can also access Go models through the API at `https://opencode.ai/inference/
 text model also works through the other APIs, which Console translates. See
 [Base URLs](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/index.md#base-urls) for the full set.
 
-These AI SDK packages are for applications calling Go directly. To use Go in Redcode, connect with `/connect` and set
+These AI SDK packages are for applications calling Go directly. To use Go in RedCode, connect with `/connect` and set
 the [model](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/models.md) using the format `opencode-go/<model-id>`:
 
 ```jsonc title="redcode.jsonc"
@@ -350,7 +350,8 @@ Open models have gotten really good. They now reach performance close to proprie
 
 However, getting reliable, low latency access to them can be difficult. Providers vary in quality and availability.
 
-<Callout type="tip">We tested a select group of models and providers that work well with Redcode.</Callout>
+> [!TIP]
+> We tested a select group of models and providers that work well with RedCode.
 
 To fix this, we did a couple of things:
 
@@ -363,9 +364,9 @@ Teams to cover your whole team.
 
 ## Goals
 
-We created Redcode Go to:
+We created RedCode Go to:
 
 1. Make AI coding **accessible** to more people with a low cost subscription.
 2. Provide **reliable** access to the best open coding models.
 3. Curate models that are **tested and benchmarked** for coding agent use.
-4. Have **no lock-in** by allowing you to use any other provider with Redcode as well.
+4. Have **no lock-in** by allowing you to use any other provider with RedCode as well.

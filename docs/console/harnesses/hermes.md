@@ -3,13 +3,12 @@ title: "Hermes"
 description: "Use Console and Go models from Hermes Agent."
 ---
 
-[Hermes Agent](https://hermes-agent.nousresearch.com) includes Redcode providers for pay-as-you-go and Go. It picks the
-right API for each paid or Go model. Free-tier chat models require Redcode and return HTTP `403` from Hermes.
+[Hermes Agent](https://hermes-agent.nousresearch.com) includes RedCode providers for pay-as-you-go and Go. It picks the
+right API for each paid or Go model. Free-tier chat models require RedCode and return HTTP `403` from Hermes.
 
-<Callout>
-  The [Console CLI](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/index.md#console-cli) sets up Hermes with one command, including the workspace's policies,
-  MCP servers, skills and instructions. Run `npx @opencode/console setup hermes`. The steps below set it up by hand.
-</Callout>
+> [!NOTE]
+> The [Console CLI](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/index.md#console-cli) sets up Hermes with one command, including the workspace's policies,
+> MCP servers, skills and instructions. Run `npx @opencode/console setup hermes`. The steps below set it up by hand.
 
 | Provider       | Plan          | Key variable           |
 | -------------- | ------------- | ---------------------- |
@@ -18,7 +17,7 @@ right API for each paid or Go model. Free-tier chat models require Redcode and r
 
 ## Configure
 
-Run the model setup and select **Redcode Zen** for pay-as-you-go or **Redcode Go** for Go.
+Run the model setup and select **RedCode Zen** for pay-as-you-go or **RedCode Go** for Go.
 
 ```bash
 hermes model
@@ -33,7 +32,8 @@ model:
   default: kimi-k3
 ```
 
-<Callout>Go requires a session ID on every request. Hermes v0.21.6 and later send it automatically.</Callout>
+> [!NOTE]
+> Go requires a session ID on every request. Hermes v0.21.6 and later send it automatically.
 
 ## Models
 

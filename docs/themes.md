@@ -1,6 +1,6 @@
 ---
 title: "Themes"
-description: "Create custom Redcode terminal themes as JSON files, with light and dark modes, hues, state colors, and tokens."
+description: "Create custom RedCode terminal themes as JSON files, with light and dark modes, hues, state colors, and tokens."
 ---
 
 Choose a theme from the terminal UI by pressing `Ctrl+P`, selecting **Open settings**, and opening **Theme**. You can also
@@ -37,7 +37,7 @@ Use `system` to follow your terminal's appearance, or lock the theme to one mode
 | `dark`   | Always uses the dark theme.                   |
 | `light`  | Always uses the light theme.                  |
 
-If a custom theme provides only one mode, Redcode uses that mode when the other is requested.
+If a custom theme provides only one mode, RedCode uses that mode when the other is requested.
 
 ## Built-ins
 
@@ -59,7 +59,7 @@ Available themes include:
 - `one-dark`, `redcode`, `opencode-classic`, `orng`, `lucent-orng`, `osaka-jade`, `palenight`, `rosepine`
 - `solarized`, `synthwave84`, `tokyonight`, `vercel`, `vesper`, `zenburn`
 
-The `system` theme is available when Redcode can read your terminal palette.
+The `system` theme is available when RedCode can read your terminal palette.
 
 ## Files
 
@@ -89,13 +89,13 @@ theme name.
 | Global  | `~/.config/redcode/themes/`               |
 | Project | `.redcode/themes/` in the project tree    |
 
-Redcode reads `.json` files only. A theme closer to the current directory replaces a global or parent theme with the
+RedCode reads `.json` files only. A theme closer to the current directory replaces a global or parent theme with the
 same name.
 
 ## Format
 
 Every V2 theme declares one complete `base` token tree and at least one `light` or `dark` hue palette.
-Modes inherit only from that file's base; they do not inherit from the built-in Redcode theme or from each other. Use
+Modes inherit only from that file's base; they do not inherit from the built-in RedCode theme or from each other. Use
 the theme tool to generate a complete base before customizing it.
 
 The examples below show only the sections relevant to each concept; they are not complete theme files.

@@ -1,170 +1,122 @@
 ---
-title: "Web"
-description: "Run Redcode in the browser."
+title: "Web UI"
+description: "Run RedCode in the browser on default port 4444, pair with one-time links, and authenticate standalone servers."
 ---
 
-Redcode ships with a web UI that is served from the same server that powers the
-TUI. It's available by default and password-protected.
+RedCode ships with a browser-based Web UI served from the same server that powers the Terminal UI. It is enabled by default and password-protected.
 
 ## Access
 
 ```bash
-$ redcode pair
-
-  Open a link to connect. Links work once and expire in 5 minutes.
-
-  http://127.0.0.1:49374/auth/connect/...
-
-  █▀▀▀▀▀█ ...
+redcode pair
 ```
 
-Opening a link in a browser signs it in with a session cookie and loads the web
-UI. Scanning the QR code from the Redcode app, or pasting the link into its
-server address field, connects the app the same way. Sessions last 30 days;
-changing the server password signs every session out.
+Example output structure:
+
+```text
+Open a link to connect. Links work once and expire in 5 minutes.
+
+http://127.0.0.1:4444/auth/connect/...
+```
+
+Opening the link in a browser signs it in with a session cookie and loads the Web UI. Sessions last 30 days; changing the server password signs out existing sessions.
 
 ### Over SSH
 
-When the server listens only on localhost, forward its port from your machine
-and open the printed link locally:
+When the server listens only on localhost, forward port `4444` from your machine and open the printed link locally:
 
 ```bash
-$ ssh -L 49374:127.0.0.1:49374 my-server
+ssh -L 4444:127.0.0.1:4444 my-server
 ```
 
-By default the server listens only on localhost. Its port depends on the
-platform:
-
-| Platform              | Default port |
-| --------------------- | ------------ |
-| macOS, Linux, and WSL | 49374        |
-| Windows               | 28894        |
-
-Windows reserves ports from 49152 up, and WSL mirrored networking reserves
-another block below that. Print the current address with
-`redcode service status`:
+RedCode defaults to port **`4444`** across all release channels so it does not collide with an upstream OpenCode server. Print the active address with:
 
 ```bash
-$ redcode service status
-http://127.0.0.1:49374
+redcode service status
 ```
-
-You can change this config with the `redcode service` command.
 
 ### Remote access
 
-To connect from anywhere, pair through an [OpenTunnel](https://github.com/anomalyco/opentunnel)
-remote address:
+To connect over the internet, pair through an [OpenTunnel](https://github.com/anomalyco/opentunnel) remote address:
 
 ```bash
-$ redcode pair --remote
+redcode pair --remote
 ```
 
-The first time it turns remote access on, it asks before going ahead:
+The first time `--remote` enables remote access, it prompts for confirmation because it exposes the server to the internet. In non-interactive terminals, pass `--yes` (`-y`) to confirm explicitly.
 
-```text
-▲  This will expose your Redcode server to the internet.
-│  Traffic is end-to-end encrypted, and access requires your server password.
-│  To pair locally instead, run `redcode pair` without the --remote flag.
-│
-◆  Expose your server to the internet?
-│  ● Yes / ○ No
-```
+## Configure the background service
 
-Without an interactive terminal, the command fails unless you pass `--yes` to
-accept. Once accepted, later runs skip the prompt, even after remote access has
-been turned off with `redcode service set remote false`.
-
-## Configure
-
-Set any option with `redcode service set`:
+Change service options with `redcode service set`:
 
 ```bash
 # Listen on every network interface
-$ redcode service set hostname 0.0.0.0
+redcode service set hostname 0.0.0.0
 
-# Use a fixed port instead of the channel default
-$ redcode service set port 49374
+# Use a custom port instead of 4444
+redcode service set port 4444
 
 # Replace the generated password
-$ redcode service set password "a-long-secret"
+redcode service set password "a-long-secret"
 
 # Allow a web client served from another origin
-$ redcode service set cors https://app.example.com,https://other.example.com
+redcode service set cors https://app.example.com,https://other.example.com
 
 # Pass an environment variable to the server process
-$ redcode service set env OPENCODE_LOG_LEVEL DEBUG
+redcode service set env OPENCODE_LOG_LEVEL DEBUG
 ```
 
-Changing a setting stops the background server. Start it again to apply the new config:
+Changing a setting stops the background server. Start it again to apply the new configuration:
 
 ```bash
-$ redcode service start
+redcode service start
 ```
 
-## Standalone
+## Standalone server
 
-`redcode serve` runs the same server in the foreground instead of through the
-shared background service.
+`redcode serve` runs the server in the foreground instead of through the shared background service:
 
 ```bash
-$ redcode serve --hostname 0.0.0.0 --port 4444
-server listening on http://0.0.0.0:4096
-server password <password>
+redcode serve --hostname 0.0.0.0 --port 4444
 ```
 
-Use it when you want to:
+Use `redcode serve` when you want to:
 
-- Run Redcode on a shared, always-on, or remote host, then connect clients with
-  `opencode --server <url>`.
-- Control the hostname, port, and CORS origins for a single process.
-- Run under a supervisor like systemd, Docker, or another environment that expects
-  a foreground process.
-- Keep a dedicated server instead of the shared background service.
+- Run RedCode on a shared, always-on, or remote host and connect with `redcode --server <url>`.
+- Control hostname, port, and CORS origins for a single process.
+- Run under a supervisor such as systemd.
+- Keep a dedicated server separate from the shared background service.
 
-Connect a client to it with `--server`:
+Connect a CLI client to a running server with `--server`:
 
 ```bash
-$ opencode --server http://127.0.0.1:4444
+redcode --server http://127.0.0.1:4444
 ```
 
 ### Authentication
 
-Set `REDCODE_PASSWORD` to use a fixed password instead of a generated one. The
-same variable gives the password to `opencode --server`.
+Set `REDCODE_PASSWORD` to use a fixed password with `redcode serve` and `redcode --server`:
 
 ```bash
-$ REDCODE_PASSWORD="a-long-secret" redcode serve --port 4444
-$ REDCODE_PASSWORD="a-long-secret" opencode --server http://127.0.0.1:4444
+REDCODE_PASSWORD="a-long-secret" redcode serve --port 4444
+REDCODE_PASSWORD="a-long-secret" redcode --server http://127.0.0.1:4444
 ```
 
-Other HTTP clients use Basic auth. The username is always `redcode`, and only
-the password can be changed.
+Other HTTP clients use HTTP Basic authentication with username `redcode`:
 
 ```bash
-$ curl -u opencode:a-long-secret http://127.0.0.1:4444/api/info
+curl -u redcode:a-long-secret http://127.0.0.1:4444/api/info
 ```
 
-`redcode service set password` only applies to the managed background service. `redcode serve` reads
-`REDCODE_PASSWORD` and otherwise generates a new password on every start.
+`redcode service set password` applies only to the managed background service. `redcode serve` reads `REDCODE_PASSWORD` and otherwise generates a new password on each start.
 
-### Docker
+### Containers
 
-Each release publishes an image to `ghcr.io/anomalyco/opencode`, tagged with its version. The image's entrypoint is
-`redcode`, which starts the TUI, so pass `serve`. Bind to `0.0.0.0`: the default `127.0.0.1` is only reachable
-inside the container.
+RedCode CLI does **not** currently publish an official Docker container image under `ghcr.io/anomalyco/opencode` (that registry hosts upstream OpenCode images).
 
-```bash
-$ docker run -d --name opencode -p 4096:4096 \
-    -e REDCODE_PASSWORD="a-long-secret" \
-    -e ANTHROPIC_API_KEY \
-    -v opencode-data:/root/.local/share/opencode \
-    -v opencode-config:/root/.config/opencode \
-    -v "$PWD":/workspace -w /workspace \
-    ghcr.io/anomalyco/opencode:<version> serve --hostname 0.0.0.0 --port 4444
-```
+If you build your own Linux ARM64 container around the standalone `redcode` binary:
 
-- Set `REDCODE_PASSWORD` so the password stays the same across restarts.
-- Mount the data directory, `/root/.local/share/opencode`. It holds the database with your sessions, and they are lost
-  with the container otherwise. Mount the config directory, `/root/.config/opencode`, to keep your global config.
-- Check readiness with `curl -u opencode:a-long-secret http://127.0.0.1:4444/api/info`.
+- Pass `serve --hostname 0.0.0.0 --port 4444` so the server is reachable outside the container.
+- Set `REDCODE_PASSWORD` so the password remains stable across restarts.
+- Persist `~/.local/share/redcode` (session database) and `~/.config/redcode` (global configuration).
+- Check readiness against `http://127.0.0.1:4444/api/info` with HTTP Basic auth (`-u redcode:<password>`).

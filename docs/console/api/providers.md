@@ -4,7 +4,7 @@ description: "Call the providers connected to your workspace through the Console
 ---
 
 Every [provider](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/providers.md) connected to your workspace is served through the Console gateway at its own
-URL. Redcode uses it automatically after `/connect`; call it directly to use the same providers from your own tools.
+URL. RedCode uses it automatically after `/connect`; call it directly to use the same providers from your own tools.
 Console adds the provider credential before forwarding, so the provider secret never leaves the workspace.
 
 ```bash

@@ -1,6 +1,6 @@
 ---
 title: "API Overview"
-description: "Authenticate with the Redcode Console API using personal API keys or service account keys, and scope what each key can do."
+description: "Authenticate with the RedCode Console API using personal API keys or service account keys, and scope what each key can do."
 ---
 
 The Console API lets your scripts and integrations call models and export usage. Every request authenticates with an API

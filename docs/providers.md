@@ -1,9 +1,9 @@
 ---
 title: "Providers"
-description: "Connect Redcode to model providers such as Redcode Go, ChatGPT, Amazon Bedrock, Google Vertex, GitHub Copilot, and Ollama, or add a custom one."
+description: "Connect RedCode to model providers such as RedCode Go, ChatGPT, Amazon Bedrock, Google Vertex, GitHub Copilot, and Ollama, or add a custom one."
 ---
 
-Redcode includes a provider and model catalog from [models.dev](https://models.dev). For most providers, connect an
+RedCode includes a provider and model catalog from [models.dev](https://models.dev). For most providers, connect an
 account first, then select a model.
 
 ## Setup
@@ -17,8 +17,8 @@ Run `/connect`, choose a provider, and enter its credentials. Then run `/models`
 
 ## Go
 
-[Redcode Go](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/go.md) is an optional subscription for coding models tested by the Redcode team. Subscribe in the
-[console](https://opencode.ai/console), copy your API key, then connect it as **Redcode Go**.
+[RedCode Go](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/go.md) is an optional subscription for coding models tested by the RedCode team. Subscribe in the
+[console](https://opencode.ai/console), copy your API key, then connect it as **RedCode Go**.
 
 ```text
 /connect
@@ -40,7 +40,7 @@ or one of the legacy **Codex** sign-in methods. Usage counts against your plan, 
 
 ### Context limits
 
-By default, Redcode caps the context window for these sign-ins below each model's real limit. The caps match the
+By default, RedCode caps the context window for these sign-ins below each model's real limit. The caps match the
 defaults in Codex, so your plan usage is consumed at a similar rate as it would be in other OpenAI products.
 
 | Model                 | Input limit |
@@ -92,10 +92,10 @@ The `providers` object is keyed by the provider ID used in model references, suc
 | `package` | Runtime provider package. |
 | `canonical` | Built-in provider ID whose catalog defaults this provider inherits. |
 | `compatibility` | API quirks shared by every model of this provider. See [Compatibility](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/models.md#compatibility). |
-| `settings` | Typed Redcode controls and JSON options passed to the runtime package. |
+| `settings` | Typed RedCode controls and JSON options passed to the runtime package. |
 | `headers` | String-valued HTTP headers added to requests. |
 | `body` | JSON fields merged into request bodies. |
-| `models` | Models to add or override, keyed by the Redcode model ID. |
+| `models` | Models to add or override, keyed by the RedCode model ID. |
 
 ## Endpoint
 
@@ -184,7 +184,7 @@ WebSocket transport, `chunkTimeout` bounds the gap between frames instead and de
 }
 ```
 
-A request that exceeds either limit fails with a transport error. Redcode retries a timed-out request up to three
+A request that exceeds either limit fails with a transport error. RedCode retries a timed-out request up to three
 times before giving up.
 
 ## Request encoding
@@ -269,7 +269,7 @@ You can also use an npm package such as `@acme/opencode-provider` or an absolute
 
 ## Models
 
-Add or override models in a provider's `models` map. The map key is the model ID used by Redcode; `modelID` changes the
+Add or override models in a provider's `models` map. The map key is the model ID used by RedCode; `modelID` changes the
 ID sent to the provider.
 
 ```jsonc title="redcode.jsonc"
@@ -297,7 +297,7 @@ ID sent to the provider.
 | `type` | What the model produces: `chat`, `decision`, `image`, `video`, `realtime`, `embedding` or `transcription`. Defaults to `chat`; only chat models are offered for sessions. Realtime models that answer in speech are offered for voice, and set to `disabled: true` they aren't. |
 | `releaseDate` | Release date as `YYYY-MM-DD` or `YYYY-MM`. |
 | `package` | Runtime override for this model. A transcription model names its transcription protocol, such as `@opencode/ai/protocols/openai-transcription`; a realtime model takes none, since voice sessions start through its API. |
-| `settings` | Model-level Redcode controls and package-specific JSON settings. |
+| `settings` | Model-level RedCode controls and package-specific JSON settings. |
 | `headers` | Additional string-valued request headers. |
 | `body` | Additional JSON request body fields. |
 | `capabilities` | Tool support, accepted input and output media types, temperature support, and reasoning controls. |
@@ -356,14 +356,14 @@ az login --tenant TENANT_ID
 az account set --subscription NAME_OR_ID
 ```
 
-Instead of configuration, `AZURE_RESOURCE_NAME` supplies the resource name to the Redcode server. The legacy
+Instead of configuration, `AZURE_RESOURCE_NAME` supplies the resource name to the RedCode server. The legacy
 `AZURE_COGNITIVE_SERVICES_RESOURCE_NAME` variable also works.
 
 ### Deployments
 
-Azure serves a model only through a deployment, so Redcode lists the deployments of your resource and shows those
+Azure serves a model only through a deployment, so RedCode lists the deployments of your resource and shows those
 instead of the whole Azure catalog. The list loads in the background after startup, after connecting, and after
-switching accounts. To pick up a deployment added later, restart Redcode or connect again.
+switching accounts. To pick up a deployment added later, restart RedCode or connect again.
 
 - Until the list loads for a connection, or if it fails, the whole catalog stays available.
 - A failed reload for the same connection keeps its last complete inventory.
@@ -374,16 +374,16 @@ Deployment names are their model IDs, in lowercase because Azure ignores case in
 `azure/gpt-production`. A deployment named after its model, such as `gpt-6-luna`, keeps the catalog ID. These IDs stay
 stable when other deployments are added or removed.
 
-Redcode matches a deployment to the catalog by the model it deploys, or by its name when Azure spells the model
+RedCode matches a deployment to the catalog by the model it deploys, or by its name when Azure spells the model
 differently, as with `gpt-4` for GPT-4 Turbo. A deployment named after another model, such as `gpt-6.1-sol` deploying
 `gpt-6-luna`, shows that model's name, limits, and costs.
 
-With the Azure CLI, Redcode lists deployments through the Azure management API, which needs read access to the
+With the Azure CLI, RedCode lists deployments through the Azure management API, which needs read access to the
 resource. If that fails, and always with an API key, it uses the resource's legacy deployment inventory. Discovery reads
 every page before publishing the list. A custom `settings.baseURL` keeps the catalog.
 
 Configure a deployment explicitly when its model is not in the catalog, such as a fine-tuned model, or to map a model ID
-to a deployment yourself. Redcode logs a warning naming such deployments. Explicitly configured models are always
+to a deployment yourself. RedCode logs a warning naming such deployments. Explicitly configured models are always
 kept.
 
 ```jsonc title="redcode.jsonc"
@@ -414,7 +414,7 @@ az login --tenant TENANT_ID
 
 ## Bedrock
 
-Amazon Bedrock uses the AWS default credential chain. A named AWS profile is the simplest durable setup; Redcode also
+Amazon Bedrock uses the AWS default credential chain. A named AWS profile is the simplest durable setup; RedCode also
 recognizes access-key environments, web identity, and container credentials.
 
 ```bash
@@ -439,7 +439,7 @@ identity token file, or container credential URI activates the provider; a regio
 }
 ```
 
-Without an explicit region, Redcode uses `AWS_REGION`, then `AWS_DEFAULT_REGION`, then `us-east-1`. For a private or
+Without an explicit region, RedCode uses `AWS_REGION`, then `AWS_DEFAULT_REGION`, then `us-east-1`. For a private or
 VPC endpoint, set `baseURL` while keeping the same profile and region.
 
 ```jsonc title="redcode.jsonc"
@@ -457,7 +457,7 @@ VPC endpoint, set `baseURL` while keeping the same profile and region.
 }
 ```
 
-Bedrock API keys use `AWS_BEARER_TOKEN_BEDROCK`. Other AWS variables feed SigV4 and are not stored as Redcode API-key
+Bedrock API keys use `AWS_BEARER_TOKEN_BEDROCK`. Other AWS variables feed SigV4 and are not stored as RedCode API-key
 accounts.
 
 ## Vertex
@@ -483,7 +483,7 @@ gcloud auth application-default login
 }
 ```
 
-Redcode also resolves the project from `GOOGLE_VERTEX_PROJECT`, `GOOGLE_CLOUD_PROJECT`, `GCP_PROJECT`, or
+RedCode also resolves the project from `GOOGLE_VERTEX_PROJECT`, `GOOGLE_CLOUD_PROJECT`, `GCP_PROJECT`, or
 `GCLOUD_PROJECT`, in that order. It resolves the location from `GOOGLE_VERTEX_LOCATION`, `GOOGLE_CLOUD_LOCATION`, or
 `VERTEX_LOCATION`, and defaults to `us-central1`.
 
@@ -514,7 +514,7 @@ GitHub Enterprise, finish the device flow, then open `/models`.
 /models
 ```
 
-For GitHub Enterprise, enter the deployment URL or domain when prompted. Redcode uses a Copilot API endpoint returned
+For GitHub Enterprise, enter the deployment URL or domain when prompted. RedCode uses a Copilot API endpoint returned
 by GitHub when available; otherwise it derives the endpoint from the enterprise domain.
 
 ```text
@@ -522,12 +522,12 @@ company.ghe.com
 ```
 
 The connected account needs Copilot Chat access. If GitHub reports no entitlement, sign up for Copilot Free or ask the
-organization to assign a Copilot seat, then connect again. Redcode fetches the account's current model list after login
+organization to assign a Copilot seat, then connect again. RedCode fetches the account's current model list after login
 and whenever the active Copilot account changes.
 
 ## Ollama
 
-Start Ollama and pull a model. Redcode probes `http://127.0.0.1:11434`, discovers completion models, and adds them to
+Start Ollama and pull a model. RedCode probes `http://127.0.0.1:11434`, discovers completion models, and adds them to
 `/models` without an account connection.
 
 ```bash
@@ -535,7 +535,7 @@ ollama serve
 ollama pull qwen3:8b
 ```
 
-Point Redcode at a remote or proxied Ollama server with `settings.baseURL`. Include `/v1`; Redcode derives the native
+Point RedCode at a remote or proxied Ollama server with `settings.baseURL`. Include `/v1`; RedCode derives the native
 `/api/tags` and `/api/show` discovery paths from it. `apiKey` is optional and is sent as a bearer token to discovery and
 model requests.
 
@@ -554,7 +554,7 @@ model requests.
 ```
 
 Discovery refreshes periodically and keeps the last successful inventory during a temporary outage. Embedding-only
-models do not appear because Redcode only adds models whose Ollama metadata includes the `completion` capability.
+models do not appear because RedCode only adds models whose Ollama metadata includes the `completion` capability.
 
 ## Runtimes
 
@@ -581,7 +581,7 @@ runtime, use the [custom provider](#custom) recipe and list its models explicitl
 
 ## Gateways
 
-OpenRouter uses its native runtime and catalog. Provide `OPENROUTER_API_KEY` to the Redcode server or connect an
+OpenRouter uses its native runtime and catalog. Provide `OPENROUTER_API_KEY` to the RedCode server or connect an
 OpenRouter account, then refer to models with the full OpenRouter model ID after the provider prefix.
 
 ```jsonc title="redcode.jsonc"
@@ -641,7 +641,7 @@ ID before changing packages.
 | --- | --- |
 | `No model is available for session ...` | No enabled model is currently selectable. Finish the provider-specific setup, then choose a model in `/models`. |
 | `Model unavailable: provider/model` | The provider is inactive, the model ID is absent or disabled, or dynamic discovery no longer returns it. For custom aliases, check the `models` map key rather than `modelID`. |
-| `Cannot initialize provider/model: NAME is required to resolve the provider endpoint` | A `${NAME}` placeholder remains in `baseURL`. Set that variable on the Redcode server or replace the template with a complete endpoint. |
+| `Cannot initialize provider/model: NAME is required to resolve the provider endpoint` | A `${NAME}` placeholder remains in `baseURL`. Set that variable on the RedCode server or replace the template with a complete endpoint. |
 | `Azure resource name is missing` | Set `providers.azure.settings.resourceName`, `AZURE_RESOURCE_NAME`, or a complete `settings.baseURL`. |
 | Vertex does not appear | Set a resolvable project in provider settings or a supported project variable. ADC alone does not activate the provider. |
 | Bedrock does not appear | Provide a profile or another supported AWS credential-chain input. `AWS_REGION` by itself only selects a region. |

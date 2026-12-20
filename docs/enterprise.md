@@ -1,9 +1,9 @@
 ---
 title: "Enterprise"
-description: "Control which models, providers, and integrations people in your organization can use in Redcode."
+description: "Control which models, providers, and integrations people in your organization can use in RedCode."
 ---
 
-Use [policies](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/policies.md) to control what Redcode can use on your organization's machines. Put them in managed
+Use [policies](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/policies.md) to control what RedCode can use on your organization's machines. Put them in managed
 configuration so users and projects can't change them.
 
 ## Deploy
@@ -45,8 +45,8 @@ this statement doesn't affect them.
 A Console workspace can also offer free models. To block them:
 
 - In your own workspace, turn off **Free models** on the Console's Models tab. See
-  [Redcode models](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/providers.md#opencode-models).
-- To hide free models in every account, set `OPENCODE_DISABLE_FREE_MODELS=1` on the Redcode service. See
+  [RedCode models](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/providers.md#opencode-models).
+- To hide free models in every account, set `OPENCODE_DISABLE_FREE_MODELS=1` on the RedCode service. See
   [free models](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/models.md#free-models).
 
 ## Require your Console workspace
@@ -64,7 +64,7 @@ Allow only your organization's Console workspace. Nothing else can be connected 
 }
 ```
 
-- `/connect` lists only the Redcode Console, so people can sign in.
+- `/connect` lists only the RedCode Console, so people can sign in.
 - Only your workspace works. The free tier, personal Console accounts, other organizations, API keys from environment
   variables, and providers from `redcode.json` are blocked.
 - Your workspace's models, MCP servers, and web search work. Change them in the Console without redeploying the policy.

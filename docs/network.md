@@ -3,7 +3,7 @@ title: Network
 description: Configure proxies, custom certificate authorities and client certificates.
 ---
 
-Set the standard proxy variables. Redcode uses local HTTP connections between the CLI and its background service, and
+Set the standard proxy variables. RedCode uses local HTTP connections between the CLI and its background service, and
 the CLI automatically excludes loopback addresses from proxying.
 
 ```bash
@@ -75,7 +75,7 @@ redcode service start
 ## Antivirus and HTTPS inspection
 
 Antivirus "HTTPS scanning" or "encrypted connection scanning" (Kaspersky, Avast, ESET and others) and corporate
-SSL-inspection proxies replace the server's certificate with their own. Redcode rejects it and requests fail with
+SSL-inspection proxies replace the server's certificate with their own. RedCode rejects it and requests fail with
 errors such as:
 
 ```text

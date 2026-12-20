@@ -1,19 +1,19 @@
 ---
 title: "Web search"
-description: "Let Redcode search the web with Exa, Firecrawl, Parallel, Tavily, TinyFish, or your Claude plan, and choose the provider and permissions for searches."
+description: "Let RedCode search the web with Exa, Firecrawl, Parallel, Tavily, TinyFish, or your Claude plan, and choose the provider and permissions for searches."
 ---
 
-Ask Redcode for current information and it can search the web, read the results, and include source links in its response.
+Ask RedCode for current information and it can search the web, read the results, and include source links in its response.
 
 ```text
 Find the latest Bun release and summarize the changes.
 ```
 
-The first search asks you to allow web search and select a provider. Redcode remembers your choice for later sessions.
+The first search asks you to allow web search and select a provider. RedCode remembers your choice for later sessions.
 
 ## Providers
 
-Redcode includes five search providers:
+RedCode includes five search providers:
 
 | Provider | ID | Environment variable |
 | --- | --- | --- |
@@ -23,10 +23,10 @@ Redcode includes five search providers:
 | Tavily | `tavily` | `TAVILY_API_KEY` |
 | TinyFish | `tinyfish` | `TINYFISH_API_KEY` (optional) |
 
-Connect an account from the TUI with `/connect`, or set the provider's environment variable before starting Redcode.
+Connect an account from the TUI with `/connect`, or set the provider's environment variable before starting RedCode.
 
 ```bash
-$ TAVILY_API_KEY=your-key opencode
+$ TAVILY_API_KEY=your-key redcode
 ```
 
 ### Claude Agent

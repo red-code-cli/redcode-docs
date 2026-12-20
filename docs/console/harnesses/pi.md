@@ -3,13 +3,12 @@ title: "Pi"
 description: "Use Console and Go models from the Pi coding agent."
 ---
 
-[Pi](https://pi.dev) includes Redcode providers for pay-as-you-go and Go. It picks the right API for each paid or Go
-model. Free-tier chat models require Redcode and return HTTP `403` from Pi.
+[Pi](https://pi.dev) includes RedCode providers for pay-as-you-go and Go. It picks the right API for each paid or Go
+model. Free-tier chat models require RedCode and return HTTP `403` from Pi.
 
-<Callout>
-  The [Console CLI](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/index.md#console-cli) sets up Pi with one command, including the workspace's policies, MCP
-  servers, skills and instructions. Run `npx @opencode/console setup pi`. The steps below set it up by hand.
-</Callout>
+> [!NOTE]
+> The [Console CLI](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/index.md#console-cli) sets up Pi with one command, including the workspace's policies, MCP
+> servers, skills and instructions. Run `npx @opencode/console setup pi`. The steps below set it up by hand.
 
 | Provider      | Plan          |
 | ------------- | ------------- |

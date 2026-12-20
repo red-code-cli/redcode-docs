@@ -1,9 +1,9 @@
 ---
 title: "Formatters"
-description: "Format files after Redcode edits them, with built-in formatters such as Prettier, Biome, gofmt, and Ruff, or your own commands."
+description: "Format files after RedCode edits them, with built-in formatters such as Prettier, Biome, gofmt, and Ruff, or your own commands."
 ---
 
-Redcode can format files after its `write`, `edit`, or `patch` tools change
+RedCode can format files after its `write`, `edit`, or `patch` tools change
 them. Formatters are disabled by default, so enable them in your configuration:
 
 ```jsonc title="redcode.jsonc"
@@ -15,7 +15,7 @@ them. Formatters are disabled by default, so enable them in your configuration:
 
 ## Enable
 
-Set `formatter` to `true` to enable every built-in formatter. Redcode runs a
+Set `formatter` to `true` to enable every built-in formatter. RedCode runs a
 built-in only when its executable and any project-specific requirements are
 available.
 
@@ -39,7 +39,7 @@ resets them to the built-ins.
 
 ## Built-ins
 
-Redcode includes these formatter definitions. Most require the named command
+RedCode includes these formatter definitions. Most require the named command
 to be available; definitions with extra detection rules list them below.
 
 | Formatter | Extensions | Requirement |
@@ -71,7 +71,7 @@ to be available; definitions with extra detection rules list them below.
 | `cljfmt` | `.clj`, `.cljs`, `.cljc`, `.edn` | `cljfmt` command |
 | `dfmt` | `.d` | `dfmt` command |
 
-For example, enabling built-ins lets Redcode discover and run a project-local
+For example, enabling built-ins lets RedCode discover and run a project-local
 Prettier dependency for matching files:
 
 ```jsonc title="redcode.jsonc"
@@ -125,7 +125,7 @@ entry without a command or extensions cannot run.
 
 ## Commands
 
-`command` is an argument array, not a shell command string. Redcode replaces
+`command` is an argument array, not a shell command string. RedCode replaces
 `$FILE` with the file's absolute path and runs the command from the active
 project directory.
 
@@ -142,7 +142,7 @@ project directory.
 
 ## Matching
 
-Redcode compares the file's final extension with `extensions`. Matching is
+RedCode compares the file's final extension with `extensions`. Matching is
 case-sensitive, and compound entries such as `.part.md` do not match
 `notes.part.md` because its final extension is `.md`.
 
@@ -157,10 +157,10 @@ case-sensitive, and compound entries such as `.part.md` do not match
 }
 ```
 
-When several formatters match, Redcode tries them in registered order and
+When several formatters match, RedCode tries them in registered order and
 stops after the first successful command. Built-ins retain their built-in
 order; custom entries follow in object order. If one exits unsuccessfully,
-Redcode logs the failure and tries the next match.
+RedCode logs the failure and tries the next match.
 
 ```jsonc title="redcode.jsonc"
 {

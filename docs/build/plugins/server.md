@@ -1,9 +1,9 @@
 ---
 title: "Server"
-description: "Build the server part of a Redcode plugin: tools, hooks, integrations, commands, and agents."
+description: "Build the server part of a RedCode plugin: tools, hooks, integrations, commands, and agents."
 ---
 
-The server part of a plugin runs in the Redcode server. It modifies Redcode's behavior and adds features: tools,
+The server part of a plugin runs in the RedCode server. It modifies RedCode's behavior and adds features: tools,
 hooks, integrations, commands, and agents. See the [Overview](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/index.md) for how a plugin package is laid out,
 loaded, and published.
 
@@ -36,7 +36,7 @@ export default Plugin.define({
 
 ### Context
 
-The plugin context is essentially an [Redcode server client](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/client/index.md).
+The plugin context is essentially an [RedCode server client](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/client/index.md).
 Its read and action methods use the same inputs and responses as the client. It
 adds plugin-only methods for transforms, runtime hooks, reloads, registrations,
 and plugin options.
@@ -92,7 +92,7 @@ export default Plugin.define({
 
 ## Transforms
 
-Transforms are synchronous edits to Redcode's domain state, and each builds on earlier registrations in its domain.
+Transforms are synchronous edits to RedCode's domain state, and each builds on earlier registrations in its domain.
 Registry reads such as `ctx.model.list()` reflect every registration so far, including during plugin setup;
 startup batching only coalesces update notifications and never delays what a read returns. Resource status APIs still
 report the state of running resources: a registered definition does not mean its connection or other resource work has
@@ -130,7 +130,7 @@ Any registration, removal, or `reload()` marks the registry changed; the next re
 active transform in registration order onto a fresh value. Keep transforms cheap and repeatable. A value you have
 already read is never modified by later rebuilds.
 
-After provider transforms and availability are resolved, Redcode materializes the active providers' models and replays
+After provider transforms and availability are resolved, RedCode materializes the active providers' models and replays
 every model transform in order. A model policy can inspect the whole candidate collection, including newly refreshed
 sources.
 
@@ -229,7 +229,7 @@ await ctx.agent.reload()
 
 #### Reference
 
-Schema: [`Agent.Info`](/api#schema-Agent.Info)
+Schema: [`Agent.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md)
 
 ```ts
 interface AgentContext {
@@ -289,7 +289,7 @@ source.models = await loadModels()
 await ctx.provider.reload()
 ```
 
-For account-specific discovery, pass the connection used to load the inventory as `sourceConnection`. Redcode excludes
+For account-specific discovery, pass the connection used to load the inventory as `sourceConnection`. RedCode excludes
 that provider while another connection is selected, until your plugin publishes its refreshed inventory.
 
 ```ts
@@ -303,7 +303,7 @@ await ctx.provider.transform((editor) => {
 
 #### Reference
 
-Schemas: [`Provider.Info`](/api#schema-Provider.Info), [`Model.Info`](/api#schema-Model.Info)
+Schemas: [`Provider.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Model.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md)
 
 ```ts
 interface ProviderDomain extends ProviderApi {
@@ -355,7 +355,7 @@ await ctx.model.transform((editor) => {
 })
 ```
 
-Callbacks edit raw model overrides. Provider defaults are merged once when Redcode commits the result; unchanged reads
+Callbacks edit raw model overrides. Provider defaults are merged once when RedCode commits the result; unchanged reads
 reuse that result. `editor.provider` exposes immutable source definitions, including inactive templates, rather than
 model-transform output.
 
@@ -373,7 +373,7 @@ await ctx.model.reload()
 
 #### Reference
 
-Schema: [`Model.Info`](/api#schema-Model.Info)
+Schema: [`Model.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md)
 
 ```ts
 interface ModelDomain extends ModelApi {
@@ -432,8 +432,8 @@ await ctx.command.reload()
 
 #### Reference
 
-Schemas: [`Command.Info`](/api#schema-Command.Info),
-[`Session.Inbox.Delivery`](/api#schema-Session.Inbox.Delivery)
+Schemas: [`Command.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`Session.Inbox.Delivery`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md)
 
 ```ts
 interface CommandContext {
@@ -526,8 +526,8 @@ await ctx.integration.reload()
 
 #### Reference
 
-Schemas: [`Integration.Info`](/api#schema-Integration.Info), [`Integration.Method`](/api#schema-Integration.Method),
-[`Connection.Info`](/api#schema-Connection.Info), [`Form.Answer`](/api#schema-Form.Answer)
+Schemas: [`Integration.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Integration.Method`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`Connection.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Form.Answer`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md)
 
 ```ts
 interface IntegrationContext {
@@ -617,7 +617,7 @@ await ctx.mcp.transform((editor) => {
 ```
 
 Set `disabled: true` in a transform to disable a server and disconnect it, or `disabled: false` to enable it and allow
-Redcode to connect. Redcode reconciles server lifecycle from the transformed configuration.
+RedCode to connect. RedCode reconciles server lifecycle from the transformed configuration.
 
 Call `reload()` after external state used by a transform changes to reapply transforms and reconcile the servers.
 
@@ -627,8 +627,8 @@ await ctx.mcp.reload()
 
 #### Reference
 
-Schemas: [`Mcp.Server`](/api#schema-Mcp.Server), [`Mcp.LocalConfigEncoded`](/api#schema-Mcp.LocalConfigEncoded),
-[`Mcp.RemoteConfigEncoded`](/api#schema-Mcp.RemoteConfigEncoded)
+Schemas: [`Mcp.Server`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Mcp.LocalConfigEncoded`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`Mcp.RemoteConfigEncoded`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md)
 
 ```ts
 interface MCPContext {
@@ -656,7 +656,7 @@ const plugins = await ctx.plugin.list()
 
 #### Reference
 
-Schemas: [`Plugin.Info`](/api#schema-Plugin.Info), [`Plugin.Source`](/api#schema-Plugin.Source)
+Schemas: [`Plugin.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Plugin.Source`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md)
 
 ```ts
 interface PluginContext {
@@ -693,8 +693,8 @@ await ctx.reference.reload()
 
 #### Reference
 
-Schemas: [`Reference.Info`](/api#schema-Reference.Info), [`Reference.LocalSource`](/api#schema-Reference.LocalSource),
-[`Reference.GitSource`](/api#schema-Reference.GitSource)
+Schemas: [`Reference.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Reference.LocalSource`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`Reference.GitSource`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md)
 
 ```ts
 interface ReferenceContext {
@@ -849,9 +849,9 @@ await ctx.session.instructions.entry.remove({ sessionID, key: "deploy-target" })
 
 #### Reference
 
-Schemas: [`Session.Info`](/api#schema-Session.Info), [`Model.Ref`](/api#schema-Model.Ref),
-[`Session.Inbox.User`](/api#schema-Session.Inbox.User), [`Session.Inbox.Synthetic`](/api#schema-Session.Inbox.Synthetic),
-[`InstructionEntry.Info`](/api#schema-InstructionEntry.Info)
+Schemas: [`Session.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Model.Ref`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`Session.Inbox.User`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Session.Inbox.Synthetic`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`InstructionEntry.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md)
 
 ```ts
 interface SessionContext {
@@ -922,7 +922,7 @@ await ctx.skill.reload()
 
 #### Reference
 
-Schema: [`Skill.Info`](/api#schema-Skill.Info)
+Schema: [`Skill.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md)
 
 ```ts
 interface SkillContext {
@@ -1085,8 +1085,8 @@ that definition.
 
 #### Reference
 
-Schemas: [`Tool.Content`](/api#schema-Tool.Content), [`Tool.TextContent`](/api#schema-Tool.TextContent),
-[`Tool.FileContent`](/api#schema-Tool.FileContent)
+Schemas: [`Tool.Content`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Tool.TextContent`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`Tool.FileContent`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md)
 
 ```ts
 interface ToolContext {
@@ -1135,17 +1135,17 @@ await ctx.vcs.transform((editor) => {
 
 Provider callbacks receive the current location, working-copy root, canonical project root, and optional repository
 store. Diff callbacks also receive the selected mode, requested context, and output byte budget. Repository discovery
-continues to use Redcode's built-in Git and Mercurial detectors.
+continues to use RedCode's built-in Git and Mercurial detectors.
 
 Providers can optionally implement `init(scope, { signal })` to create a repository in `scope.worktree`. Initialization
 selects the provider by ID (Git by default), not by the detected repository type. Register a provider with `init` even
-when the location has no repository yet; Redcode checks that the directory exists and has no repository before calling
+when the location has no repository yet; RedCode checks that the directory exists and has no repository before calling
 it, then rediscovers the project. New repository formats still need discovery support beyond this callback.
 
 #### Reference
 
-Schemas: [`Vcs.Info`](/api#schema-Vcs.Info), [`Vcs.FileStatus`](/api#schema-Vcs.FileStatus),
-[`FileDiff.Info`](/api#schema-FileDiff.Info)
+Schemas: [`Vcs.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Vcs.FileStatus`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`FileDiff.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md)
 
 ```ts
 interface VcsContext {
@@ -1260,10 +1260,10 @@ await ctx.worktree.refresh({ projectID })
 #### Reference
 
 Implementations receive a suggested destination after naming and collision handling. Return the actual directory from
-`create`; it may differ when a backend requires its own layout. Redcode resolves the returned path and uses it for
+`create`; it may differ when a backend requires its own layout. RedCode resolves the returned path and uses it for
 inventory, startup commands, and the API result. The returned directory must exist.
 
-Strategies choosing another destination handle naming collisions there. Redcode still creates the suggested parent
+Strategies choosing another destination handle naming collisions there. RedCode still creates the suggested parent
 directory before calling the strategy. `list` must report only directories the strategy owns, plus any repository roots.
 
 ```ts
@@ -1329,7 +1329,7 @@ await ctx.websearch.reload()
 
 #### Reference
 
-Schemas: [`WebSearch.Provider`](/api#schema-WebSearch.Provider), [`WebSearch.Result`](/api#schema-WebSearch.Result)
+Schemas: [`WebSearch.Provider`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`WebSearch.Result`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md)
 
 ```ts
 interface WebSearchContext {
@@ -1387,7 +1387,7 @@ const registration = await ctx.session.hook("context", () => {})
 await registration.dispose()
 ```
 
-Multiple plugins can register the same hook. Redcode runs them in plugin order,
+Multiple plugins can register the same hook. RedCode runs them in plugin order,
 so later hooks see changes made by earlier hooks.
 
 ### Sessions
@@ -1396,7 +1396,7 @@ Session hooks intercept prompt admission, model calls, native HTTP, and retries.
 
 #### Forks
 
-The `fork` hook runs after Redcode copies the history and before the fork call returns. `sessionID` identifies the new session.
+The `fork` hook runs after RedCode copies the history and before the fork call returns. `sessionID` identifies the new session.
 
 ```ts
 await ctx.session.hook("fork", ({ sessionID }) => console.log(sessionID))
@@ -1436,7 +1436,7 @@ Prompt hooks run under these conditions:
 - Provider scoping is unavailable because model resolution happens after admission.
 
 Edits become the canonical persisted user input. If preparation fails or is
-interrupted, Redcode does not admit the prompt.
+interrupted, RedCode does not admit the prompt.
 
 Keep prompt hooks retry-safe. They are not an exactly-once side-effect boundary:
 
@@ -1451,7 +1451,7 @@ kind of request a session issues has its own hook, so a plugin can treat the age
 differently:
 
 - `context` runs for the agent loop, including tool-driven continuations.
-- `compaction` runs for checkpoint summaries. `messages` is the transcript being summarized; Redcode appends its
+- `compaction` runs for checkpoint summaries. `messages` is the transcript being summarized; RedCode appends its
   summary prompt after hooks run. Set `result` to record the compaction yourself and skip the model call; it takes the
   same fields as a completed compaction message.
 - `generate` runs for transient `ctx.session.generate` calls.
@@ -1476,7 +1476,7 @@ every request must register for each kind.
 Messages in the `context`, `compaction`, and `generate` hooks carry their stored message's `metadata`, read-only
 (for example, what a `prompt` hook set). It is not sent to the model.
 
-The `system` part that holds Redcode's instructions also lists each source in `metadata.experimental.instructions` as
+The `system` part that holds RedCode's instructions also lists each source in `metadata.experimental.instructions` as
 `{ key, text }`, such as `core/date` or `core/environment`, so a hook can tell the sources apart. The list is a copy:
 editing the part's `text` does not update it. This is experimental and may change.
 
@@ -1593,7 +1593,7 @@ editing an HTTP request or response body. `send` runs after the provider driver 
 is written; `receive` runs on each inbound frame before the driver observes it. Both carry the frame as a string and
 send whatever `frame` holds when the hook returns.
 
-Redcode does not validate rewritten frames. The driver tracks state from the provider's replies, so a rewrite that
+RedCode does not validate rewritten frames. The driver tracks state from the provider's replies, so a rewrite that
 changes protocol meaning is the plugin's responsibility, just as a rewritten HTTP body is.
 
 ```ts
@@ -1616,8 +1616,8 @@ These hooks are experimental and their names or shapes may change.
 
 #### Retry policy
 
-Override the retry decision for a provider failure or replace its delay in milliseconds. The hook runs after Redcode
-classifies the failure and proposes its policy, but before any retry is scheduled. It does not expose how Redcode
+Override the retry decision for a provider failure or replace its delay in milliseconds. The hook runs after RedCode
+classifies the failure and proposes its policy, but before any retry is scheduled. It does not expose how RedCode
 internally performs the next attempt.
 
 ```ts
@@ -1634,7 +1634,7 @@ await ctx.session.hook("retry", (event) => {
 })
 ```
 
-Retry hooks can change Redcode's initial `decision` by making a terminal failure
+Retry hooks can change RedCode's initial `decision` by making a terminal failure
 retryable or vetoing a proposed retry.
 
 Retry decisions follow these rules:
@@ -1884,6 +1884,6 @@ export default {
 - Keep each implementation on its own API; sharing an export does not translate V1 hooks into V2 hooks.
 - Spread `Plugin.define(...)` into the exported object so it type-checks the V2 definition separately from `server()`.
 
-The V1 object form is supported in Redcode `1.18.29`. Older V1 releases may
+The V1 object form is supported in RedCode `1.18.29`. Older V1 releases may
 expect function exports instead; test the installed package with the oldest V1
 release you intend to support and with V2.

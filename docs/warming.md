@@ -7,7 +7,7 @@ Session warming sends periodic model requests to preserve provider-side prompt
 caches or other short-lived state while you pause between prompts. It is
 disabled by default.
 
-Enable warming in any [Redcode configuration file](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/config.md):
+Enable warming in any [RedCode configuration file](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/config.md):
 
 ```jsonc title="redcode.jsonc"
 {
@@ -16,7 +16,7 @@ Enable warming in any [Redcode configuration file](https://raw.githubusercontent
 }
 ```
 
-With this configuration, Redcode warms a recently active session just before
+With this configuration, RedCode warms a recently active session just before
 its prompt cache expires: at 90% of the model's
 [`cache.ttl`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/models.md#cache-lifetime), or every four minutes when the model
 has none. It continues until 30 minutes have passed since the latest
@@ -58,7 +58,7 @@ interval:
 ## Automatic interval
 
 By default, `interval` is `"auto"`, which warms just before each model's
-prompt cache expires. Redcode uses 90% of the model's
+prompt cache expires. RedCode uses 90% of the model's
 [`cache.ttl`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/models.md#cache-lifetime) setting, so a `"5m"` cache is warmed
 every 4.5 minutes. Models without a `cache.ttl` are warmed every four minutes.
 
@@ -72,7 +72,7 @@ every 4.5 minutes. Models without a `cache.ttl` are warmed every four minutes.
 ```
 
 A cache that lasts longer than `duration`, such as `"1h"` with the 30-minute
-default, is not warmed, since it outlives the warming window anyway. Redcode
+default, is not warmed, since it outlives the warming window anyway. RedCode
 logs this once per session. Raise `duration` to warm it.
 
 ## Per provider and model
@@ -104,7 +104,7 @@ warning and falls back to the top-level `warming`.
 
 `interval` and `duration` accept duration strings. Both must resolve to finite
 values greater than zero, and `interval` must be shorter than `duration`;
-otherwise Redcode skips warming and logs a warning.
+otherwise RedCode skips warming and logs a warning.
 
 ```jsonc title="redcode.jsonc"
 {
@@ -143,7 +143,7 @@ outlives the window.
 00:50  warming stops
 ```
 
-Redcode never sends a warming request while a model request, including a
+RedCode never sends a warming request while a model request, including a
 compaction, is running. If one is still running when the interval comes due,
 warming waits for it to finish and then sends right away, as long as the cache
 from that request hasn't expired. If it has, warming stops until the next
@@ -159,7 +159,7 @@ normal request.
 ## Requests
 
 A warming request uses the session's current model, agent, instructions, and
-conversation context. Redcode appends the configured prompt transiently,
+conversation context. RedCode appends the configured prompt transiently,
 makes one model call, and discards the response.
 
 ```text
@@ -169,12 +169,12 @@ makes one model call, and discards the response.
 ```
 
 The request does not admit input, add messages to history, or mutate durable
-session state. Redcode does not dispatch local tool calls or continue a tool
+session state. RedCode does not dispatch local tool calls or continue a tool
 loop; the default prompt also tells the model not to use tools.
 
 ## Failures
 
-Warming failures are logged without failing or changing the session. Redcode
+Warming failures are logged without failing or changing the session. RedCode
 waits until the next interval before trying again, while the original active
 window continues to count down.
 

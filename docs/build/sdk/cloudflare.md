@@ -1,6 +1,6 @@
 ---
 title: "Cloudflare"
-description: "Run Redcode inside a Cloudflare Durable Object with @opencode/sdk/workerd, backed by the object's SQLite storage."
+description: "Run RedCode inside a Cloudflare Durable Object with @opencode/sdk/workerd, backed by the object's SQLite storage."
 ---
 
 Use `@opencode/sdk/workerd` inside a Cloudflare Durable Object. This profile uses the object's SQLite storage,
@@ -47,7 +47,7 @@ constructor(state: DurableObjectState) {
 }
 ```
 
-Wrangler selects Redcode's Workerd-safe implementations through the `workerd` package condition. Cloudflare may evict
+Wrangler selects RedCode's Workerd-safe implementations through the `workerd` package condition. Cloudflare may evict
 a Durable Object without running cleanup, so correctness does not depend on `close()` being called.
 
 ```jsonc title="wrangler.jsonc"
@@ -58,7 +58,7 @@ a Durable Object without running cleanup, so correctness does not depend on `clo
 
 ## Route outbound requests
 
-Pass `fetch` to route Redcode's outbound HTTP requests (Redcode Console config, model requests, web fetch and
+Pass `fetch` to route RedCode's outbound HTTP requests (RedCode Console config, model requests, web fetch and
 search, well-known config, and remote MCP servers) through a custom handler such as a Service Binding. Agent code in
 Code Mode continues to use `globalThis.fetch`.
 
@@ -74,7 +74,7 @@ RedcodeWorkerd.create({
 
 ## Customize
 
-Customize your Redcode instance by registering plugins bundled with your
+Customize your RedCode instance by registering plugins bundled with your
 Worker. Pass plugins to `RedcodeWorkerd.create()` to customize agents, models,
 tools, and other behavior:
 

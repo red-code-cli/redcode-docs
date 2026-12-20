@@ -1,9 +1,9 @@
 ---
 title: "CLI theme"
-description: "Choose a built-in theme for the Redcode terminal interface, use your terminal's own colors, or add a theme of your own."
+description: "Choose a built-in theme for the RedCode terminal interface, use your terminal's own colors, or add a theme of your own."
 ---
 
-Redcode comes with many built-in themes for light and dark modes. Choose one in settings, or mix your own colors.
+RedCode comes with many built-in themes for light and dark modes. Choose one in settings, or mix your own colors.
 
 ## Choose a theme
 
@@ -25,7 +25,7 @@ Run `/themes` to change themes without opening settings.
 
 ## System colors
 
-When Redcode can read your terminal palette, the theme picker includes the `system` theme. It derives colors from your terminal's foreground, background, and ANSI palette.
+When RedCode can read your terminal palette, the theme picker includes the `system` theme. It derives colors from your terminal's foreground, background, and ANSI palette.
 
 The theme name `system` selects terminal-derived colors. The mode `system` follows the terminal's light or dark appearance.
 
@@ -39,7 +39,7 @@ Use `system` to follow your terminal's appearance, or lock the theme to light or
 | `dark` | Always use the theme's dark colors. |
 | `light` | Always use the theme's light colors. |
 
-This maps to the `mode` field inside `theme` in your CLI config. If a custom theme provides only one mode, Redcode uses that mode when the other is requested.
+This maps to the `mode` field inside `theme` in your CLI config. If a custom theme provides only one mode, RedCode uses that mode when the other is requested.
 
 ## Adding a theme
 
@@ -51,9 +51,9 @@ cp theme.json ~/.config/redcode/themes/
 
 You can also put the theme in a project's `.redcode/themes` directory to make it available only in that project.
 
-The filename becomes the theme name. For example, `my-theme.json` appears as `my-theme`. Restart Redcode after adding the file, then run `/themes` to select it.
+The filename becomes the theme name. For example, `my-theme.json` appears as `my-theme`. Restart RedCode after adding the file, then run `/themes` to select it.
 
-Redcode reads `.json` files only. A theme closer to the current directory replaces a global or parent theme with the same name.
+RedCode reads `.json` files only. A theme closer to the current directory replaces a global or parent theme with the same name.
 
 ## Using themes in plugins
 
@@ -81,7 +81,7 @@ A theme separates shared semantic tokens from mode-specific palettes:
 | `base` | The complete token tree shared by every mode. |
 | `light`, `dark` | A complete hue palette and optional token overrides for that mode. |
 
-Every theme provides a complete `base` and defines at least one of `light` or `dark`. Modes inherit from the file's `base`; they do not inherit from the built-in Redcode theme or from each other.
+Every theme provides a complete `base` and defines at least one of `light` or `dark`. Modes inherit from the file's `base`; they do not inherit from the built-in RedCode theme or from each other.
 
 The examples below show only the sections relevant to each concept. Use the theme editor to generate a complete file before customizing it.
 

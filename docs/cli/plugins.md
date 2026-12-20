@@ -1,11 +1,11 @@
 ---
 title: "CLI plugins"
-description: "Load TUI plugins from your Redcode config in the CLI, and add CLI-only plugins and their options in cli.json."
+description: "Load TUI plugins from your RedCode config in the CLI, and add CLI-only plugins and their options in cli.json."
 ---
 
 Plugins configured in `redcode.json(c)` that expose a TUI component are loaded automatically by the CLI. To learn how
 to build plugins, see [Building plugins](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/index.md). You do not need to add the same package to `cli.json`. The CLI
-gets the active plugin list from the connected Redcode server, so this also works when the server is remote.
+gets the active plugin list from the connected RedCode server, so this also works when the server is remote.
 
 Use `cli.json` for CLI-only plugins. These plugins run locally in the terminal and remain active when the CLI connects
 to a remote server:
@@ -48,7 +48,7 @@ Pass plugin options with the object form:
 }
 ```
 
-Redcode also discovers plugins under the global config directory and project `.redcode` directories. Each plugin uses
+RedCode also discovers plugins under the global config directory and project `.redcode` directories. Each plugin uses
 the same layout as a published package, with server and TUI entrypoints kept together.
 
 ```text title="Plugin discovery paths"
@@ -58,5 +58,5 @@ the same layout as a published package, with server and TUI entrypoints kept tog
 <project>/.redcode/plugins/status/tui.ts
 ```
 
-Discovered plugins can import `@opencode/plugin/tui` directly; Redcode resolves the package at runtime. See
+Discovered plugins can import `@opencode/plugin/tui` directly; RedCode resolves the package at runtime. See
 [Building TUI plugins](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/cli.md) for examples.

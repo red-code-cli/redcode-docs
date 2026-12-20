@@ -1,18 +1,18 @@
 ---
 title: "Console models"
-description: "Curated coding models, pay-as-you-go pricing, and API access through Redcode Console."
+description: "Curated coding models, pay-as-you-go pricing, and API access through RedCode Console."
 ---
 
-Redcode Console provides a list of models tested and verified by the Redcode team. Sign in, add credits, and get an
-API key to use them with Redcode or another coding agent.
+RedCode Console provides a list of models tested and verified by the RedCode team. Sign in, add credits, and get an
+API key to use them with RedCode or another coding agent.
 
-Console works like any other provider in Redcode. It's **completely optional**, and you can use any other provider
-instead. For a subscription with included usage, see [Redcode Go](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/go.md).
+Console works like any other provider in RedCode. It's **completely optional**, and you can use any other provider
+instead. For a subscription with included usage, see [RedCode Go](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/go.md).
 
 ## How it works
 
 1. Sign in to the [console](https://opencode.ai/console), add your billing details and credits, and copy your API key.
-2. Run `/connect` in the TUI, choose the Redcode pay-as-you-go provider, and paste your API key.
+2. Run `/connect` in the TUI, choose the RedCode pay-as-you-go provider, and paste your API key.
 
    ```text
    /connect
@@ -28,7 +28,7 @@ You are charged per request and can add credits to your account.
 
 ## Endpoints
 
-You can also access the models directly through the following API endpoints. Free-tier chat models require Redcode;
+You can also access the models directly through the following API endpoints. Free-tier chat models require RedCode;
 use paid models or [Go](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/go.md) from other clients.
 
 Each model is listed with its native API, but every text model also works through the other APIs, which Console
@@ -147,7 +147,7 @@ translates. See [Base URLs](https://raw.githubusercontent.com/red-code-cli/redco
 
 </div>
 
-These AI SDK packages are for applications calling the endpoints directly. To select a [model](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/models.md) in Redcode,
+These AI SDK packages are for applications calling the endpoints directly. To select a [model](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/models.md) in RedCode,
 use the format `opencode/<model-id>`:
 
 ```jsonc title="redcode.jsonc"
@@ -172,7 +172,7 @@ includes the providers your workspace connected.
 
 Jev is a System One model from TypeSafe AI for fast, structured decisions. Instead of generating text, it evaluates a `state` against typed questions and returns values and probabilities that your code can use directly. It supports yes/no (`noul`), multiple-choice (`choice`), and rubric-based (`score`) questions.
 
-Use your Redcode Console API key with the `https://opencode.ai/inference/systemone/v1/systemone` endpoint. This example checks whether a support request is urgent:
+Use your RedCode Console API key with the `https://opencode.ai/inference/systemone/v1/systemone` endpoint. This example checks whether a support request is urgent:
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
@@ -243,7 +243,7 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
 ### Image models
 
 `gpt-image-2.5-sunburst`, `gemini-nano-banana-2.1`, and `grok-imagine-image-2.0` generate and edit images. They aren't chat models, so they never appear in `/models` or the models endpoint,
-and `opencode/<model-id>` doesn't select them. Call them on their native API with a Console key, or let Redcode's
+and `opencode/<model-id>` doesn't select them. Call them on their native API with a Console key, or let RedCode's
 [`generate_image`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/tools.md#image-generate) tool use an image model by setting
 `experimental.image_generate.model`, for example `opencode/gpt-image-2.5-sunburst`.
 
@@ -264,7 +264,7 @@ Google takes its native `contents` and `generationConfig`, and xAI its native op
 ### Embedding models
 
 `text-embedding-3-small`, `qwen3-embedding-8b`, and the other embedding models in the table above turn text into
-vectors. Redcode doesn't use them for chat, so they never appear in `/models`, and the free tier doesn't include them.
+vectors. RedCode doesn't use them for chat, so they never appear in `/models`, and the free tier doesn't include them.
 [Go](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/go.md#embedding-models) includes some of them. Call them on OpenAI's Embeddings API with a Console key.
 
 ```bash
@@ -411,12 +411,11 @@ noted.
 
 **Gemini 3.8 Flash, Gemini 3.7 Flash, and Gemini 3.6 Flash:** The 50% discount applies through December 31, 2026.
 
-You may notice [low-cost models](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/models.md), such as Haiku, Nano, or Flash, in your usage history. Redcode uses these
+You may notice [low-cost models](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/models.md), such as Haiku, Nano, or Flash, in your usage history. RedCode uses these
 models to generate session titles.
 
-<Callout>
-  A processing fee of 4.6% + $0.31 is added to each credit purchase to cover payment costs; we don't charge anything beyond that.
-</Callout>
+> [!NOTE]
+> A processing fee of 4.6% + $0.31 is added to each credit purchase to cover payment costs; we don't charge anything beyond that.
 
 ### Image pricing
 
@@ -447,20 +446,20 @@ Embedding models charge for input tokens only. Prices are **per 1M tokens**.
 
 ### Free models
 
-- DeepSeek V4.1 Flash Free is free on Redcode for a limited time. Its provider follows a zero-retention policy and does not use your data for model training.
-- MiMo-V2.6-Flash Free is available on Redcode for a limited time. The team is using this time to collect feedback.
-- Nemotron 3.5 Lightning Free is available on Redcode for a limited time. The team is using this time to collect feedback and improve the model.
-- Nemotron 3.5 Super VL Free is available on Redcode for a limited time. The team is using this time to collect feedback and improve the model.
-- Big Pickle is a stealth model that's free on Redcode for a limited time. The team is using this time to collect feedback and improve the model.
-- Tidepool Alpha Free is a stealth model that's free on Redcode for a limited time. The team is using this time to collect feedback and improve the model.
-- Seaglass Alpha Free is a stealth model that's free on Redcode for a limited time. The team is using this time to collect feedback and improve the model.
-- Iceman Free is a stealth model that's free on Redcode for a limited time. The team is using this time to collect feedback and improve the model.
-- Beam Free is free on Redcode for a limited time. Its provider does not use your data for model training and retains it for 30 days for safety reasons. It's not available in Angola, Belarus, Cambodia, China (including Hong Kong and Macau), Cuba, the Democratic Republic of the Congo, Equatorial Guinea, Iran, Iraq, Laos, Libya, Nigeria, North Korea, Russia, Syria, Turkmenistan, Uzbekistan, Venezuela, or the Crimea, Donetsk, and Luhansk regions of Ukraine.
-- Flint 40B Free is free on Redcode for a limited time. The team is using this time to collect feedback and improve the model.
-- Hy4 flash Free is free on Redcode for a limited time. Its provider follows a zero-retention policy and does not use your data for model training.
-- Jev 1.13 Free is available on Redcode for a limited time.
+- DeepSeek V4.1 Flash Free is free on RedCode for a limited time. Its provider follows a zero-retention policy and does not use your data for model training.
+- MiMo-V2.6-Flash Free is available on RedCode for a limited time. The team is using this time to collect feedback.
+- Nemotron 3.5 Lightning Free is available on RedCode for a limited time. The team is using this time to collect feedback and improve the model.
+- Nemotron 3.5 Super VL Free is available on RedCode for a limited time. The team is using this time to collect feedback and improve the model.
+- Big Pickle is a stealth model that's free on RedCode for a limited time. The team is using this time to collect feedback and improve the model.
+- Tidepool Alpha Free is a stealth model that's free on RedCode for a limited time. The team is using this time to collect feedback and improve the model.
+- Seaglass Alpha Free is a stealth model that's free on RedCode for a limited time. The team is using this time to collect feedback and improve the model.
+- Iceman Free is a stealth model that's free on RedCode for a limited time. The team is using this time to collect feedback and improve the model.
+- Beam Free is free on RedCode for a limited time. Its provider does not use your data for model training and retains it for 30 days for safety reasons. It's not available in Angola, Belarus, Cambodia, China (including Hong Kong and Macau), Cuba, the Democratic Republic of the Congo, Equatorial Guinea, Iran, Iraq, Laos, Libya, Nigeria, North Korea, Russia, Syria, Turkmenistan, Uzbekistan, Venezuela, or the Crimea, Donetsk, and Luhansk regions of Ukraine.
+- Flint 40B Free is free on RedCode for a limited time. The team is using this time to collect feedback and improve the model.
+- Hy4 flash Free is free on RedCode for a limited time. Its provider follows a zero-retention policy and does not use your data for model training.
+- Jev 1.13 Free is available on RedCode for a limited time.
 
-To hide free models in Redcode, set `OPENCODE_DISABLE_FREE_MODELS=1`. See [free models](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/models.md#free-models).
+To hide free models in RedCode, set `OPENCODE_DISABLE_FREE_MODELS=1`. See [free models](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/models.md#free-models).
 
 [Contact us](mailto:help@anoma.ly) if you have any questions.
 
@@ -529,7 +528,8 @@ Share Console models with your team from a [workspace](https://raw.githubusercon
 There are many models available, but only a few work well as coding agents. Providers also vary in configuration,
 performance, and quality, so a model accessed through a gateway such as OpenRouter may perform differently.
 
-<Callout type="tip">We tested a select group of models and providers that work well with Redcode.</Callout>
+> [!TIP]
+> We tested a select group of models and providers that work well with RedCode.
 
 To build this catalog, we:
 
@@ -546,4 +546,4 @@ We built Console to:
 1. **Benchmark** the best models and providers for coding agents.
 2. Provide the **highest quality** options without downgrading performance or routing to cheaper providers.
 3. Pass along **price drops** by selling at cost, with markup only to cover processing fees.
-4. Have **no lock-in**: use Console with any coding agent, or use another provider with Redcode.
+4. Have **no lock-in**: use Console with any coding agent, or use another provider with RedCode.

@@ -1,6 +1,6 @@
 ---
 title: "Settings"
-description: "Configure every Redcode CLI and TUI setting."
+description: "Configure every RedCode CLI and TUI setting."
 ---
 
 CLI settings control the terminal clients only. They are separate from the server and project settings in
@@ -8,17 +8,17 @@ CLI settings control the terminal clients only. They are separate from the serve
 
 Press `Ctrl+P`, then select **Open settings** to change common settings from the TUI.
 
-<img src={`${import.meta.env.BASE_URL}assets/cli/settings.png`} alt="Redcode TUI settings dialog" />
+<img src={`${import.meta.env.BASE_URL}assets/cli/settings.png`} alt="RedCode TUI settings dialog" />
 
 ## Configuration file
 
-Redcode stores CLI settings in one global file:
+RedCode stores CLI settings in one global file:
 
 ```text
 ~/.config/redcode/cli.json
 ```
 
-When `$XDG_CONFIG_HOME` is set, Redcode uses:
+When `$XDG_CONFIG_HOME` is set, RedCode uses:
 
 ```text
 $XDG_CONFIG_HOME/redcode/cli.json
@@ -32,7 +32,7 @@ There is no project-local CLI settings file. Add the published JSON Schema for v
 }
 ```
 
-Redcode adds `$schema` when it creates or migrates this file. Valid edits reload while the TUI is running.
+RedCode adds `$schema` when it creates or migrates this file. Valid edits reload while the TUI is running.
 
 Unknown settings are ignored. Keep `$schema` so your editor flags invalid values.
 
@@ -56,7 +56,7 @@ Set `REDCODE_CLI_CONFIG_CONTENT` to apply CLI settings from inline JSON:
 REDCODE_CLI_CONFIG_CONTENT='{"tabs":{"mode":"off"}}' opencode
 ```
 
-Redcode merges the inline settings over the global `cli.json`. Nested objects are merged, while arrays and scalar
+RedCode merges the inline settings over the global `cli.json`. Nested objects are merged, while arrays and scalar
 values from the environment replace global values. Inline settings remain authoritative while the variable is set.
 
 ## Appearance
@@ -175,7 +175,7 @@ Configure the persistent session tab strip:
 }
 ```
 
-The legacy boolean `tabs.enabled` setting remains supported: `true` is `on` and `false` is `off`. Redcode reads it without rewriting the config file.
+The legacy boolean `tabs.enabled` setting remains supported: `true` is `on` and `false` is `off`. RedCode reads it without rewriting the config file.
 
 <div class="docs-table-scroll" role="region" aria-label="Tab settings" tabIndex={0}>
 

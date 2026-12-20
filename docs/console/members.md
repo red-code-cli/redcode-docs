@@ -1,6 +1,6 @@
 ---
 title: "Members"
-description: "Invite people to a Redcode Console workspace, manage their roles, and remove them."
+description: "Invite people to a RedCode Console workspace, manage their roles, and remove them."
 ---
 
 Owners and admins manage people from **Settings › Members**. Open a member to see their usage and budget policies.
@@ -11,15 +11,14 @@ Owners and admins manage people from **Settings › Members**. Open a member to 
 2. Add one or more email addresses. Separate them with spaces, commas, or semicolons, or paste a list.
 3. Click **Send invitations**.
 
-Each person receives an email titled **Join Acme Inc. on Redcode** with a **Join workspace** button.
+Each person receives an email titled **Join Acme Inc. on RedCode** with a **Join workspace** button.
 
 Invitations expire after 7 days. Everyone joins as **Member**; [change their role](#change-a-role) after they join.
 
-<Callout>
-  On [Redcode Go](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/go.md) and Go Plus, people you invite use free models or the workspace balance. To give
-  everyone their own Go limits, upgrade to Go Teams ($20 per member per month, 2-member minimum). Each member after the
-  second is charged $20 a month from when they join.
-</Callout>
+> [!NOTE]
+> On [RedCode Go](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/go.md) and Go Plus, people you invite use free models or the workspace balance. To give
+> everyone their own Go limits, upgrade to Go Teams ($20 per member per month, 2-member minimum). Each member after the
+> second is charged $20 a month from when they join.
 
 Members can also join automatically:
 

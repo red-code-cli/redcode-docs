@@ -15,7 +15,7 @@ Run it from the TUI with a target:
 /review src/auth.ts
 ```
 
-Redcode submits `Review src/auth.ts for bugs and missing tests.` as a user prompt.
+RedCode submits `Review src/auth.ts for bugs and missing tests.` as a user prompt.
 
 ## Markdown
 
@@ -49,7 +49,7 @@ Review $ARGUMENTS. Report bugs first.
 
 ## JSON
 
-Define commands under `commands` in any Redcode JSON or JSONC [configuration file](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/config.md). Each command requires a
+Define commands under `commands` in any RedCode JSON or JSONC [configuration file](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/config.md). Each command requires a
 `template`.
 
 ```jsonc title="redcode.jsonc"
@@ -121,11 +121,11 @@ The highest-numbered placeholder consumes its argument and everything after it. 
 Compare $1 with $2.
 ```
 
-For `/compare api stable branch`, Redcode submits `Compare api with stable branch.`
+For `/compare api stable branch`, RedCode submits `Compare api with stable branch.`
 
 ## Fallback
 
-When a template has no `$ARGUMENTS` or positional placeholder, Redcode appends non-empty arguments after a blank line.
+When a template has no `$ARGUMENTS` or positional placeholder, RedCode appends non-empty arguments after a blank line.
 
 ```md title=".redcode/commands/explain.md"
 Explain this code clearly.
@@ -149,7 +149,7 @@ Review this diff:
 !`git diff --stat && git diff`
 ```
 
-Redcode runs each block with the configured shell in the active project location and inserts its combined output.
+RedCode runs each block with the configured shell in the active project location and inserts its combined output.
 Argument placeholders are expanded first:
 
 ```md title=".redcode/commands/history.md"
@@ -160,10 +160,9 @@ Summarize these commits:
 
 For `/history 5`, the shell receives `git log --oneline -5`. Do not place untrusted arguments inside shell blocks.
 
-<Callout type="warning">
-  Shell blocks run when Redcode evaluates the command, outside the agent's tool permission flow. Only use commands from
-  sources you trust.
-</Callout>
+> [!WARNING]
+> Shell blocks run when RedCode evaluates the command, outside the agent's tool permission flow. Only use commands from
+> sources you trust.
 
 ## Attachments
 
@@ -173,7 +172,7 @@ Stored templates do not expand `@path`; it remains ordinary prompt text.
 Review @README.md.
 ```
 
-To attach a file, add it through the composer when invoking the command. Redcode preserves those composer attachments
+To attach a file, add it through the composer when invoking the command. RedCode preserves those composer attachments
 when it submits the expanded prompt.
 
 ## Execution
@@ -222,7 +221,7 @@ subagent: true
 Audit $ARGUMENTS for bugs and missing tests.
 ```
 
-The parent stays available and keeps its agent and model. Redcode sends the child's result or failure back to the parent
+The parent stays available and keeps its agent and model. RedCode sends the child's result or failure back to the parent
 when the child finishes.
 
 | Value | Behavior |
@@ -251,18 +250,18 @@ Markdown and JSON commands share one registry. Later sources replace earlier com
 ```
 
 Project sources take precedence over global sources, and nearer project sources take precedence over ancestor sources.
-A custom definition can also replace an earlier built-in command. Redcode reloads command files and configuration changes
+A custom definition can also replace an earlier built-in command. RedCode reloads command files and configuration changes
 automatically.
 
 ```md title=".redcode/commands/review.md"
 Review only the staged changes: !`git diff --cached`
 ```
 
-Saving this file updates `/review` without restarting Redcode.
+Saving this file updates `/review` without restarting RedCode.
 
 ## Built-in Workflows
 
-Redcode includes **23** built-in `/` composer commands ready out of the box:
+RedCode includes **23** built-in `/` composer commands ready out of the box:
 
 - **Core Coding & Planning:** `/init`, `/review`, `/architect`, `/debug`, `/test`, `/security`
 - **Verification Gates & Proofs:** `/gate` (`smart_gate` incremental blast-radius check), `/spec` (`spec_guard` stateful invariant prover), `/equiv` (`equiv_check` differential baseline comparison)

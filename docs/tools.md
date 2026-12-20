@@ -1,9 +1,9 @@
 ---
 title: "Tools"
-description: "Redcode's built-in tools read and edit files, run shell commands, fetch and search the web, start subagents, and drive a browser."
+description: "RedCode's built-in tools read and edit files, run shell commands, fetch and search the web, start subagents, and drive a browser."
 ---
 
-Ask for the outcome you want. Redcode chooses the available tools, requests
+Ask for the outcome you want. RedCode chooses the available tools, requests
 approval when required, and returns the result.
 
 ```text
@@ -74,7 +74,7 @@ is true.
 In src/config.ts, replace the unique text "timeout: 60" with "timeout: 30".
 ```
 
-Use `edit` for a focused change. Redcode may format the file after writing it.
+Use `edit` for a focused change. RedCode may format the file after writing it.
 Permission: `edit` with the target path as its resource.
 
 ### Write
@@ -99,11 +99,11 @@ sections.
 Use patch to rename src/old.ts to src/new.ts and update its exported name.
 ```
 
-Redcode exposes `patch` for supported GPT models; other models receive `edit`
+RedCode exposes `patch` for supported GPT models; other models receive `edit`
 and `write` instead. Permission: `edit` with every affected path as a resource.
 
-Paths outside the active Location, its project worktree, or the default Redcode workspace (`~/redcode-workspace` / `REDCODE_WORKSPACE_DIR`) are checked
-against `external_directory`, which defaults to `ask` so Redcode stays inside your workspace unless outside access is strictly needed and approved. See
+Paths outside the active Location, its project worktree, or the default RedCode workspace (`~/redcode-workspace` / `REDCODE_WORKSPACE_DIR`) are checked
+against `external_directory`, which defaults to `ask` so RedCode stays inside your workspace unless outside access is strictly needed and approved. See
 [Permissions](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/permissions.md) for path normalization, rule order, and saved
 approvals. To make outside material
 available by name, configure [References](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/references.md).
@@ -279,7 +279,7 @@ The `opencode` Code Mode namespace manages worktrees for the session's project:
   `directory`. The project's worktree configuration selects the destination and
   strategy.
 - `worktree_list` lists the project's worktrees.
-- `worktree_remove` removes a worktree Redcode recorded for the project. Set
+- `worktree_remove` removes a worktree RedCode recorded for the project. Set
   `force` to discard uncommitted changes.
 
 ```text
@@ -292,7 +292,7 @@ action.
 
 ## Browser
 
-The `browser` Code Mode namespace controls the browser attached by the Redcode
+The `browser` Code Mode namespace controls the browser attached by the RedCode
 desktop app. Open a tab, keep its returned `tabID`, then pass that explicit ID to
 every page operation.
 
@@ -325,7 +325,7 @@ complement tools without bypassing their permission checks.
 
 ## Intelligence, Verification & Security Tools
 
-Redcode ships 28+ built-in engineering, verification, security, and orchestration tools ready without extra installs:
+RedCode ships 28+ built-in engineering, verification, security, and orchestration tools ready without extra installs:
 
 - **Navigation & Semantics:** `repo_map` (PageRank symbol map), `lsp` (diagnostics, definition, references, hover, symbols), `ast_search` (structural `$VAR` / `$$$ARGS` queries & outlines), `codebase_search` (BM25 identifier-aware search), `dep_graph` (`blast_radius`, `cycles`, `hubs`), `repo_pack`, `refactor`, `memory`.
 - **History, Data & Verification Gates:** `git_intel` (`hotspots`, `churn`, `diff_audit`, `bisect_run`), `db_intel` (read-only schema & SQL queries), `smart_gate` (incremental blast-radius typecheck + impacted test runner, `/gate`), `spec_guard` (stateful invariant prover + concurrency race checker + minimal counterexample shrinker, `/spec`), `equiv_check` (differential equivalence oracle against git `HEAD` or baseline file, `/equiv`), `test_mutate`, `perf_bench`, `causal_trace`, `semantic_diff`, `verify_claims`.

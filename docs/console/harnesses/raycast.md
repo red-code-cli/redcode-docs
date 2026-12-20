@@ -4,13 +4,13 @@ description: "Use Console and Go models in Raycast AI."
 ---
 
 Use Console and Go models in Raycast AI Chat, Quick AI, and AI Commands through the
-[Redcode extension](https://www.raycast.com/vimtor/opencode). Models provided by extensions require
+[RedCode extension](https://www.raycast.com/vimtor/opencode). Models provided by extensions require
 [Raycast Pro](https://www.raycast.com/pro).
 
 ## Configure
 
 The extension loads the models enabled in your workspace and bills them to it. Choose paid or Go models;
-free-tier chat models require Redcode and return HTTP `403` from Raycast.
+free-tier chat models require RedCode and return HTTP `403` from Raycast.
 
 1. Install the extension from the Raycast Store.
 2. Create a [personal API key](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/index.md#get-an-api-key) and paste it into the extension's **API Key** preference.

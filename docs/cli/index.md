@@ -1,6 +1,6 @@
 ---
 title: "CLI intro"
-description: "Start the Redcode terminal interface, run prompts from scripts and CI, and manage the shared background service."
+description: "Start the RedCode terminal interface, run prompts from scripts and CI, and manage the shared background service."
 ---
 
 Run the CLI in a project to open the full-screen terminal interface:
@@ -12,7 +12,7 @@ redcode
 Pass a directory to work in a different project:
 
 ```bash
-opencode ~/code/my-project
+redcode ~/code/my-project
 ```
 
 Suggested terminals:
@@ -36,7 +36,7 @@ redcode run "Explain this repository"
 
 ## Mini
 
-Use `redcode mini` to start Redcode's minimal interactive interface instead of the full-screen TUI.
+Use `redcode mini` to start RedCode's minimal interactive interface instead of the full-screen TUI.
 
 ```bash
 redcode mini
@@ -46,14 +46,14 @@ Run `redcode mini --help` to see its session, model, agent, prompt, and replay o
 
 ## Background service
 
-By default, Redcode discovers or starts one shared background server for your user account. Every local Redcode client
+By default, RedCode discovers or starts one shared background server for your user account. Every local RedCode client
 connects to that server, which owns sessions, configuration, integrations, permissions, and tool execution.
 
 Use `--standalone` to run with a private server, or `--server` to connect to a specific server URL:
 
 ```bash
 redcode --standalone
-opencode --server http://localhost:4444
+redcode --server http://localhost:4444
 ```
 
 To make private servers the default for CLI commands instead of starting the shared service, disable it:
@@ -96,8 +96,8 @@ Preview the files and installation that will be removed:
 redcode uninstall --dry-run
 ```
 
-Run `redcode uninstall` to confirm removal. Redcode stops registered background services and persistent terminals before
-removing the global cache directory, which is shared by Redcode versions and channels. Session data, configuration, and
+Run `redcode uninstall` to confirm removal. RedCode stops registered background services and persistent terminals before
+removing the global cache directory, which is shared by RedCode versions and channels. Session data, configuration, and
 state are never removed.
 
 - `--force` (`-f`) skips confirmation; use it for noninteractive removal.

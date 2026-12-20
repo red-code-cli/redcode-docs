@@ -1,16 +1,15 @@
 ---
 title: "GUI"
-description: "Build the GUI part of a Redcode plugin for Redcode Desktop with @opencode/plugin/gui."
+description: "Build the GUI part of a RedCode plugin for RedCode Desktop with @opencode/plugin/gui."
 ---
 
-A GUI plugin adds panels, commands, settings pages, and native integrations to Redcode Desktop with the GUI plugin SDK,
+A GUI plugin adds panels, commands, settings pages, and native integrations to RedCode Desktop with the GUI plugin SDK,
 `@opencode/plugin/gui`. It is the `./gui-experimental` part of a [plugin package](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/index.md), alone or beside a
 [server part](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/server.md) and a [TUI part](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/cli.md).
 
-<Callout type="note">
-  The GUI plugin API is experimental and may change between releases. The `-experimental` export name says so in your
-  package.
-</Callout>
+> [!NOTE]
+> The GUI plugin API is experimental and may change between releases. The `-experimental` export name says so in your
+> package.
 
 The `./gui-experimental` file default-exports `Plugin.define`, like the server and TUI parts:
 
@@ -43,7 +42,7 @@ A GUI plugin can run in two processes:
 ## Package
 
 A plugin package can ship server, TUI, and GUI code from one npm package. Add one `./gui-experimental` export beside
-`./tui`, and Redcode Desktop loads it for each plugin on its own background server.
+`./tui`, and RedCode Desktop loads it for each plugin on its own background server.
 
 ```json title="package.json"
 {
@@ -196,15 +195,14 @@ import { readFile } from "node:fs/promises" // The main process; an inert placeh
 
 ## Where GUI entries load
 
-Redcode Desktop loads GUI entries from its own background server, which already loads the plugins from your config, so
+RedCode Desktop loads GUI entries from its own background server, which already loads the plugins from your config, so
 they never add a new source of code. Configure the plugin in the global `redcode.json(c)` to make its GUI available in
 every window.
 
-<Callout type="note">
-  The TUI reads its plugins from `cli.json`, but the desktop app reads only `redcode.json(c)`. A package that shipped
-  only a TUI part, and that users list in `cli.json`, must also be listed in `redcode.json(c)` once it adds
-  `./gui-experimental`.
-</Callout>
+> [!NOTE]
+> The TUI reads its plugins from `cli.json`, but the desktop app reads only `redcode.json(c)`. A package that shipped
+> only a TUI part, and that users list in `cli.json`, must also be listed in `redcode.json(c)` once it adds
+> `./gui-experimental`.
 
 The desktop app's main process lists the plugins and reads their bundles from its own server, with a credential that
 only it holds, and sends windows the same set. A window cannot supply main-process code.
@@ -229,11 +227,10 @@ vite build --watch
 - [**Settings > Extensions > Plugins**](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/plugins.md#desktop) lists the plugin with a switch that turns its GUI off. To
   remove it, remove it from `redcode.json(c)` or run `redcode plugin remove <package>`.
 
-<Callout type="note">
-  The app's own plugins reserve their ids. If your plugin's id is one of them, nests under one with a `.`, has one
-  nested under it, or is in the `redcode` namespace, its GUI does not load, and **Settings > Extensions > Plugins**
-  lists it as not loaded.
-</Callout>
+> [!NOTE]
+> The app's own plugins reserve their ids. If your plugin's id is one of them, nests under one with a `.`, has one
+> nested under it, or is in the `redcode` namespace, its GUI does not load, and **Settings > Extensions > Plugins**
+> lists it as not loaded.
 
 ## Define the GUI plugin
 
@@ -363,7 +360,7 @@ export default Plugin.define({ ...definition, setup, main })
 
 ## Shared context
 
-Both setups receive the plugin's options, a client for the Redcode server, and app metadata, like the server and TUI
+Both setups receive the plugin's options, a client for the RedCode server, and app metadata, like the server and TUI
 parts.
 
 ### Options
@@ -386,7 +383,7 @@ setup(ctx) {
 
 ### Server client
 
-`ctx.client` is the Redcode client of the server that runs the plugin: the desktop app's own server. Use it to call
+`ctx.client` is the RedCode client of the server that runs the plugin: the desktop app's own server. Use it to call
 your server part through its [RPC](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/rpc.md).
 
 ```ts
@@ -2746,7 +2743,7 @@ const limits = () => (session.location ? data.location.usage.limits(session.loca
 
 - `step()` is the assistant step whose tokens fill the context window now, as the app's context ring uses. Compare its
   `tokens` with the model's `limit.context` from `data.location.model.list`.
-- `limits()` holds the Redcode Console budgets and Go plan allowance once `data.location.usage.sync(location)` has
+- `limits()` holds the RedCode Console budgets and Go plan allowance once `data.location.usage.sync(location)` has
   loaded them. It is `null` when the server reports none.
 
 ### Tabs
@@ -3324,7 +3321,7 @@ interface Browser {
 
 ## The main process
 
-On Redcode Desktop, a plugin's `main` setup runs once in the Electron main process as an app-wide singleton. It has
+On RedCode Desktop, a plugin's `main` setup runs once in the Electron main process as an app-wide singleton. It has
 full access to Node.js built-ins, `electron`, and the main host APIs. Pass it to `Plugin.define` in the plugin's
 [`./gui-experimental` file](#define-the-gui-plugin), beside the window `setup` or on its own.
 
@@ -3389,7 +3386,7 @@ main(ctx) {
 - `ctx.windows` lists the app's windows and reports when one opens or closes.
 - `ctx.embeds` places a `WebContentsView` in a window's layout; see [Embedded web views](#embedded-web-views).
 - `ctx.serverEndpoints.get(id)` returns a server's URL and credentials. The desktop app's own server is `"sidecar"`.
-- `ctx.cli` describes the Redcode CLI the desktop app runs.
+- `ctx.cli` describes the RedCode CLI the desktop app runs.
 - `ctx.log.write` writes to the desktop log file.
 
 #### Reference

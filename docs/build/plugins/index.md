@@ -1,9 +1,9 @@
 ---
 title: "Building plugins"
-description: "Build a Redcode plugin: one package with a server part, a TUI part, a GUI part, or any combination."
+description: "Build a RedCode plugin: one package with a server part, a TUI part, a GUI part, or any combination."
 ---
 
-Plugins modify Redcode's behavior and add new features. A plugin is one package with a server part, a TUI part, a GUI
+Plugins modify RedCode's behavior and add new features. A plugin is one package with a server part, a TUI part, a GUI
 part, or any combination.
 
 ```ts title=".redcode/plugins/example/index.ts"
@@ -17,7 +17,7 @@ export default Plugin.define({
 })
 ```
 
-Migrating an existing Redcode 1 plugin? Follow the [V1 plugin migration guide](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/migrate-v1.md).
+Migrating an existing RedCode 1 plugin? Follow the [V1 plugin migration guide](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/migrate-v1.md).
 
 ## Parts
 
@@ -41,11 +41,11 @@ Each part is an export of the package. Every part's SDK comes from the one `@ope
 }
 ```
 
-- **Server** (`.` or `./server`) runs in the Redcode server with `@opencode/plugin`. It adds tools, hooks,
+- **Server** (`.` or `./server`) runs in the RedCode server with `@opencode/plugin`. It adds tools, hooks,
   integrations, commands, and agents. See [Server](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/server.md), or [Effect plugins](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/effect.md)
   for the Effect API.
 - **TUI** (`./tui`) runs in the terminal UI with `@opencode/plugin/tui`. See [TUI](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/cli.md).
-- **GUI** (`./gui-experimental`) runs its `setup` in every Redcode Desktop window and its `main` in the desktop app's
+- **GUI** (`./gui-experimental`) runs its `setup` in every RedCode Desktop window and its `main` in the desktop app's
   main process, with `@opencode/plugin/gui`. See [GUI](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/gui/index.md).
 - **RPC** (`./rpc`) is a typed contract that the server part implements and the other parts and clients call. See
   [RPC](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/rpc.md).
@@ -81,7 +81,7 @@ plugin directories from other locations, add them to `plugins` in `redcode.json(
 }
 ```
 
-- One entry loads every part. The TUI loads the TUI parts of the plugins its server loads, and Redcode Desktop loads
+- One entry loads every part. The TUI loads the TUI parts of the plugins its server loads, and RedCode Desktop loads
   the GUI parts of the plugins in your global `redcode.json(c)`.
 - A package with only a TUI part goes in [`cli.json`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/cli/plugins.md) instead.
 - A local plugin directory with a `package.json` `name` and `exports` loads its parts through them, like the published
@@ -102,18 +102,18 @@ npm publish
   your implementation.
 - Build the GUI bundle before you publish, and include it through `files`. See
   [Build the bundle](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/gui/index.md#build-the-bundle).
-- Use versions compatible with the Redcode release you target, and test the installed package, not only a
+- Use versions compatible with the RedCode release you target, and test the installed package, not only a
   workspace-linked copy. Publish a compatible plugin update when you adopt a newer API contract.
 
 <CardGroup cols={2}>
   <Card title="Server" href="/build/plugins/server">
-    Add tools, hooks, integrations, commands, and agents in the Redcode server.
+    Add tools, hooks, integrations, commands, and agents in the RedCode server.
   </Card>
   <Card title="TUI" href="/build/plugins/cli">
     Add commands, routes, slots, and Markdown renderers to the terminal UI.
   </Card>
   <Card title="GUI" href="/build/plugins/gui">
-    Add panels, commands, settings pages, and native integrations to Redcode Desktop.
+    Add panels, commands, settings pages, and native integrations to RedCode Desktop.
   </Card>
   <Card title="RPC" href="/build/plugins/rpc">
     Expose typed methods and events from the server part to the other parts and to clients.

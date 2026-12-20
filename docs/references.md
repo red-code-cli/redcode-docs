@@ -1,9 +1,9 @@
 ---
 title: "References"
-description: "Give Redcode named access to local directories and Git repositories outside the current project, then attach them to prompts."
+description: "Give RedCode named access to local directories and Git repositories outside the current project, then attach them to prompts."
 ---
 
-References give Redcode named access to directories outside the current
+References give RedCode named access to directories outside the current
 project. Add one in `redcode.json` or `redcode.jsonc`, then attach its alias in
 your client when you need it.
 
@@ -60,10 +60,9 @@ Use the string shorthand when no other fields are needed:
 }
 ```
 
-<Callout type="note">
-  A shorthand string is a local path only when it starts with `.`, `/`, or `~`. Use `./docs`, not `docs`; a bare `docs`
-  value is interpreted as a Git repository.
-</Callout>
+> [!NOTE]
+> A shorthand string is a local path only when it starts with `.`, `/`, or `~`. Use `./docs`, not `docs`; a bare `docs`
+> value is interpreted as a Git repository.
 
 ## Git
 
@@ -104,7 +103,7 @@ Use the string shorthand to follow the remote's default branch:
 }
 ```
 
-Without `branch`, Redcode checks out and refreshes the remote's default branch.
+Without `branch`, RedCode checks out and refreshes the remote's default branch.
 Branch names may contain letters, numbers, `/`, `_`, `.`, and `-`, but cannot
 start with `-` or contain `..`.
 
@@ -121,7 +120,7 @@ start with `-` or contain `..`.
 
 ## Storage
 
-Redcode normalizes each remote and stores one checkout per remote and branch
+RedCode normalizes each remote and stores one checkout per remote and branch
 under its global data directory. Without an explicit branch, the path uses this
 shape:
 
@@ -177,10 +176,9 @@ Attachment created → cached content
 Background refresh completes → later tool read sees newer content
 ```
 
-<Callout type="warning">
-  Cached checkouts are shared and can update while an agent is using them. Avoid editing cached checkouts because a
-  refresh resets them.
-</Callout>
+> [!WARNING]
+> Cached checkouts are shared and can update while an agent is using them. Avoid editing cached checkouts because a
+> refresh resets them.
 
 ## Guidance
 

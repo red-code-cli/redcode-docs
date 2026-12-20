@@ -1,6 +1,6 @@
 ---
 title: "CLI commands"
-description: "Reference for the opencode command line."
+description: "Reference for the RedCode CLI (redcode) commands and flags."
 ---
 
 Every command accepts `--help` for its full flag list, for example `redcode run --help`. Some server-backed commands accept `--standalone` to run a private server or `--server <url>` to target a specific one; check the command's help for its supported flags.
@@ -26,7 +26,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: npm install --global @opencode/cli
+      - name: Install RedCode CLI (Linux ARM64)
+        run: |
+          BASE="https://github.com/red-code-cli/redcodecli/releases/latest/download"
+          curl -fsSL -o SHA256SUMS "$BASE/SHA256SUMS"
+          curl -fsSL -o redcode-linux-arm64.tar.gz "$BASE/redcode-linux-arm64.tar.gz"
+          sha256sum -c SHA256SUMS --ignore-missing
+          mkdir -p "$HOME/.redcode/bin"
+          tar -xzf redcode-linux-arm64.tar.gz -C "$HOME/.redcode/bin" redcode
+          chmod +x "$HOME/.redcode/bin/redcode"
+          echo "$HOME/.redcode/bin" >> "$GITHUB_PATH"
       - run: redcode run --standalone --model anthropic/claude-sonnet-5-5 "Review this repository for correctness and summarize any issues."
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -594,7 +603,7 @@ $ redcode debug --help
 
 ## upgrade
 
-Upgrades Redcode to the latest or a specific version. Alias: `update`.
+Upgrades RedCode to the latest or a specific version. Alias: `update`.
 
 ```bash
 $ redcode upgrade
@@ -614,7 +623,7 @@ $ redcode upgrade --help
 
 ## uninstall
 
-Stops background services, removes the global cache, and uninstalls Redcode. Session data, configuration, and
+Stops background services, removes the global cache, and uninstalls RedCode. Session data, configuration, and
 state are not removed.
 
 ```bash

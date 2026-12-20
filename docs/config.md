@@ -1,9 +1,9 @@
 ---
 title: "Config"
-description: "Configure Redcode in redcode.json or redcode.jsonc, and see where config files live, how they take precedence, and how to substitute variables."
+description: "Configure RedCode in redcode.json or redcode.jsonc, and see where config files live, how they take precedence, and how to substitute variables."
 ---
 
-Create `redcode.jsonc` in your project to configure Redcode. Add the schema for editor validation (`https://opencode.ai/config.json` is kept intentionally for JSON schema compatibility), then set only the options you need.
+Create `redcode.jsonc` in your project to configure RedCode. Add the schema for editor validation (`https://opencode.ai/config.json` is kept intentionally for JSON schema compatibility), then set only the options you need.
 
 ```jsonc title="redcode.jsonc"
 {
@@ -12,11 +12,11 @@ Create `redcode.jsonc` in your project to configure Redcode. Add the schema for 
 }
 ```
 
-You can also ask Redcode to update this file for you.
+You can also ask RedCode to update this file for you.
 
 ## Format
 
-Redcode supports JSON and JSONC. Use JSONC when you want comments or trailing commas.
+RedCode supports JSON and JSONC. Use JSONC when you want comments or trailing commas.
 
 ```jsonc title="redcode.jsonc"
 {
@@ -48,7 +48,7 @@ for every user on the machine:
 └── skills/deploy/SKILL.md
 ```
 
-On macOS, Redcode also reads managed preferences that MDM tools deploy for the
+On macOS, RedCode also reads managed preferences that MDM tools deploy for the
 `ai.redcode.managed` domain. A user-specific profile replaces the
 machine-wide one:
 
@@ -76,13 +76,13 @@ Put project settings in either of these files:
 /home/user/projects/my-app/.redcode/redcode.json(c)
 ```
 
-Redcode searches from the current directory to the filesystem root. It first
+RedCode searches from the current directory to the filesystem root. It first
 merges direct `redcode.json(c)` files from the farthest directory to the
 closest, then merges files inside `.redcode` directories in the same order.
 This means every discovered `.redcode` config overrides every direct config.
 Use one form throughout a directory tree unless you need that behavior.
 
-For example, start Redcode from `/home/user/projects/acme/packages/web`:
+For example, start RedCode from `/home/user/projects/acme/packages/web`:
 
 ```text
 /etc/redcode/redcode.json
@@ -96,7 +96,7 @@ For example, start Redcode from `/home/user/projects/acme/packages/web`:
         └── src/
 ```
 
-Redcode applies these files from lowest to highest precedence:
+RedCode applies these files from lowest to highest precedence:
 
 1. `~/.config/redcode/redcode.json`
 2. `/home/user/projects/acme/redcode.json`
@@ -111,7 +111,7 @@ policies outrank all of them.
 
 ## Schema
 
-The complete Redcode configuration schema is available at
+The complete RedCode configuration schema is available at
 [opencode.ai/config.json](https://opencode.ai/config.json).
 
 Add the `$schema` field to your configuration file to enable validation and
@@ -179,7 +179,7 @@ Project-level values are ignored.
 
 ### Username
 
-Set a username. Redcode accepts this field but does not display it in
+Set a username. RedCode accepts this field but does not display it in
 conversations.
 
 ```jsonc
@@ -318,7 +318,7 @@ Set the maximum number of lines and bytes retained from a tool result.
 
 ### Search
 
-Choose how Redcode searches the web. Use `"random"` to select an available
+Choose how RedCode searches the web. Use `"random"` to select an available
 provider automatically.
 
 ```jsonc
@@ -417,7 +417,7 @@ considerations, and [cache lifetime](https://raw.githubusercontent.com/red-code-
 
 ### Skills
 
-Add directories or URLs that Redcode should search for agent skills.
+Add directories or URLs that RedCode should search for agent skills.
 
 ```jsonc
 {
@@ -446,7 +446,7 @@ See the [commands guide](https://raw.githubusercontent.com/red-code-cli/redcode-
 
 ### Instructions
 
-Declare additional instruction files, globs, or HTTP(S) URLs. Redcode loads
+Declare additional instruction files, globs, or HTTP(S) URLs. RedCode loads
 them alongside discovered `AGENTS.md` files.
 
 ```jsonc
@@ -481,7 +481,7 @@ See the [references guide](https://raw.githubusercontent.com/red-code-cli/redcod
 
 ### Worktrees
 
-Set the parent directory for new local worktrees. Redcode appends the requested or generated worktree name.
+Set the parent directory for new local worktrees. RedCode appends the requested or generated worktree name.
 
 ```jsonc
 {
@@ -617,10 +617,9 @@ These are useful for:
 
 ## Experimental
 
-<Callout type="warning">
-  Experimental settings may change, break, or be removed in any release without notice. Don't rely on them for stable
-  workflows.
-</Callout>
+> [!WARNING]
+> Experimental settings may change, break, or be removed in any release without notice. Don't rely on them for stable
+> workflows.
 
 All experimental settings live under the `experimental` key:
 
@@ -648,7 +647,7 @@ start another subagent.
 ### Image generation
 
 `image_generate` sets the default model for the [`generate_image`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/tools.md#image-generate) tool, as
-`providerID/modelID`, optionally with `#variant`. When that model isn't available or can't handle a request, Redcode
+`providerID/modelID`, optionally with `#variant`. When that model isn't available or can't handle a request, RedCode
 picks another image model automatically.
 
 ```jsonc
@@ -663,7 +662,7 @@ picks another image model automatically.
 
 ### Location idle timeout
 
-`location_idle_timeout` controls how long a project location can go without session activity before Redcode unloads
+`location_idle_timeout` controls how long a project location can go without session activity before RedCode unloads
 its services. It takes a duration such as `"2 hours"` and defaults to `"60 minutes"`. Running sessions and background
 jobs keep a location loaded. Set it to `false` to never unload idle locations. Project config can override the global
 value.

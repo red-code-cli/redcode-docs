@@ -1,6 +1,6 @@
 ---
 title: "Basics"
-description: "Create, switch, rename, and delete Redcode Console workspaces, and understand member roles."
+description: "Create, switch, rename, and delete RedCode Console workspaces, and understand member roles."
 ---
 
 A workspace holds everything in the [Console](https://opencode.ai/console): members, credits, budgets, providers,
@@ -29,16 +29,16 @@ Pick another workspace from the workspace menu. Console keeps you on the same pa
 
 Pending invitations appear at the top of the same menu. See [Members](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/members.md#accept-an-invitation).
 
-## Connect Redcode
+## Connect RedCode
 
-Run `/connect` in Redcode and choose the workspace in the browser. Redcode then uses that workspace's models,
+Run `/connect` in RedCode and choose the workspace in the browser. RedCode then uses that workspace's models,
 policies, and budgets.
 
 ```text
 /connect
 ```
 
-Run `/connect` again to switch Redcode to another workspace. Workspace [policies](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/policies.md#console) are replaced
+Run `/connect` again to switch RedCode to another workspace. Workspace [policies](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/policies.md#console) are replaced
 with the new workspace's, and cleared when you disconnect.
 
 ## Roles
@@ -47,7 +47,7 @@ Every member has one role. New members always join as **Member**.
 
 | Role   | Can do                                                                                                               |
 | ------ | -------------------------------------------------------------------------------------------------------------------- |
-| Member | Use Redcode, see their own usage, logs, and budget.                                                                 |
+| Member | Use RedCode, see their own usage, logs, and budget.                                                                 |
 | Admin  | Everything a member can, plus manage members, billing, budgets, providers, policies, service accounts, and settings. |
 | Owner  | Everything an admin can, plus manage SSO and directory sync, grant the Owner role, and delete the workspace.         |
 
@@ -82,7 +82,8 @@ Deletion is immediate and cannot be undone:
 - An active Go subscription ends.
 - Any remaining credit balance is forfeited.
 
-<Callout type="warning">Deletion is blocked while a payment is processing. Try again in a few minutes.</Callout>
+> [!WARNING]
+> Deletion is blocked while a payment is processing. Try again in a few minutes.
 
 ## Leave a workspace
 

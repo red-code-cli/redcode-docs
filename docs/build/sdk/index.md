@@ -1,10 +1,10 @@
 ---
 title: "SDK overview"
-description: "Host Redcode inside your application with @opencode/sdk, which serves the API in memory with no HTTP listener."
+description: "Host RedCode inside your application with @opencode/sdk, which serves the API in memory with no HTTP listener."
 ---
 
-`@opencode/sdk` hosts Redcode directly inside your application. Unlike the
-[network client](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/client/index.md), it assembles the Redcode server and routes API
+`@opencode/sdk` hosts RedCode directly inside your application. Unlike the
+[network client](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/client/index.md), it assembles the RedCode server and routes API
 calls through its HTTP router in memory. It opens no HTTP listener and adds no
 network hop between the client and server.
 
@@ -72,7 +72,7 @@ iteration to cancel its response body.
 
 ## Customize
 
-Customize your Redcode instance by registering plugins. Pass plugins to
+Customize your RedCode instance by registering plugins. Pass plugins to
 `Redcode.create()` to customize agents, models, tools, and other behavior when
 the embedded host starts:
 

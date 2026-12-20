@@ -3,10 +3,10 @@ title: "Effect plugins"
 description: "Write server plugins with the Effect-native plugin API."
 ---
 
-`@opencode/plugin/effect` is the Effect-native version of the Redcode plugin API. Its context operations return
+`@opencode/plugin/effect` is the Effect-native version of the RedCode plugin API. Its context operations return
 Effects or Streams, callbacks return Effects, and plugin lifetime is represented by `Scope`.
 
-Redcode provides `effect` (including exported `effect/*` subpaths) and `@opencode/plugin` at runtime when loading
+RedCode provides `effect` (including exported `effect/*` subpaths) and `@opencode/plugin` at runtime when loading
 plugins and their `node_modules` dependencies. Install them as peer/dev dependencies for local type-checking and testing
 rather than bundling them into your plugin.
 
@@ -98,8 +98,8 @@ effect: (ctx) =>
 
 ### Context
 
-The context exposes the Effect client for the connected Redcode server plus plugin-only transforms, hooks, storage,
-reloads, and options. It does not expose Redcode's private Core services.
+The context exposes the Effect client for the connected RedCode server plus plugin-only transforms, hooks, storage,
+reloads, and options. It does not expose RedCode's private Core services.
 
 ```ts
 effect: (ctx) =>
@@ -184,7 +184,7 @@ export default Plugin.define({
 
 ## Transforms
 
-Transforms synchronously edit state through an editor. Redcode applies transforms in registration order within each
+Transforms synchronously edit state through an editor. RedCode applies transforms in registration order within each
 domain. Sources contribute providers and immutable model definitions first; model transforms then edit the active
 providers' candidates. Yielding the registration keeps it in the plugin scope.
 
@@ -284,7 +284,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema: [`Agent.Info`](/api#schema-Agent.Info).
+Schema: [`Agent.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md).
 
 ```ts
 interface AgentEditor {
@@ -348,7 +348,7 @@ effect: (ctx) =>
   }),
 ```
 
-For account-specific discovery, pass the connection used to load the inventory as `sourceConnection`. Redcode excludes
+For account-specific discovery, pass the connection used to load the inventory as `sourceConnection`. RedCode excludes
 that provider while another connection is selected, until your plugin publishes its refreshed inventory.
 
 {/* prettier-ignore */}
@@ -361,7 +361,7 @@ yield* ctx.provider.transform((editor) => {
 })
 ```
 
-Schemas: [`Provider.Info`](/api#schema-Provider.Info), [`Model.Info`](/api#schema-Model.Info).
+Schemas: [`Provider.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Model.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md).
 
 ```ts
 interface ProviderRecord {
@@ -421,7 +421,7 @@ effect: (ctx) =>
   }),
 ```
 
-Callbacks edit raw model overrides. Provider defaults are merged once when Redcode commits the result; unchanged reads
+Callbacks edit raw model overrides. Provider defaults are merged once when RedCode commits the result; unchanged reads
 reuse that result. `editor.provider` reads immutable source definitions, including inactive templates, rather than
 model-transform output.
 
@@ -440,7 +440,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema: [`Model.Info`](/api#schema-Model.Info).
+Schema: [`Model.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md).
 
 ```ts
 interface ModelEditor {
@@ -501,8 +501,8 @@ effect: (ctx) =>
   }),
 ```
 
-Schemas: [`Command.Info`](/api#schema-Command.Info),
-[`Session.Inbox.Delivery`](/api#schema-Session.Inbox.Delivery).
+Schemas: [`Command.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`Session.Inbox.Delivery`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md).
 
 ```ts
 interface CommandInvocation {
@@ -599,8 +599,8 @@ effect: (ctx) =>
   }),
 ```
 
-Schemas: [`Integration.Info`](/api#schema-Integration.Info), [`Integration.Method`](/api#schema-Integration.Method),
-[`Connection.Info`](/api#schema-Connection.Info), [`Form.Answer`](/api#schema-Form.Answer).
+Schemas: [`Integration.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Integration.Method`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`Connection.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Form.Answer`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md).
 
 ```ts
 type IntegrationOAuthAuthorization = {
@@ -673,7 +673,7 @@ effect: (ctx) =>
 ```
 
 Set `disabled: true` in a transform to disable a server and disconnect it, or `disabled: false` to enable it and allow
-Redcode to connect. Redcode reconciles server lifecycle from the transformed configuration.
+RedCode to connect. RedCode reconciles server lifecycle from the transformed configuration.
 
 Call `reload()` after external state used by a transform changes to reapply transforms and reconcile the servers.
 
@@ -685,8 +685,8 @@ effect: (ctx) =>
   }),
 ```
 
-Schemas: [`Mcp.Server`](/api#schema-Mcp.Server), [`Mcp.LocalConfigEncoded`](/api#schema-Mcp.LocalConfigEncoded),
-[`Mcp.RemoteConfigEncoded`](/api#schema-Mcp.RemoteConfigEncoded).
+Schemas: [`Mcp.Server`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Mcp.LocalConfigEncoded`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`Mcp.RemoteConfigEncoded`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md).
 
 ```ts
 interface MCPEditor {
@@ -730,7 +730,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schemas: [`Plugin.Info`](/api#schema-Plugin.Info), [`Plugin.Source`](/api#schema-Plugin.Source).
+Schemas: [`Plugin.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Plugin.Source`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md).
 
 ```ts
 interface PluginApi<E = never> {
@@ -772,8 +772,8 @@ effect: (ctx) =>
   }),
 ```
 
-Schemas: [`Reference.Info`](/api#schema-Reference.Info), [`Reference.LocalSource`](/api#schema-Reference.LocalSource),
-[`Reference.GitSource`](/api#schema-Reference.GitSource).
+Schemas: [`Reference.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Reference.LocalSource`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`Reference.GitSource`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md).
 
 ```ts
 interface ReferenceEditor {
@@ -875,10 +875,10 @@ effect: (ctx) =>
   }),
 ```
 
-Schemas: [`Session.Info`](/api#schema-Session.Info), [`Model.Ref`](/api#schema-Model.Ref),
-[`Session.Inbox.User`](/api#schema-Session.Inbox.User),
-[`Session.Inbox.Synthetic`](/api#schema-Session.Inbox.Synthetic),
-[`InstructionEntry.Info`](/api#schema-InstructionEntry.Info).
+Schemas: [`Session.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Model.Ref`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`Session.Inbox.User`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`Session.Inbox.Synthetic`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`InstructionEntry.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md).
 
 ```ts
 type SessionDomain = Pick<
@@ -939,7 +939,7 @@ effect: (ctx) =>
   }),
 ```
 
-Schema: [`Skill.Info`](/api#schema-Skill.Info).
+Schema: [`Skill.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md).
 
 ```ts
 interface SkillEditor {
@@ -1002,7 +1002,7 @@ Register typed tools with Effect `Schema`. The executor receives decoded input a
 output, display content, or metadata.
 
 The editor supports `add`, `update`, and `remove`. The transform callback is synchronous: it must not return an Effect or Promise. Load
-external data before registering or reloading. Redcode replays active transforms in registration order on a fresh
+external data before registering or reloading. RedCode replays active transforms in registration order on a fresh
 editor; for the same effective tool name, a later valid registration overrides an earlier one.
 
 ```ts
@@ -1061,8 +1061,8 @@ Each model request captures a tool snapshot. Reload and disposal affect future s
 executors already captured by an existing request. Executors that close over mutable plugin data still observe
 that data; capture a value inside the transform when it must remain tied to that definition.
 
-Schemas: [`Tool.Content`](/api#schema-Tool.Content), [`Tool.TextContent`](/api#schema-Tool.TextContent),
-[`Tool.FileContent`](/api#schema-Tool.FileContent).
+Schemas: [`Tool.Content`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Tool.TextContent`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`Tool.FileContent`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md).
 
 ```ts
 interface ToolEditor {
@@ -1122,15 +1122,15 @@ effect: (ctx) =>
 
 Provider callbacks receive the current location, working-copy root, canonical project root, and optional repository
 store. Diff callbacks also receive the selected mode, requested context, and output byte budget. Repository discovery
-continues to use Redcode's built-in Git and Mercurial detectors.
+continues to use RedCode's built-in Git and Mercurial detectors.
 
 Providers can optionally implement `init(scope)` to create a repository in `scope.worktree`. Initialization selects
 the provider by ID (Git by default), not by the detected repository type. Register a provider with `init` even when
-the location has no repository yet; Redcode checks that the directory exists and has no repository before calling
+the location has no repository yet; RedCode checks that the directory exists and has no repository before calling
 it, then rediscovers the project. New repository formats still need discovery support beyond this callback.
 
-Schemas: [`Vcs.Info`](/api#schema-Vcs.Info), [`Vcs.FileStatus`](/api#schema-Vcs.FileStatus),
-[`FileDiff.Info`](/api#schema-FileDiff.Info).
+Schemas: [`Vcs.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md), [`Vcs.FileStatus`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`FileDiff.Info`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md).
 
 ```ts
 interface VcsEditor {
@@ -1186,8 +1186,8 @@ effect: (ctx) =>
   }),
 ```
 
-Schemas: [`WebSearch.Provider`](/api#schema-WebSearch.Provider),
-[`WebSearch.Result`](/api#schema-WebSearch.Result).
+Schemas: [`WebSearch.Provider`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md),
+[`WebSearch.Result`](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md).
 
 ```ts
 interface WebSearchDefinition {
@@ -1254,7 +1254,7 @@ interface EventDomain {
 
 ## Hooks
 
-Hooks intercept live operations. Multiple plugins can register the same hook; Redcode runs them in plugin order so
+Hooks intercept live operations. Multiple plugins can register the same hook; RedCode runs them in plugin order so
 later hooks see earlier changes. Registrations remain active for the plugin scope.
 
 ```ts
@@ -1292,7 +1292,7 @@ effect: (ctx) =>
 Messages in the `context`, `compaction`, and `generate` hooks carry their stored message's `metadata`, read-only
 (for example, what a `prompt` hook set). It is not sent to the model.
 
-The `system` part that holds Redcode's instructions also lists each source in `metadata.experimental.instructions` as
+The `system` part that holds RedCode's instructions also lists each source in `metadata.experimental.instructions` as
 `{ key, text }`, such as `core/date` or `core/environment`, so a hook can tell the sources apart. The list is a copy:
 editing the part's `text` does not update it. This is experimental and may change.
 
@@ -1358,7 +1358,7 @@ effect: (ctx) =>
 
 `experimental.ws.send` and `experimental.ws.receive` expose the frames themselves: `send` runs after the provider
 driver builds an outbound frame, `receive` runs on each inbound frame before the driver observes it. Whatever `frame` holds when the hook returns is what crosses the wire or reaches the driver;
-Redcode does not validate it.
+RedCode does not validate it.
 
 ```ts
 effect: (ctx) =>
@@ -1376,8 +1376,8 @@ effect: (ctx) =>
   }),
 ```
 
-Override the retry decision for a provider failure or replace its delay in milliseconds. The hook runs after Redcode
-classifies the failure and proposes its policy, but before any retry is scheduled. It does not expose how Redcode
+Override the retry decision for a provider failure or replace its delay in milliseconds. The hook runs after RedCode
+classifies the failure and proposes its policy, but before any retry is scheduled. It does not expose how RedCode
 internally performs the next attempt.
 
 ```ts
@@ -1399,7 +1399,7 @@ effect: (ctx) =>
   }),
 ```
 
-The initial `decision` is Redcode's policy, so hooks may make a normally terminal provider failure retryable or veto a
+The initial `decision` is RedCode's policy, so hooks may make a normally terminal provider failure retryable or veto a
 proposed retry. Multiple hooks run in registration order and later hooks see the current decision. The built-in maximum
 attempt count remains a hard limit. `attempt` is the physical attempt being proposed; the initial request is attempt `1`,
 so the first retry is attempt `2`. Invalid delays (`NaN`, infinity, or negative values) fall back to the computed delay.
@@ -1566,18 +1566,18 @@ so development installs only one copy.
 }
 ```
 
-Redcode redirects imports of `effect`, exported `effect/*` subpaths, and `@opencode/plugin` (including imports from
+RedCode redirects imports of `effect`, exported `effect/*` subpaths, and `@opencode/plugin` (including imports from
 dependencies in the plugin's `node_modules`) to the host's runtime instances so fibers, loggers, and `Schema` parsers
 share one runtime copy.
 
 - Do not bundle `effect` into the published plugin artifact. If you build with a bundler, mark `effect` and `effect/*`
   external.
-- Plugins and their `node_modules` dependencies always execute against the host Redcode release's `effect` instance.
-  Use `effect` APIs and module paths compatible with the Redcode release you target; dependencies built on another
+- Plugins and their `node_modules` dependencies always execute against the host RedCode release's `effect` instance.
+  Use `effect` APIs and module paths compatible with the RedCode release you target; dependencies built on another
   `effect` major (such as Effect 3) also receive the host's `effect` and are not supported.
 - Only public `effect` subpaths are provided. A plugin that imports one of Effect's private `internal` modules fails to
   load with an error naming the path.
-- The compiled Redcode binary does not include the Scalar and Swagger UI assets used by Effect's HTTP API docs pages;
+- The compiled RedCode binary does not include the Scalar and Swagger UI assets used by Effect's HTTP API docs pages;
   serving those pages from a plugin shows a notice instead.
 
 The package entrypoint exports `Plugin.define` with an `effect` function.
@@ -1596,7 +1596,7 @@ export default Plugin.define({
 })
 ```
 
-Use versions compatible with the Redcode release you target and test the installed package rather than only a
+Use versions compatible with the RedCode release you target and test the installed package rather than only a
 workspace-linked copy.
 
 ```sh

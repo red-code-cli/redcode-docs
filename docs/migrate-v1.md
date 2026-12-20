@@ -1,9 +1,9 @@
 ---
 title: "Migrate from V1"
-description: "Upgrade from Redcode 1 to Redcode 2, which has breaking changes to plugins, the server API, and terminal client configuration."
+description: "Upgrade from RedCode 1 to RedCode 2, which has breaking changes to plugins, the server API, and terminal client configuration."
 ---
 
-Redcode 1 and Redcode 2 both use the `redcode` command and are no longer installed side by side by default. Remove a
+RedCode 1 and RedCode 2 both use the `redcode` command and are no longer installed side by side by default. Remove a
 package-managed V1 installation before installing V2; the V2 curl installer replaces the V1 binary.
 
 ## Breaking changes
@@ -23,10 +23,9 @@ Existing supported server config fields, agent definitions, command definitions,
 should continue to work without changes. If supported behavior described in this guide stops working in V2, treat it as a
 compatibility bug rather than an expected migration requirement.
 
-<Callout type="tip">
-  If supported V1 functionality does not work in V2, follow the issue-reporting guidance in
-  [Troubleshooting](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/troubleshooting.md) and file a compatibility issue.
-</Callout>
+> [!TIP]
+> If supported V1 functionality does not work in V2, follow the issue-reporting guidance in
+> [Troubleshooting](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/troubleshooting.md) and file a compatibility issue.
 
 ## Install V2
 
@@ -72,23 +71,23 @@ global and project files. Their [policies](https://raw.githubusercontent.com/red
 providers, MCP servers, agents, or plugins, so express admin-enforced restrictions as `policies` rather
 than ordinary settings such as `permissions`.
 
-### Ask Redcode to migrate
+### Ask RedCode to migrate
 
 The V1 config format remains supported. The native V2 format is optional and makes several settings more explicit and
 ergonomic.
 
-The recommended migration path is to ask Redcode to update the configuration for you:
+The recommended migration path is to ask RedCode to update the configuration for you:
 
 ```text
 Migrate my Redcode configuration, including file-based definitions, from the V1 format to the native V2 format.
 Preserve its behavior and all unrelated settings.
 ```
 
-Redcode can inspect the complete file, apply the relevant changes below, and avoid rewriting settings that do not need to
+RedCode can inspect the complete file, apply the relevant changes below, and avoid rewriting settings that do not need to
 change. Conversion does not need to happen all at once: supported V1 and native V2 fields may coexist at the top level.
 When both forms set the same canonical value, a valid native V2 value takes precedence regardless of JSON key order.
 
-Nested mixing is intentionally bounded. Redcode recognizes mixed V1 and V2 members within `mcp`, `compaction`, and
+Nested mixing is intentionally bounded. RedCode recognizes mixed V1 and V2 members within `mcp`, `compaction`, and
 `experimental`, but it does not recursively infer formats inside individual agents, providers, commands, or models. Keep
 each of those nested entries entirely in one format. Supported V1 syntax remains quiet by itself; malformed values,
 unsupported legacy fields, and conflicting V1/V2 values produce warnings while unrelated valid settings continue to load.
@@ -135,10 +134,9 @@ release; see [Experimental](https://raw.githubusercontent.com/red-code-cli/redco
 }
 ```
 
-<Callout type="warning">
-  V1 asks before accessing paths outside the project. V2 does not: `external_directory` is allowed by default. To keep
-  the V1 behavior, add `{ "action": "external_directory", "resource": "*", "effect": "ask" }` to `permissions`.
-</Callout>
+> [!WARNING]
+> V1 asks before accessing paths outside the project. V2 does not: `external_directory` is allowed by default. To keep
+> the V1 behavior, add `{ "action": "external_directory", "resource": "*", "effect": "ask" }` to `permissions`.
 
 ### Agents and modes
 
@@ -464,14 +462,14 @@ The V1 provider filters do not have one-to-one native V2 config fields, but thei
 - `small_model` becomes the `model` selection for the built-in `title` agent. Native V2 configuration should use
   `agents.title.model` instead.
 
-You may keep these fields in V1 syntax. Redcode normalizes them without warning.
+You may keep these fields in V1 syntax. RedCode normalizes them without warning.
 
 ### Accepted but unsupported fields
 
 The V1 schema also accepted fields that have no supported V2 behavior. V2 ignores these values and emits a warning so
 they are not mistaken for active configuration:
 
-- `logLevel`: use `OPENCODE_LOG_LEVEL` when starting Redcode.
+- `logLevel`: use `OPENCODE_LOG_LEVEL` when starting RedCode.
 - `server`: use the V2 service and explicit server options; the server API is an intentional breaking change.
 - Top-level `subagent_depth`: use `experimental.subagent_depth` instead.
 - `compaction.tail_turns` and `compaction.prune`: V2 uses `compaction.keep.tokens` and checkpoint-based compaction instead.
@@ -599,16 +597,15 @@ Rename `plugin` to `plugins`. Replace a package-and-options tuple with an object
 V2 discovers local plugins from both `.redcode/plugin/` and `.redcode/plugins/`; use `.redcode/plugins/` for V2 files.
 Configured local paths must be directories, so move the ported plugin to `./plugin/local/index.ts`.
 
-<Callout type="warning">
-  V1 plugin implementations do not run in V2. Moving a file or renaming its config entry is not enough.
-</Callout>
+> [!WARNING]
+> V1 plugin implementations do not run in V2. Moving a file or renaming its config entry is not enough.
 
 Port entrypoints, hooks, tools, events, and package exports with the dedicated
 [plugin migration guide](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/migrate-v1.md).
 
 ## Server API and clients
 
-Redcode 2 has a revised, more ergonomic server API and a new set of clients. Integrations that call the V1 server API
+RedCode 2 has a revised, more ergonomic server API and a new set of clients. Integrations that call the V1 server API
 must migrate to the V2 API.
 
 Use the `@opencode/client` package to access the released V2 API. See the generated [API reference](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md) for its

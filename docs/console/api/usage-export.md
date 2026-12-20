@@ -77,7 +77,7 @@ day,user_type,user_id,user_name,provider,model,requests,input_tokens,output_toke
 | `user_type`             | `member` or `service_account`.                                                                                |
 | `user_id`               | The member's or service account's ID.                                                                         |
 | `user_name`             | The member's email, or the service account's name. Can be empty.                                              |
-| `provider`              | The provider that served the requests, such as `redcode` for [Redcode Models](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/models.md).             |
+| `provider`              | The provider that served the requests, such as `redcode` for [RedCode Models](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/models.md).             |
 | `model`                 | The model ID.                                                                                                 |
 | `requests`              | Number of requests.                                                                                           |
 | `input_tokens`          | Input tokens.                                                                                                 |
@@ -91,7 +91,7 @@ day,user_type,user_id,user_name,provider,model,requests,input_tokens,output_toke
 ### What's included
 
 - Every model request made by the workspace's members and service accounts.
-- Requests to free models, and requests members make through their own Claude Code, Codex, or Redcode subscriptions,
+- Requests to free models, and requests members make through their own Claude Code, Codex, or RedCode subscriptions,
   are included with their tokens at zero cost.
 - [Web search](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/websearch.md) and other hosted services aren't included.
 - Totals can trail new requests by about a minute.

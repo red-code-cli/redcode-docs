@@ -1,6 +1,6 @@
 ---
 title: "Effect SDK"
-description: "Host Redcode in an Effect program with @opencode/sdk/effect, the Effect-native embedded SDK."
+description: "Host RedCode in an Effect program with @opencode/sdk/effect, the Effect-native embedded SDK."
 ---
 
 `@opencode/sdk/effect` is the Effect-native embedded SDK. Operations return typed Effects and Streams, and closing
@@ -59,7 +59,7 @@ yield* opencode.events.subscribe().pipe(
 
 ## Customize
 
-Customize your Redcode instance by registering Effect plugins. Use the embedded
+Customize your RedCode instance by registering Effect plugins. Use the embedded
 host to customize agents, models, tools, and other behavior:
 
 ```ts

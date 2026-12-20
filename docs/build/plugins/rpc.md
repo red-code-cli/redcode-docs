@@ -115,7 +115,7 @@ errors: {
 }
 ```
 
-Error names beginning with `rpc.` are reserved by Redcode.
+Error names beginning with `rpc.` are reserved by RedCode.
 
 ### Events
 
@@ -176,7 +176,7 @@ Once the RPC is registered, it can be called over HTTP or from another plugin.
 
 ### HTTP
 
-Create a Redcode client, then use `client.rpc` to create a subclient for the
+Create a RedCode client, then use `client.rpc` to create a subclient for the
 RPC:
 
 ```ts
@@ -193,7 +193,7 @@ const result = await acme.search({ query: "hello" })
 
 ### Plugin
 
-Plugins already have a Redcode client. For example, a TUI plugin can create
+Plugins already have a RedCode client. For example, a TUI plugin can create
 the same RPC subclient from `context.client`:
 
 ```ts title="src/tui.ts"

@@ -1,10 +1,10 @@
 ---
 title: "JavaScript"
-description: "Connect your application to a Redcode server with @opencode/client, the TypeScript client for the Redcode HTTP API."
+description: "Connect your application to a RedCode server with @opencode/client, the TypeScript client for the RedCode HTTP API."
 ---
 
-`@opencode/client` is the TypeScript client for the Redcode HTTP
-API. Use it when your application connects to a Redcode server over the
+`@opencode/client` is the TypeScript client for the RedCode HTTP
+API. Use it when your application connects to a RedCode server over the
 network. Its native types and methods are generated from the same contract as the
 [API reference](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md). Plugin RPC types come from imported RPC definitions.
 

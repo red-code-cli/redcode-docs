@@ -39,7 +39,7 @@ Save Markdown agents globally for all projects or inside a project:
 .redcode/agents/<name>.md
 ```
 
-Redcode discovers project `.redcode` directories from the current directory to the filesystem root. A nested path becomes part of the agent ID:
+RedCode discovers project `.redcode` directories from the current directory to the filesystem root. A nested path becomes part of the agent ID:
 
 ```text
 .redcode/agents/team/reviewer.md  →  team/reviewer
@@ -65,7 +65,7 @@ V1 frontmatter fields are deprecated. See [Agent files](https://raw.githubuserco
 
 ### JSONC
 
-Define agents under `agents` in any [Redcode configuration file](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/config.md):
+Define agents under `agents` in any [RedCode configuration file](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/config.md):
 
 ```jsonc title="redcode.jsonc"
 {
@@ -97,7 +97,7 @@ Set the primary agent used when a session has not selected one:
 }
 ```
 
-The selected default must exist, be visible, and support primary use. Otherwise Redcode uses `build`, then the first visible primary-capable agent. Changing this setting does not replace the agent stored on an existing session.
+The selected default must exist, be visible, and support primary use. Otherwise RedCode uses `chat` (the built-in default), then the first visible primary-capable agent. Changing this setting does not replace the agent stored on an existing session.
 
 ## Modes
 
@@ -135,16 +135,37 @@ which agents it may launch; the child uses its own configured permissions.
 }
 ```
 
-## Built-ins
+## Built-in agents
 
-Redcode includes these visible agents:
+RedCode registers **17 built-in agents**: **14 visible** (3 primary modes and 11 specialist subagents) plus **3 hidden** internal agents.
 
-| Agent | Mode | Purpose |
+### Primary agents
+
+| Agent | ID | Default | Access & purpose |
+| --- | --- | --- | --- |
+| **Chat** | `chat` | Yes | Conversational Q&A, research, and explanations. Restricted to `websearch` only (all file, shell, edit, MCP, skill, and subagent tools are denied). |
+| **Build** | `build` | No | Full-capability engineering agent inside the active workspace. Includes `question` and configured tool permissions; `external_directory` defaults to `ask`. |
+| **Plan** | `plan` | No | Read-only exploration and five-phase planning mode. Denies normal file edits (allows saving plans under `~/.redcode/plan` only when requested) and allows `question`. |
+
+### Specialist subagents
+
+| Agent | ID | Access & purpose |
 | --- | --- | --- |
-| **Build** (`build`) | `primary` | Default coding agent. Tools and access outside the workspace are allowed by default; sensitive environment-file reads ask for approval. |
-| **Plan** (`plan`) | `primary` | Explores and plans without editing normal project files. It may write Redcode plan files when asked, and shell commands remain permission-controlled. |
-| **General** (`general`) | `subagent` | Handles research and multi-step work with broad tool access, but cannot launch more subagents. |
-| **Explore** (`explore`) | `subagent` | Searches and reads code or web sources without editing files. |
+| **General** | `general` | General-purpose multi-step implementation worker. Denies `question` and nested `subagent` calls. |
+| **Explore** | `explore` | Read-only codebase exploration with `shell`, `read`, `glob`, `grep`, `lsp`, `ast_search`, `codebase_search`, `dep_graph`, `repo_map`, `repo_pack`, `db_intel`, `git_intel`, `causal_trace`, `taint_trace`, `semantic_diff`, `verify_claims`, `blackboard`, `webfetch`, and `websearch`. |
+| **Architect** | `architect` | Read-only system architecture analysis using dependency graphs, blast radius, and structured change plans. |
+| **Reviewer** | `reviewer` | Read-only code and security reviewer using diffs (`git diff`/`status`/`log`), `lsp`, `dep_graph`, `taint_trace`, and `secret_scan`. |
+| **Debugger** | `debugger` | Root-cause debugging specialist using logs, `lsp`, `ast_search`, `git_intel`, and `causal_trace`. |
+| **Tester** | `tester` | Verification and regression-testing specialist following repository conventions. |
+| **Critic** | `critic` | Read-only adversarial judge (`write`, `edit`, `question`, and `subagent` denied) running `test_mutate`, `perf_bench`, `semantic_diff`, and security checks. |
+| **Swarm** | `swarm` | Parallel multi-agent orchestrator partitioning disjoint work across isolated Git worktrees and `blackboard` file leases. |
+| **Strategist** | `strategist` | Read-only Tree-of-Thought planner evaluating competing architectural approaches. |
+| **Tournament** | `tournament` | Best-of-N parallel solver coordinator running competing strategies in isolated worktrees and verifying the winner. |
+| **Coordinator** | `coordinator` | Cross-framework workflow coordinator managing `workflow_graph`, `handoff`, `agent_eval`, `context_guard`, and `structured_contract`. |
+
+### Hidden internal agents
+
+`compaction`, `title`, and `summary` are hidden primary agents used for maintenance tasks (context compaction, session titles, and PR-style summaries) and cannot be selected directly.
 
 Override a built-in by using the same ID:
 
@@ -159,8 +180,6 @@ Override a built-in by using the same ID:
   },
 }
 ```
-
-Hidden `compaction`, `title`, and `summary` agents perform maintenance and cannot be selected directly. V2 has no built-in `scout` agent.
 
 ## Merging
 
@@ -187,7 +206,7 @@ Global `permissions` apply before agent-specific rules, so later agent rules can
 
 ### Description
 
-`description` explains the agent's purpose. Add it to subagents because Redcode shows it to the model choosing which agent to launch:
+`description` explains the agent's purpose. Add it to subagents because RedCode shows it to the model choosing which agent to launch:
 
 ```yaml
 description: Reviews database migrations for safety
@@ -276,7 +295,7 @@ The last matching rule wins, so put broad rules before exceptions. Common action
 | `webfetch`, `websearch` | Web tools |
 | `skill` | Skill loading |
 
-For `read`, `edit`, and `external_directory` resources, Redcode expands `~` and `$HOME`:
+For `read`, `edit`, and `external_directory` resources, RedCode expands `~` and `$HOME`:
 
 ```jsonc
 { "action": "read", "resource": "~/notes/**", "effect": "allow" }
@@ -292,7 +311,7 @@ Shell resources remain raw command text and do not expand those values.
 steps: 8
 ```
 
-On the final step, Redcode removes tools and asks the model to summarize in text. New user input resets the allowance.
+On the final step, RedCode removes tools and asks the model to summarize in text. New user input resets the allowance.
 
 ### Hidden
 
@@ -341,21 +360,8 @@ color: "#ff6b6b"
 }
 ```
 
-<Callout type="warning">
-  The V2 session runner preserves these values but does not yet send them with model requests. Configure active request
-  settings on the provider, model, or model variant instead.
-</Callout>
+> [!WARNING]
+> The V2 session runner preserves these values but does not yet send them with model requests. Configure active request
+> settings on the provider, model, or model variant instead.
 
 Do not use legacy top-level fields such as `temperature`, `top_p`, `prompt`, `permission`, `tools`, `disable`, or `maxSteps` in new V2 agent configuration.
-
-## Built-in Agents
-
-Redcode includes **14 built-in agents** covering primary modes and specialist subagents:
-
-- **Primary Agents:**
-  - `build`: Default full-capability engineering agent inside the active workspace (`external_directory` defaults to `ask`).
-  - `plan`: Read/research-focused architecture & 5-phase planning mode.
-  - `chat`: Fast Q&A and public lookup mode restricted strictly to `websearch` (no local file, shell, or workspace mutation tools).
-- **Specialist Subagents:** `general`, `explore`, `architect`, `reviewer`, `debugger`, `tester`, `critic`, `swarm`, `strategist`, `tournament`, and `coordinator`.
-
-All built-in agents enforce workspace containment (`external_directory: ask`) unless explicitly approved, and internal built-in system prompts are protected from accidental runtime override or API leakage.

@@ -1,6 +1,6 @@
 ---
 title: "Claude Agent"
-description: "Use a Claude plan or Claude Code login in Redcode through Claude Agent, which runs Claude Code on your machine."
+description: "Use a Claude plan or Claude Code login in RedCode through Claude Agent, which runs Claude Code on your machine."
 noindex: true
 ---
 
@@ -22,7 +22,7 @@ as `claude-agent/opus#high`.
 
 You can also connect from the CLI with `auth login claude-agent`.
 
-Redcode finds `claude` on your `PATH`. To use another copy, set `OPENCODE_CLAUDE_PATH` on the server.
+RedCode finds `claude` on your `PATH`. To use another copy, set `OPENCODE_CLAUDE_PATH` on the server.
 
 ```bash
 redcode service set env OPENCODE_CLAUDE_PATH /opt/claude/bin/claude
@@ -30,12 +30,12 @@ redcode service set env OPENCODE_CLAUDE_PATH /opt/claude/bin/claude
 
 ## How it works
 
-Claude Code calls the model, and Redcode does everything else.
+Claude Code calls the model, and RedCode does everything else.
 
 - Claude gets Claude Code's system prompt, plus your agent's prompt, `AGENTS.md` files, skills, and MCP instructions.
-- Claude uses Redcode's tools and permissions instead of Claude Code's built-in tools.
+- Claude uses RedCode's tools and permissions instead of Claude Code's built-in tools.
 - Your Claude Code settings, `CLAUDE.md` files, hooks, MCP servers, skills, and memory are not loaded.
-- Redcode runs compaction and subagents.
+- RedCode runs compaction and subagents.
 - You can switch between Claude Agent and other models in the same session.
 
 ## Cost
@@ -123,7 +123,7 @@ instead.
 
 ## Rotate between accounts
 
-If you have several interchangeable accounts, Redcode can move to the next one when an account hits its usage limit.
+If you have several interchangeable accounts, RedCode can move to the next one when an account hits its usage limit.
 Sign in to each extra account in its own folder. Your existing login in `~/.claude` can stay as it is:
 
 ```bash
@@ -148,7 +148,7 @@ applies to Claude subscription logins, not to `apiKey` or `authToken`.
 
 ## Web search
 
-Claude Agent can also serve Redcode's web search with Claude Code's WebSearch, so searches count toward your Claude
+Claude Agent can also serve RedCode's web search with Claude Code's WebSearch, so searches count toward your Claude
 plan instead of needing a search API key. Every model can use it. Select it in `redcode.jsonc`:
 
 ```jsonc title="redcode.jsonc"
@@ -164,9 +164,9 @@ See [Web search](https://raw.githubusercontent.com/red-code-cli/redcode-docs/mai
 
 ## Limitations
 
-- Claude Code must be installed on the same machine as the Redcode server. Claude Agent is not available in remote
+- Claude Code must be installed on the same machine as the RedCode server. Claude Agent is not available in remote
   workspaces.
-- Claude Code's system prompt replaces Redcode's built-in prompt. Custom agent prompts still apply.
+- Claude Code's system prompt replaces RedCode's built-in prompt. Custom agent prompts still apply.
 - Temperature, top-p, top-k, seed, and stop sequences are not supported.
 - Plugin `http.request` and `http.response` hooks do not run, because Claude Code makes the API calls.
 - Claude Code features such as `/usage`, `/loop`, auto mode, and agent teams are not available.

@@ -3,7 +3,7 @@ title: "Harnesses"
 description: "Use Console and Go models from other coding agents and AI apps."
 ---
 
-Console works with coding agents other tha Redcode. Point a harness at the Console gateway with an API key to use any
+Console works with coding agents other tha RedCode. Point a harness at the Console gateway with an API key to use any
 paid or Go model, and usage is billed to your workspace like any other request.
 
 | Harness                                       | Pay-as-you-go | Go        | MCP |
@@ -15,12 +15,12 @@ paid or Go model, and usage is billed to your workspace like any other request.
 | [Pi](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/pi.md)                   | Built in      | Built in  | Yes |
 | [Raycast](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/raycast.md)         | Extension     | Extension | Yes |
 
-Free-tier chat models are only available from within Redcode. Other harnesses receive HTTP `403` for those models,
+Free-tier chat models are only available from within RedCode. Other harnesses receive HTTP `403` for those models,
 even with a Console API key. Use paid models or a Go subscription.
 
 ## Console CLI
 
-The [Console CLI](https://github.com/anomalyco/opencode-console-cli) connects a harness to your workspace with one
+The upstream [Console CLI](https://github.com/anomalyco/opencode-console-cli) connects a harness to your Console workspace with one
 command. It needs Node.js 22 or later.
 
 | Harness          | Command                                        |
@@ -113,5 +113,5 @@ registration, so you sign in from the browser instead of pasting a key.
 https://opencode.ai/console/mcp
 ```
 
-Each harness page shows how to add it. Redcode adds the server automatically as `opencode_console` when your workspace
+Each harness page shows how to add it. RedCode adds the server automatically as `opencode_console` when your workspace
 enables it, and asks you to sign in from the browser the first time it uses it.

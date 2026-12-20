@@ -1,6 +1,6 @@
 ---
 title: "Billing"
-description: "Add credits, set up auto-recharge, manage payment methods, and download invoices in Redcode Console."
+description: "Add credits, set up auto-recharge, manage payment methods, and download invoices in RedCode Console."
 ---
 
 Console is free for any team size, with no seat fees. You pay only for usage, from prepaid credits that cover the
@@ -77,7 +77,7 @@ Every payment appears under **Invoices** with its status and a link to **Downloa
 
 ## Tax forms
 
-US customers can download [Anomaly Innovations Inc.'s W-9](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/assets/anomaly-w9.pdf.md).
+US customers requesting tax forms (such as Anomaly Innovations Inc.'s W-9 for upstream Console billing) should contact Console billing support; the PDF file is not bundled in this repository.
 
 ## Invoiced billing
 
@@ -90,6 +90,6 @@ Workspaces with a credit agreement can be invoiced monthly instead of buying cre
 
 ## Go
 
-[Redcode Go](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/go.md) subscriptions use the same payment methods and appear in the same invoice list. You can
+[RedCode Go](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/go.md) subscriptions use the same payment methods and appear in the same invoice list. You can
 also [pay for Go with credit](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/go.md#pay-with-credit). Turn on **Extra Usage** on the **Go** page to pay from
 credits once a Go limit is reached.

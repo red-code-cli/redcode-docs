@@ -1,19 +1,23 @@
 name: sync-redcode-docs
 
+# Manual legacy workflow only. Automatic push triggers are disabled so
+# RedCode-specific documentation edits are never overwritten silently.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/sync_docs.py"
-      - ".github/workflows/sync-docs.yml"
+    inputs:
+      confirm_overwrite:
+        description: "Type OVERWRITE to run the legacy v2.4.3 upstream docs sync"
+        required: true
+        default: ""
+        type: string
 
 permissions:
   contents: write
 
 jobs:
   sync:
-    name: Sync & Rebrand Redcode Docs
+    name: Sync & Rebrand Redcode Docs (Legacy Manual)
+    if: ${{ github.event.inputs.confirm_overwrite == 'OVERWRITE' }}
     runs-on: ubuntu-24.04
     steps:
       - name: Check out

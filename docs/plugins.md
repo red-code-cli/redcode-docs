@@ -1,6 +1,6 @@
 ---
 title: "Plugins"
-description: "Add npm packages or local plugin directories to Redcode in redcode.json, and enable or disable plugins by ID or wildcard."
+description: "Add npm packages or local plugin directories to RedCode in redcode.json, and enable or disable plugins by ID or wildcard."
 ---
 
 Add published packages, versioned packages, scoped packages, or local plugin directories to `redcode.json(c)`.
@@ -32,7 +32,7 @@ Add published packages, versioned packages, scoped packages, or local plugin dir
 Relative paths resolve from the config file containing the entry.
 
 Configured local paths must be directories. A path to a single file is skipped. See [Load](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/index.md#load) for
-how Redcode finds each part in a directory.
+how RedCode finds each part in a directory.
 
 Plugin arrays from applicable config files are applied from lowest to highest precedence instead of replacing one
 another.
@@ -45,7 +45,7 @@ another.
 
 ## Discover
 
-Redcode also loads direct `.ts` and `.js` files and immediate plugin package directories from every discovered
+RedCode also loads direct `.ts` and `.js` files and immediate plugin package directories from every discovered
 `.redcode/plugins/` directory.
 
 ```text
@@ -56,7 +56,7 @@ Redcode also loads direct `.ts` and `.js` files and immediate plugin package dir
     └── acme-package/
 ```
 
-Global plugins use the same discovery layout under the Redcode config directory.
+Global plugins use the same discovery layout under the RedCode config directory.
 
 ```text
 ~/.config/redcode/plugins/
@@ -109,7 +109,7 @@ skipped.
 
 A package updates itself when it names what to follow: `name@latest`, a version range such as `name@^1.2.0`,
 `name@~1.2.0`, `name@1.x` or `name@>=1.2.0 <2`, a Git branch such as `github:acme/plugin#main`, or a Git `semver:` range.
-Redcode checks it on startup and every 24 hours, installs a newer version, and reloads it. A range only moves to versions
+RedCode checks it on startup and every 24 hours, installs a newer version, and reloads it. A range only moves to versions
 inside it. If the new version fails to load, the previous one keeps running and stays installed.
 
 A bare name (`name`) or repository (`github:acme/plugin`) stays on the version it installed. So do other npm tags such as
@@ -135,7 +135,7 @@ local paths directly; tarball and npm alias targets are not accepted by `plugin 
 Changes under watched config directories reload automatically. Server startup loads cached package plugins immediately,
 installs missing packages in the background, and checks unpinned npm and Git plugins for updates. Exact npm versions and
 full Git commit hashes stay pinned. Changes to unwatched local dependencies
-may still require restarting Redcode.
+may still require restarting RedCode.
 
 ```sh
 touch .redcode/plugins/concise/index.ts
@@ -144,7 +144,7 @@ redcode service restart
 
 ## Desktop
 
-A plugin that exports `./gui-experimental` also adds panels, commands, or settings to Redcode Desktop. The app loads
+A plugin that exports `./gui-experimental` also adds panels, commands, or settings to RedCode Desktop. The app loads
 plugins from the server it runs, so configure the plugin in your global `redcode.json(c)` to use it in every window.
 
 ```jsonc title="~/.config/redcode/redcode.jsonc"
@@ -171,4 +171,4 @@ TUI-only plugins are configured separately and remain active when connected to a
   Create plugins that add tools, hooks, integrations, commands, agents, and other behavior.
 </Card>
 
-When enabled plugins register new tools, skills, or Code Mode helpers, Redcode agents discover and invoke them autonomously on demand when the task calls for them, while honoring configured permissions and workspace boundaries.
+When enabled plugins register new tools, skills, or Code Mode helpers, RedCode agents discover and invoke them autonomously on demand when the task calls for them, while honoring configured permissions and workspace boundaries.

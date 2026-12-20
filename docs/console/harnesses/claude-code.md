@@ -7,11 +7,10 @@ Claude Code speaks the Anthropic Messages API. Point it at Console with two envi
 model, including GPT, Gemini, and open models. Console translates the request for models that don't accept Anthropic
 Messages.
 
-<Callout>
-  The [Console CLI](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/index.md#console-cli) sets up Claude Code with one command, including the workspace's
-  policies, MCP servers, skills and instructions. Run `npx @opencode/console setup claude-code`. The steps below set it
-  up by hand.
-</Callout>
+> [!NOTE]
+> The [Console CLI](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/index.md#console-cli) sets up Claude Code with one command, including the workspace's
+> policies, MCP servers, skills and instructions. Run `npx @opencode/console setup claude-code`. The steps below set it
+> up by hand.
 
 ```bash
 export ANTHROPIC_BASE_URL="https://opencode.ai/inference/anthropic"
@@ -41,10 +40,9 @@ aliases to Console models so `/model` and background tasks use them.
 Claude Code appends `/v1/messages` to the base URL, so leave that path off. Run `/status` to
 confirm the base URL and token are active.
 
-<Callout>
-  Use `ANTHROPIC_AUTH_TOKEN`, not `ANTHROPIC_API_KEY`. If you are signed in to a Claude account, run `/logout` first so
-  Claude Code doesn't send that login to Console.
-</Callout>
+> [!NOTE]
+> Use `ANTHROPIC_AUTH_TOKEN`, not `ANTHROPIC_API_KEY`. If you are signed in to a Claude account, run `/logout` first so
+> Claude Code doesn't send that login to Console.
 
 ## Go
 

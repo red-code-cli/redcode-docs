@@ -1,6 +1,6 @@
 ---
 title: "Keybinds"
-description: "Customize Redcode CLI keybinds in cli.json, and look up each command's ID and default binding."
+description: "Customize RedCode CLI keybinds in cli.json, and look up each command's ID and default binding."
 ---
 
 Customize bindings in `cli.json`:

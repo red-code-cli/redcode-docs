@@ -3,15 +3,14 @@ title: "OpenClaw"
 description: "Use Console and Go models from OpenClaw."
 ---
 
-[OpenClaw](https://openclaw.ai) includes Redcode providers for pay-as-you-go and Go. It picks the right API for each
-paid or Go model and sends a session ID with every Go request. Free-tier chat models require Redcode and return HTTP
+[OpenClaw](https://openclaw.ai) includes RedCode providers for pay-as-you-go and Go. It picks the right API for each
+paid or Go model and sends a session ID with every Go request. Free-tier chat models require RedCode and return HTTP
 `403` from OpenClaw.
 
-<Callout>
-  The [Console CLI](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/index.md#console-cli) sets up OpenClaw with one command, including the workspace's
-  policies, MCP servers, skills and instructions. Run `npx @opencode/console setup openclaw`, then `openclaw gateway
-  restart`. The steps below set it up by hand.
-</Callout>
+> [!NOTE]
+> The [Console CLI](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/index.md#console-cli) sets up OpenClaw with one command, including the workspace's
+> policies, MCP servers, skills and instructions. Run `npx @opencode/console setup openclaw`, then `openclaw gateway
+> restart`. The steps below set it up by hand.
 
 | Provider      | Plan          | Model prefix      |
 | ------------- | ------------- | ----------------- |
@@ -42,7 +41,7 @@ Each provider signs in separately. Sign in to `redcode` too for pay-as-you-go mo
 openclaw models auth login --provider opencode --method oauth
 ```
 
-You can also choose **Redcode Go (browser sign-in)** during `openclaw onboard`, with `/login` in chat, or from
+You can also choose **RedCode Go (browser sign-in)** during `openclaw onboard`, with `/login` in chat, or from
 **Settings › Models › Add account**.
 
 ## Use an API key

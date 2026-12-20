@@ -6,10 +6,9 @@ description: "Use Console and Go models from Codex."
 Codex speaks the OpenAI Responses API. Point it at Console and use any paid or Go model, including Claude, Gemini, and
 open models. Console translates the request for models that don't accept Responses.
 
-<Callout>
-  The [Console CLI](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/index.md#console-cli) sets up Codex with one command, including the workspace's policies,
-  MCP servers, skills and instructions. Run `npx @opencode/console setup codex`. The steps below set it up by hand.
-</Callout>
+> [!NOTE]
+> The [Console CLI](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/index.md#console-cli) sets up Codex with one command, including the workspace's policies,
+> MCP servers, skills and instructions. Run `npx @opencode/console setup codex`. The steps below set it up by hand.
 
 ## Configure
 
@@ -34,9 +33,8 @@ export OPENCODE_API_KEY="oc_sk_..."
 codex
 ```
 
-<Callout>
-  Codex only reads model providers from `~/.codex/config.toml`. A project's `.codex/config.toml` cannot set them.
-</Callout>
+> [!NOTE]
+> Codex only reads model providers from `~/.codex/config.toml`. A project's `.codex/config.toml` cannot set them.
 
 ## Go
 

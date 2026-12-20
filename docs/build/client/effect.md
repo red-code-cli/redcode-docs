@@ -1,10 +1,10 @@
 ---
 title: "Effect client"
-description: "Call the Redcode HTTP API from Effect with @opencode/client/effect, which returns typed Effects and Streams."
+description: "Call the RedCode HTTP API from Effect with @opencode/client/effect, which returns typed Effects and Streams."
 ---
 
-`@opencode/client/effect` is the Effect-native client for the Redcode HTTP API. It returns typed Effects and Streams
-and decodes responses into Redcode schema values.
+`@opencode/client/effect` is the Effect-native client for the RedCode HTTP API. It returns typed Effects and Streams
+and decodes responses into RedCode schema values.
 
 ```sh
 bun add @opencode/client effect@4.0.1

@@ -1,6 +1,6 @@
 ---
 title: "Permissions"
-description: "Control what Redcode agents can do with ordered allow, deny, and ask rules that match actions and resources such as paths and commands."
+description: "Control what RedCode agents can do with ordered allow, deny, and ask rules that match actions and resources such as paths and commands."
 ---
 
 Permissions control whether an agent may perform an action on a resource.
@@ -24,10 +24,9 @@ inspection, and always block pushes. Add these ordered rules to `redcode.jsonc`:
 
 The last matching rule wins, so the specific exceptions follow the broad rule.
 
-<Callout type="warning">
-  V1 uses different field and action names. In V2, use `permissions`, `shell`, and `subagent` instead of `permission`,
-  `bash`, and `task`.
-</Callout>
+> [!WARNING]
+> V1 uses different field and action names. In V2, use `permissions`, `shell`, and `subagent` instead of `permission`,
+> `bash`, and `task`.
 
 ## Rules
 
@@ -54,7 +53,7 @@ Each rule requires three string fields:
 | `deny`  | Block the operation                 |
 | `ask`   | Wait for a decision from the client |
 
-If no rule matches, Redcode uses `ask`.
+If no rule matches, RedCode uses `ask`.
 
 ## Matching
 
@@ -85,7 +84,7 @@ A shell pattern ending in ` *` also matches the command without arguments:
 
 This matches both `git status` and `git status --short`.
 
-Redcode combines rules in order and uses the last match. Lower-priority
+RedCode combines rules in order and uses the last match. Lower-priority
 configuration is loaded first, global rules are appended next, and agent rules
 are appended last.
 
@@ -145,11 +144,11 @@ For example, allow one skill and deny all other skills:
 
 ## Directories
 
-A path outside the active Location, its non-root project worktree, and Redcode's
+A path outside the active Location, its non-root project worktree, and RedCode's
 isolated default workspace (`~/redcode-workspace` / `REDCODE_WORKSPACE_DIR`) is
 checked against `external_directory` before its `read`, `edit`, or `download_image`
 rules. Built-in agents default `external_directory` to `ask` (while allowing
-Redcode's internal `shell`/`tool-output`/`tmp`/`config`/`workspace` runtime folders),
+RedCode's internal `shell`/`tool-output`/`tmp`/`config`/`workspace` runtime folders),
 so agents work strictly inside your workspace unless outside access is required
 and approved.
 
@@ -190,10 +189,9 @@ For `external_directory`, `read`, and `edit`, a leading `~`, `~/`, `$HOME`, or
 
 Shell resources remain raw command text and are not home-expanded.
 
-<Callout type="warning">
-  `shell` runs with the host user's filesystem, process, and network authority. Directory inference from command text is
-  best effort, so prefer a narrow shell allowlist instead of patterns intended to recognize every dangerous command.
-</Callout>
+> [!WARNING]
+> `shell` runs with the host user's filesystem, process, and network authority. Directory inference from command text is
+> best effort, so prefer a narrow shell allowlist instead of patterns intended to recognize every dangerous command.
 
 Relative mutation paths may leave the active Location while remaining inside
 its project worktree. Explicit external paths are canonicalized before matching,
@@ -201,7 +199,7 @@ so authorize only trusted directory boundaries.
 
 ## Scanner
 
-Shell permission checks use Redcode's built-in shell scanner across Bash, Zsh, POSIX `sh`, and PowerShell. Some commands can't be safely analyzed, such as malformed syntax or dynamic evaluation like `eval`. If any `shell` deny rule applies, such a command fails with a scanner error, because its subcommands can't be checked against the deny rule. Otherwise it needs approval for the whole command as one `shell` resource and for `external_directory` `*`. Only a rule allowing every directory, or the user, can grant the second approval, and neither approval is saved as a pattern.
+Shell permission checks use RedCode's built-in shell scanner across Bash, Zsh, POSIX `sh`, and PowerShell. Some commands can't be safely analyzed, such as malformed syntax or dynamic evaluation like `eval`. If any `shell` deny rule applies, such a command fails with a scanner error, because its subcommands can't be checked against the deny rule. Otherwise it needs approval for the whole command as one `shell` resource and for `external_directory` `*`. Only a rule allowing every directory, or the user, can grant the second approval, and neither approval is saved as a pattern.
 
 ```jsonc
 {

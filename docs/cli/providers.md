@@ -53,7 +53,7 @@ code also require one.
 
 ## Methods
 
-Redcode receives provider credentials through four integration methods:
+RedCode receives provider credentials through four integration methods:
 
 | Method | Behavior |
 | --- | --- |
@@ -75,7 +75,7 @@ ANTHROPIC_API_KEY=sk-ant-... redcode --standalone
 ```
 
 For the shared background server, add the variable to its managed environment. This stops a running service; the next
-Redcode command starts it with the new value.
+RedCode command starts it with the new value.
 
 ```bash
 redcode service set env ANTHROPIC_API_KEY sk-ant-...
@@ -136,5 +136,5 @@ redcode debug paths db
 The usual release path is `~/.local/share/redcode/redcode.db`; `XDG_DATA_HOME`, the release channel, and `REDCODE_DB`
 can change it. Do not edit the database to manage credentials; use `/connect` or the `auth` commands.
 
-V2 imports supported credentials from the legacy `auth.json` in the Redcode data directory during its database
+V2 imports supported credentials from the legacy `auth.json` in the RedCode data directory during its database
 migration. New and updated credentials are stored in SQLite rather than written back to that file.

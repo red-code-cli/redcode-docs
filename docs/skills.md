@@ -1,6 +1,6 @@
 ---
 title: "Skills"
-description: "Write SKILL.md files that give Redcode agents reusable instructions for a task, loaded only when the task needs them."
+description: "Write SKILL.md files that give RedCode agents reusable instructions for a task, loaded only when the task needs them."
 ---
 
 Create a skill to give an agent reusable instructions for a specific task. Put a `SKILL.md` file in `.redcode/skills/<skill-id>` and describe when to use it in `description`.
@@ -19,7 +19,7 @@ description: Prepare release notes, version bumps, and GitHub releases
 4. Run `scripts/changelog.ts` only after the user approves the version.
 ```
 
-Redcode advertises this skill when it is relevant. The agent can then load its instructions with the `skill` tool instead of adding every skill to every prompt.
+RedCode advertises this skill when it is relevant. The agent can then load its instructions with the `skill` tool instead of adding every skill to every prompt.
 
 ## Create
 
@@ -39,7 +39,7 @@ Paths written inside the skill are relative to the directory containing `SKILL.m
 
 ## Discovery
 
-Redcode automatically searches these locations:
+RedCode automatically searches these locations:
 
 | Scope                 | Sources                                |
 | --------------------- | -------------------------------------- |
@@ -48,7 +48,7 @@ Redcode automatically searches these locations:
 | Project               | `.redcode/skills`                     |
 | Project compatibility | `.claude/skills`, `.agents/skills`     |
 
-For project sources, Redcode searches from the current directory to the filesystem root and includes matching directories at every level.
+For project sources, RedCode searches from the current directory to the filesystem root and includes matching directories at every level.
 
 Each source can contain either form:
 
@@ -61,7 +61,7 @@ skills/
 
 - Markdown files must be at the source root, such as `skills/review.md`.
 - Files named exactly `SKILL.md` can be nested in grouping directories, such as `skills/git-release/SKILL.md` or `skills/teams/release/SKILL.md`.
-- A directory containing `SKILL.md` is one skill. Redcode does not search inside it for more skills.
+- A directory containing `SKILL.md` is one skill. RedCode does not search inside it for more skills.
 - Hidden files and directories and `node_modules` are skipped.
 - Search stops six directories below the source root.
 
@@ -83,14 +83,14 @@ Add more local directories or HTTP catalogs with the `skills` array in any `redc
 
 | Value | Resolution |
 | ----- | ---------- |
-| Relative path | From the active Redcode working directory, not the config file |
+| Relative path | From the active RedCode working directory, not the config file |
 | `~/` path | From the current user's home directory |
 | Absolute path | Used as written |
 | `http://` or `https://` URL | Loaded as an HTTP catalog |
 
 Every discovered config file contributes its entries. `skills` arrays are combined rather than replaced.
 
-A connected [Redcode Console](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/index.md) workspace can also share skills.
+A connected [RedCode Console](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/index.md) workspace can also share skills.
 
 ## Catalogs
 
@@ -108,13 +108,13 @@ An HTTP catalog is a base URL with an `index.json` file:
 }
 ```
 
-For that entry, Redcode downloads each file from `<base-url>/git-release/<file>`.
+For that entry, RedCode downloads each file from `<base-url>/git-release/<file>`.
 
 | Rule | Requirement |
 | ---- | ----------- |
 | Paths | Must be safe, relative, and same-origin |
 | Entry file | Include `SKILL.md` or `<name>.md`, such as `git-release.md` |
-| Updates | Increment `version` when files change so Redcode refreshes its cache |
+| Updates | Increment `version` when files change so RedCode refreshes its cache |
 
 Each downloaded skill directory becomes a source root named after the entry, so both `git-release.md` and `SKILL.md` have the ID `git-release`.
 
@@ -164,7 +164,7 @@ V2 currently does not enforce this pattern, the 1–64 character recommendation,
 
 ## Precedence
 
-Skills are selected by ID. If two sources define `git-release`, the source registered later supplies the skill that Redcode loads:
+Skills are selected by ID. If two sources define `git-release`, the source registered later supplies the skill that RedCode loads:
 
 ```text
 ~/.config/redcode/skills/git-release/SKILL.md  ← lower precedence
@@ -184,7 +184,7 @@ Avoid duplicate IDs unless you intend to override an earlier skill.
 
 ## Loading
 
-At each model step, Redcode lists permitted skills that have a description and do not set `opencode/autoinvoke` to `false`. The list includes only the ID, name, and description, not the full Markdown body.
+At each model step, RedCode lists permitted skills that have a description and do not set `opencode/autoinvoke` to `false`. The list includes only the ID, name, and description, not the full Markdown body.
 
 The model loads a skill by calling the `skill` tool with its exact ID:
 
@@ -194,7 +194,7 @@ The model loads a skill by calling the `skill` tool with its exact ID:
 }
 ```
 
-Redcode then:
+RedCode then:
 
 1. Selects the current definition for that ID.
 2. Checks the selected agent's `skill` permission.
@@ -247,7 +247,7 @@ If a skill is missing or loads the wrong content:
 
 ## Built-in Skills & Autonomous Use
 
-Redcode ships **16 built-in skills** that agents proactively inspect and load autonomously via the `skill` tool whenever the task matches—no manual prompting required:
+RedCode ships **16 built-in skills** that agents proactively inspect and load autonomously via the `skill` tool whenever the task matches—no manual prompting required:
 
 - **Engineering & Review:** `init`, `code-review`, `security-review`, `simplify`, `debug`, `verify`, `run`, `ship`, `batch`
 - **Design & Media:** `frontend-design`, `dataviz`

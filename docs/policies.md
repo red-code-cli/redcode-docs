@@ -1,11 +1,11 @@
 ---
 title: "Policies"
-description: "Allow or deny Redcode actions on named resources, with managed and organization policy outranking user and project configuration."
+description: "Allow or deny RedCode actions on named resources, with managed and organization policy outranking user and project configuration."
 ---
 
-Policies decide whether Redcode may perform an action on a named resource. They are
+Policies decide whether RedCode may perform an action on a named resource. They are
 authored under `policies` and can also be delivered by a connected
-[Redcode Console](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/index.md) workspace.
+[RedCode Console](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/index.md) workspace.
 
 Policies are separate from [permissions](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/permissions.md). Permissions are per-agent tool
 rules that can `allow`, `deny`, or `ask`. Policies are binary, never prompt, and only
@@ -102,7 +102,7 @@ provider ID: `anthropic`, `openai`, `redcode`, or a custom ID from
 ```
 
 The `providers` entry configures the endpoint; the statements make it the only
-provider Redcode will use. Policy applies however a provider became known: catalog
+provider RedCode will use. Policy applies however a provider became known: catalog
 data, environment variables, saved accounts, built-in plugins, or configuration.
 
 Use `provider.use` instead of the V1 `enabled_providers` and `disabled_providers`
@@ -153,7 +153,7 @@ broader `deny`, after which the agent's own rules decide.
 
 ## Integrations
 
-An integration is anything you connect in `/connect`: the Redcode Console
+An integration is anything you connect in `/connect`: the RedCode Console
 (`redcode`), a provider such as `anthropic`, a web search service such as `exa`,
 or a well-known config origin such as `https://ai.acme.com`. Signing in to an MCP
 server is not affected by integration policies; use `mcp.use` to control MCP
@@ -215,7 +215,7 @@ it was configured.
 
 ### Upgrading from `integration.use`
 
-Before Redcode 2.2.3, `integration.use` covered MCP servers, skills, and plugins
+Before RedCode 2.2.3, `integration.use` covered MCP servers, skills, and plugins
 through an `mcp:`, `skill:`, or `plugin:` prefix. Prefixed statements still load and
 are converted to `mcp.use`, `skill.use`, or `plugin.use`.
 
@@ -250,7 +250,7 @@ wherever you rely on them.
 ## Web search
 
 `websearch.use` controls the web search providers the `websearch` tool can use. The
-resource is the provider ID: `redcode` for Redcode Web Search from the Console, a
+resource is the provider ID: `redcode` for RedCode Web Search from the Console, a
 built-in provider such as `exa`, `firecrawl`, `parallel`, `tavily`, or `tinyfish`, or
 the ID of a provider a plugin adds.
 
@@ -277,7 +277,7 @@ configuration and the connected Console always outrank user and project files.
 | ----------- | -------------------------------------------------------------------------------------------------------------- |
 | 1 (highest) | macOS managed preferences (`/Library/Managed Preferences/ai.redcode.managed.plist`)                           |
 | 2           | System `redcode.json(c)` (`/Library/Application Support/redcode`, `/etc/redcode`, `%ProgramData%\redcode`) |
-| 3           | Connected Redcode Console workspace                                                                           |
+| 3           | Connected RedCode Console workspace                                                                           |
 | 4           | Global `~/.config/redcode/redcode.json(c)`                                                                   |
 | 5           | Direct `redcode.json(c)`; outer directories beat inner ones                                                   |
 | 6 (lowest)  | `.redcode/redcode.json(c)`; outer directories beat inner ones                                                |
@@ -300,8 +300,8 @@ A repository cannot re-enable a provider you deny globally:
 
 ## Console
 
-A workspace on the [Redcode Console](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/index.md) compiles its Providers and Tools
-policies into regular `policies` statements in the workspace configuration. Redcode
+A workspace on the [RedCode Console](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/index.md) compiles its Providers and Tools
+policies into regular `policies` statements in the workspace configuration. RedCode
 merges that configuration like a configuration file that ranks right below managed
 preferences and the system file, so an organization `deny` cannot be lifted by a
 repository or user `allow`, and an organization `allow` lifts a lower-authority `deny`.
@@ -325,7 +325,6 @@ Statements follow the connected account.
 The Console plugin and the policy plugin cannot be disabled from `plugins`; see
 [plugin control](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/plugins.md#control).
 
-<Callout type="note">
-  Policies do not configure endpoints or credentials, and they cannot make an unusable provider usable. They also do not
-  sandbox plugin code: a denied provider is blocked on the normal provider and model path.
-</Callout>
+> [!NOTE]
+> Policies do not configure endpoints or credentials, and they cannot make an unusable provider usable. They also do not
+> sandbox plugin code: a denied provider is blocked on the normal provider and model path.

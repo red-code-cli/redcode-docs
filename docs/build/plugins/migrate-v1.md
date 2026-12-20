@@ -7,9 +7,8 @@ Plugin configuration can be normalized automatically, but plugin implementation 
 return one object containing tools and hooks. A V2 plugin default-exports a definition with an `id` and `setup(ctx)`;
 `setup` registers hooks, transforms, tools, and subscriptions through the context.
 
-<Callout type="warning">
-  V1 plugin implementations do not run in V2. Moving a file or renaming its config entry is not enough.
-</Callout>
+> [!WARNING]
+> V1 plugin implementations do not run in V2. Moving a file or renaming its config entry is not enough.
 
 ## Migrate plugin configuration
 
@@ -74,12 +73,12 @@ export default Plugin.define({
 ```
 
 Every V2 plugin needs a stable `id`. Plugin storage is scoped by this ID, and the ID also identifies the plugin in status
-and diagnostics. Published plugins should depend on a version of `@opencode/plugin` compatible with the Redcode release
+and diagnostics. Published plugins should depend on a version of `@opencode/plugin` compatible with the RedCode release
 they target.
 
 ## Migrate the context
 
-The V2 context is both a Redcode client and the plugin API. Most operations are grouped by domain instead of
+The V2 context is both a RedCode client and the plugin API. Most operations are grouped by domain instead of
 living on a separate `client` property.
 
 | V1                                      | V2                                                                  |
@@ -101,7 +100,7 @@ skills, storage, VCS, worktrees, and web search. See the [complete plugin contex
 
 ### Migrate the catalog domain
 
-Earlier plugin builds published providers and models through `ctx.catalog`. Redcode now exposes `ctx.provider` and
+Earlier plugin builds published providers and models through `ctx.catalog`. RedCode now exposes `ctx.provider` and
 `ctx.model` as separate domains, so a plugin that calls `ctx.catalog.transform` fails to load.
 
 | Earlier catalog API                           | Current equivalent                                                           |
@@ -382,7 +381,7 @@ export default {
 }
 ```
 
-V1 object entrypoints are supported in Redcode `1.18.29` and newer. If you support older V1 releases, use separate
+V1 object entrypoints are supported in RedCode `1.18.29` and newer. If you support older V1 releases, use separate
 package versions or entrypoints and test the oldest release you claim to support. Remove the V1 implementation after your
 support window ends.
 

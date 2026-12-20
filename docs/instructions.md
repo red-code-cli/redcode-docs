@@ -1,9 +1,9 @@
 ---
 title: "Instructions"
-description: "Give Redcode persistent project guidance with AGENTS.md files, and see where they apply, the order they load in, and how the CLAUDE.md fallback works."
+description: "Give RedCode persistent project guidance with AGENTS.md files, and see where they apply, the order they load in, and how the CLAUDE.md fallback works."
 ---
 
-Add an `AGENTS.md` file to give Redcode persistent project guidance. Use it for build commands, architecture notes, code conventions, and verification requirements.
+Add an `AGENTS.md` file to give RedCode persistent project guidance. Use it for build commands, architecture notes, code conventions, and verification requirements.
 
 ```md title="AGENTS.md"
 # Project instructions
@@ -17,7 +17,7 @@ Commit project instruction files so everyone working in the repository receives 
 
 ## Scope
 
-Place `AGENTS.md` in the directory where its guidance should apply. Redcode loads the global file followed by every `AGENTS.md` from the current workspace directory toward the home directory. For workspaces outside the home directory, it stops at the project root.
+Place `AGENTS.md` in the directory where its guidance should apply. RedCode loads the global file followed by every `AGENTS.md` from the current workspace directory toward the home directory. For workspaces outside the home directory, it stops at the project root.
 
 ```text
 ~/.config/redcode/AGENTS.md
@@ -35,13 +35,13 @@ packages/AGENTS.md
 AGENTS.md
 ```
 
-Keep guidance that applies everywhere in the global file. Put repository-wide guidance at the project root and more specific guidance closer to the code it covers. Redcode combines the files and does not resolve conflicts between them.
+Keep guidance that applies everywhere in the global file. Put repository-wide guidance at the project root and more specific guidance closer to the code it covers. RedCode combines the files and does not resolve conflicts between them.
 
 If the workspace is outside the project root, only the global file is loaded. Set `OPENCODE_DISABLE_PROJECT_CONFIG=1` to skip project `AGENTS.md` discovery without disabling the global file.
 
 ### CLAUDE.md fallback
 
-In any directory without an `AGENTS.md`, Redcode reads `CLAUDE.md` instead. Without a global
+In any directory without an `AGENTS.md`, RedCode reads `CLAUDE.md` instead. Without a global
 `~/.config/redcode/AGENTS.md`, it reads `~/.claude/CLAUDE.md`. A directory's `AGENTS.md` always wins over its
 `CLAUDE.md`, so a symlink between the two loads once.
 
@@ -69,7 +69,7 @@ Edits to a nested file are not detected automatically after it loads. Start a ne
 
 ## Ordering
 
-The selected agent or provider system prompt is sent first. Redcode then assembles initial instructions in this order:
+The selected agent or provider system prompt is sent first. RedCode then assembles initial instructions in this order:
 
 ```text
 1. Agent or provider system prompt
@@ -90,7 +90,7 @@ Edit a global or upward-discovered `AGENTS.md` while a session is running to upd
 $ printf '\n- Run the integration suite before committing.\n' >> AGENTS.md
 ```
 
-Before the next model request, Redcode detects the change and adds an instruction update before delivering pending input:
+Before the next model request, RedCode detects the change and adds an instruction update before delivering pending input:
 
 ```text
 AGENTS.md changes
@@ -134,6 +134,6 @@ Configured instructions load after `AGENTS.md` files, in the order they are list
 - Missing files are skipped. A URL that cannot be fetched is skipped, or keeps its last fetched content.
 - With `OPENCODE_DISABLE_PROJECT_CONFIG=1`, or when the workspace is outside the project, relative entries resolve against the global config directory.
 
-A connected [Redcode Console](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/index.md) workspace can also share instructions.
+A connected [RedCode Console](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/index.md) workspace can also share instructions.
 
 See [Config](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/config.md) for configuration locations and precedence.

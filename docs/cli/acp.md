@@ -1,10 +1,10 @@
 ---
 title: "ACP"
-description: "Use Redcode with an Agent Client Protocol client."
+description: "Use RedCode with an Agent Client Protocol client."
 ---
 
-`redcode acp` runs Redcode as an [Agent Client Protocol](https://agentclientprotocol.com) agent, so you can use it
-from an ACP client such as Zed. This example adds Redcode to Zed:
+`redcode acp` runs RedCode as an [Agent Client Protocol](https://agentclientprotocol.com) agent, so you can use it
+from an ACP client such as Zed. This example adds RedCode to Zed:
 
 ```json title="~/.config/zed/settings.json"
 {
@@ -22,15 +22,15 @@ a graphical client can't find `redcode`, set `command` to the absolute path that
 
 ## Authentication
 
-Redcode uses the provider credentials it already has. Sign in from a terminal before you start the ACP client:
+RedCode uses the provider credentials it already has. Sign in from a terminal before you start the ACP client:
 
 ```bash
 redcode auth login
 ```
 
-Redcode offers one auth method, `opencode-login`. By default it's an agent auth method. The `authenticate` request
+RedCode offers one auth method, `opencode-login`. By default it's an agent auth method. The `authenticate` request
 accepts only that method and doesn't collect credentials. If a prompt fails because a provider needs authentication,
-Redcode returns ACP's `auth_required` error.
+RedCode returns ACP's `auth_required` error.
 
 If the client sets `clientCapabilities.auth.terminal` to `true`, the auth method is a terminal auth method:
 
@@ -44,8 +44,8 @@ If the client sets `clientCapabilities.auth.terminal` to `true`, the auth method
 }
 ```
 
-The client must not send this method to `authenticate`. Instead, it adds `--login` to the command that starts Redcode,
-for example `redcode acp --login`, and runs it in a terminal. Redcode runs the `redcode auth login` flow and exits.
+The client must not send this method to `authenticate`. Instead, it adds `--login` to the command that starts RedCode,
+for example `redcode acp --login`, and runs it in a terminal. RedCode runs the `redcode auth login` flow and exits.
 Exit status 0 means the login succeeded. The client then reconnects and sends `initialize` again.
 
 If the client sets `clientCapabilities._meta["terminal-auth"]` to `true`, the auth method includes the login command:
@@ -65,7 +65,7 @@ If the client sets `clientCapabilities._meta["terminal-auth"]` to `true`, the au
 an ACP client instead.
 
 If the client reports that the process exited or wrote invalid protocol output, add `--print-logs` before `acp` in the
-client's arguments. Redcode then writes its ACP and private server logs to stderr. Stdout carries only ACP messages.
+client's arguments. RedCode then writes its ACP and private server logs to stderr. Stdout carries only ACP messages.
 
 ```bash
 opencode --print-logs acp
@@ -73,8 +73,8 @@ opencode --print-logs acp
 
 ## Protocol reference
 
-This section is for ACP client authors. It lists the parts of ACP that Redcode supports and the `_meta` keys that
-Redcode adds. Clients that don't recognize these keys can ignore them. The
+This section is for ACP client authors. It lists the parts of ACP that RedCode supports and the `_meta` keys that
+RedCode adds. Clients that don't recognize these keys can ignore them. The
 [ACP documentation](https://agentclientprotocol.com) defines the messages.
 
 ### Transport
@@ -82,13 +82,13 @@ Redcode adds. Clients that don't recognize these keys can ignore them. The
 The client starts `redcode acp` as a child process. The two exchange newline-delimited JSON-RPC messages over stdin and
 stdout, using ACP protocol version 1.
 
-`redcode acp` starts a private Redcode server for its own use. It doesn't connect to the shared background service,
+`redcode acp` starts a private RedCode server for its own use. It doesn't connect to the shared background service,
 and it doesn't open a network port for ACP. One process can serve many ACP sessions. It exits when the client closes
 stdin.
 
 ### Capabilities
 
-Redcode's `initialize` response includes these agent capabilities:
+RedCode's `initialize` response includes these agent capabilities:
 
 ```json
 {
@@ -106,34 +106,34 @@ Redcode's `initialize` response includes these agent capabilities:
 }
 ```
 
-Redcode reads these client capabilities:
+RedCode reads these client capabilities:
 
 | Capability                             | Effect                                                         |
 | -------------------------------------- | -------------------------------------------------------------- |
 | `auth.terminal` set to `true`          | The auth method is a [terminal auth method](#authentication).  |
-| `elicitation.form`                     | Redcode asks [questions](#questions) as forms.                |
-| `session.compaction`                   | Redcode reports [compaction](#compaction) with ACP's updates. |
+| `elicitation.form`                     | RedCode asks [questions](#questions) as forms.                |
+| `session.compaction`                   | RedCode reports [compaction](#compaction) with ACP's updates. |
 | `_meta["terminal-auth"]` set to `true` | The auth method includes the [login command](#authentication). |
 
 ### Sessions
 
-The client sets the working directory when it creates a session. Redcode uses that directory's configuration,
+The client sets the working directory when it creates a session. RedCode uses that directory's configuration,
 including its models, agents, commands, skills, instructions, plugins, and MCP servers.
 
-- `cwd` must be an absolute path. Redcode rejects a relative `cwd` with an invalid params error.
+- `cwd` must be an absolute path. RedCode rejects a relative `cwd` with an invalid params error.
 - `session/load` replays the saved messages. `session/resume` and `session/fork` don't replay them.
 - To load, resume, or fork a session, the client must pass that session's directory as `cwd`, or another directory of
-  the same project, such as the main checkout of a session that moved into a worktree. Redcode rejects any other
+  the same project, such as the main checkout of a session that moved into a worktree. RedCode rejects any other
   `cwd` with an invalid params error whose `data.directory` is the session's directory.
 - `session/list` returns up to 100 sessions per page. It accepts a `cwd` filter and a `cursor`. Each subagent
   session carries `_meta["opencode/child-session"]` with its `id`, `parentID`, and `title`.
-- When Redcode renames a session, for example after it generates a title, it sends `session_info_update` with the new
+- When RedCode renames a session, for example after it generates a title, it sends `session_info_update` with the new
   `title`.
-- `session/close` interrupts active work and detaches the session from the ACP process. Redcode keeps the saved
+- `session/close` interrupts active work and detaches the session from the ACP process. RedCode keeps the saved
   session.
 - `session/delete` ends an active prompt like `session/cancel`, then removes the session. Deleting a session that
   doesn't exist succeeds.
-- A session runs one prompt at a time. Redcode returns an error for a second `session/prompt` while the first is
+- A session runs one prompt at a time. RedCode returns an error for a second `session/prompt` while the first is
   active.
 - If a prompt fails, the error's `data` has the failure's `errorName`. It also has `status` and `retryAfterMs` when
   the provider sent them.
@@ -141,7 +141,7 @@ including its models, agents, commands, skills, instructions, plugins, and MCP s
 ### Cancellation
 
 `session/cancel` ends the active prompt with `stopReason: "cancelled"`. A `$/cancel_request` for the prompt request does
-the same. Redcode rejects pending permission requests. It reports tool calls that don't finish after a cancel as
+the same. RedCode rejects pending permission requests. It reports tool calls that don't finish after a cancel as
 `failed`.
 
 ### Additional directories
@@ -153,11 +153,11 @@ The client can pass `additionalDirectories` on `session/new`, `session/load`, `s
 ```
 
 - Each entry must be an absolute path without `*` or `?`.
-- Redcode allows external directory access inside each root. Read, edit, and shell permission rules still apply.
+- RedCode allows external directory access inside each root. Read, edit, and shell permission rules still apply.
 - Each request's list replaces the session's previous list, as the
   [additional directories RFD](https://agentclientprotocol.com/rfds/additional-directories) specifies.
-- Redcode stores the grants on the session, so they also apply when another Redcode client uses the session. Child
-  sessions copy the grants when Redcode creates them.
+- RedCode stores the grants on the session, so they also apply when another RedCode client uses the session. Child
+  sessions copy the grants when RedCode creates them.
 
 `session/list` returns each session's stored list in `additionalDirectories`.
 
@@ -179,15 +179,15 @@ Each `model` option is named after its provider's display name and the model's n
 { "sessionId": "ses_123", "configId": "model", "value": "anthropic/claude-sonnet-5-5" }
 ```
 
-`session/set_mode` also sets the agent. Redcode sends `config_option_update` when the available models or agents
+`session/set_mode` also sets the agent. RedCode sends `config_option_update` when the available models or agents
 change. It also sends one when another client changes the session's model or agent.
 
 ### Prompt content
 
-Prompts can contain text, images, embedded resources, and resource links. Redcode ignores audio blocks. It handles the
+Prompts can contain text, images, embedded resources, and resource links. RedCode ignores audio blocks. It handles the
 other blocks like this:
 
-| Block                                                 | What Redcode does                                                                     |
+| Block                                                 | What RedCode does                                                                     |
 | ----------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | `text`                                                | Sends it to the model.                                                                 |
 | `text` with audience `assistant` only                 | Sends it to the model as separate context, outside the user's message.                 |
@@ -200,7 +200,7 @@ other blocks like this:
 | `resource_link` to a `zed://` URI with a `path` query | Attaches the file at `path`.                                                           |
 | `resource_link` to another URI                        | Sends a Markdown link such as `[spec](https://example.com/spec.md)`.                   |
 
-The audience comes from the block's `annotations`. Redcode rejects an `image` block that has neither `data` nor `uri`.
+The audience comes from the block's `annotations`. RedCode rejects an `image` block that has neither `data` nor `uri`.
 This block is context for the model only:
 
 ```json
@@ -209,7 +209,7 @@ This block is context for the model only:
 
 ### Commands
 
-After `session/new`, `session/load`, `session/resume`, or `session/fork`, Redcode sends `available_commands_update`
+After `session/new`, `session/load`, `session/resume`, or `session/fork`, RedCode sends `available_commands_update`
 with the directory's commands, the built-in `compact` command, and the directory's skills. It sends another update
 when the commands or skills change.
 
@@ -220,8 +220,8 @@ when the commands or skills change.
 }
 ```
 
-If a prompt starts with `/` and the name of an available command, Redcode runs that command with the rest of the text
-as arguments. If it starts with `/` and a skill's ID, Redcode sends the prompt with that skill attached. Redcode sends
+If a prompt starts with `/` and the name of an available command, RedCode runs that command with the rest of the text
+as arguments. If it starts with `/` and a skill's ID, RedCode sends the prompt with that skill attached. RedCode sends
 other text that starts with `/` as a normal prompt. `/compact` runs [compaction](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/compaction.md). A skill
 whose ID matches a command isn't listed.
 
@@ -231,9 +231,9 @@ If a command fails, the prompt fails with the command's own message, such as its
 ### MCP servers
 
 The client can pass stdio and HTTP MCP servers on `session/new`, `session/load`, `session/resume`, and `session/fork`.
-Redcode adds them to the session's directory for the life of the `redcode acp` process, so other sessions in that
-directory can use them. If Redcode unloads an idle directory, it adds them again before the session's next prompt.
-Redcode passes HTTP headers through and doesn't use OAuth for these servers. It doesn't
+RedCode adds them to the session's directory for the life of the `redcode acp` process, so other sessions in that
+directory can use them. If RedCode unloads an idle directory, it adds them again before the session's next prompt.
+RedCode passes HTTP headers through and doesn't use OAuth for these servers. It doesn't
 advertise MCP over SSE, and it doesn't support MCP over ACP.
 
 | Case                             | Behavior                                                           |
@@ -257,12 +257,12 @@ Permission requests offer three options:
 ]
 ```
 
-When a request changes files, Redcode includes `diff` content if it can build a preview of the change.
+When a request changes files, RedCode includes `diff` content if it can build a preview of the change.
 
 ### Questions
 
-If the client advertises `elicitation.form`, Redcode asks questions with `elicitation/create` in form mode. The request
-includes `toolCallId` when Redcode sent that tool call as a `session/update` for this session.
+If the client advertises `elicitation.form`, RedCode asks questions with `elicitation/create` in form mode. The request
+includes `toolCallId` when RedCode sent that tool call as a `session/update` for this session.
 
 ```json
 {
@@ -278,20 +278,20 @@ includes `toolCallId` when Redcode sent that tool call as a `session/update` for
 }
 ```
 
-- Redcode never sends forms that might collect secrets. A choice worded like one, such as "Which API token should I
+- RedCode never sends forms that might collect secrets. A choice worded like one, such as "Which API token should I
   use?", is still sent, without its typed answer.
 - If a field accepts a typed answer next to its options, the schema adds an optional `<key>_custom` string property.
-  For a single choice, a non-empty custom answer replaces the selected option. For a multiple choice, Redcode adds it
+  For a single choice, a non-empty custom answer replaces the selected option. For a multiple choice, RedCode adds it
   to the selected options.
-- If the user declines or cancels the form, Redcode cancels the question.
+- If the user declines or cancels the form, RedCode cancels the question.
 
-If Redcode can't show a question, it cancels the question and tells the model to continue without an answer.
+If RedCode can't show a question, it cancels the question and tells the model to continue without an answer.
 
 ### Compaction
 
-If the client advertises `session.compaction`, Redcode reports compaction with the `compaction_update` and
+If the client advertises `session.compaction`, RedCode reports compaction with the `compaction_update` and
 `compaction_summary_chunk` updates from ACP's [session compaction](https://agentclientprotocol.com/rfds/session-compaction)
-RFD, which is in Preview. When the client loads a session, Redcode replays each completed or failed compaction as one
+RFD, which is in Preview. When the client loads a session, RedCode replays each completed or failed compaction as one
 update.
 
 ```json
@@ -314,9 +314,9 @@ RFD, which is a draft. `usage` sums the prompt's model calls in this session. It
 { "stopReason": "end_turn", "usage": { "inputTokens": 1200, "outputTokens": 340, "totalTokens": 1540 }, "_meta": {} }
 ```
 
-Before the response, Redcode sends `usage_update` from the
+Before the response, RedCode sends `usage_update` from the
 [session usage](https://agentclientprotocol.com/rfds/session-usage) RFD. It sends it only if the prompt used tokens and
-Redcode knows the model's context size. `cost` is the total cost in USD of the session and its child sessions.
+RedCode knows the model's context size. `cost` is the total cost in USD of the session and its child sessions.
 
 ```json
 { "sessionUpdate": "usage_update", "used": 1540, "size": 200000, "cost": { "amount": 0.012, "currency": "USD" } }
@@ -324,8 +324,8 @@ Redcode knows the model's context size. `cost` is the total cost in USD of the s
 
 ### Child sessions
 
-While a prompt runs, Redcode sends updates from its child sessions as `session/update` notifications on the prompt's
-session. Each update carries `_meta["opencode/child-session"]`. Redcode prefixes tool call IDs with
+While a prompt runs, RedCode sends updates from its child sessions as `session/update` notifications on the prompt's
+session. Each update carries `_meta["opencode/child-session"]`. RedCode prefixes tool call IDs with
 `<childSessionId>:`. It prefixes tool call titles with the child session's title if the child session has one.
 
 ```json
@@ -344,15 +344,15 @@ session. Each update carries `_meta["opencode/child-session"]`. Redcode prefixes
 | `id`       | `string` | The child session's ID.                                                                |
 | `parentID` | `string` | The ID of the child session's parent session.                                          |
 | `depth`    | `number` | 1 for a child of the prompt's session, 2 for a child of that child session, and so on. |
-| `title`    | `string` | The child session's title. Redcode omits it when the child session has no title.      |
+| `title`    | `string` | The child session's title. RedCode omits it when the child session has no title.      |
 
-Permission requests from a child session carry the same key on `toolCall._meta`. After the prompt ends, Redcode stops
+Permission requests from a child session carry the same key on `toolCall._meta`. After the prompt ends, RedCode stops
 sending child session updates. Permission requests and questions from child sessions still reach the client.
 
 ### Retry status
 
-When a model call fails and Redcode schedules a retry, it sends `session_info_update` with `_meta["opencode/retry"]`.
-When the retry starts, Redcode sends `"opencode/retry": null`. Clear any retry status when the prompt response arrives.
+When a model call fails and RedCode schedules a retry, it sends `session_info_update` with `_meta["opencode/retry"]`.
+When the retry starts, RedCode sends `"opencode/retry": null`. Clear any retry status when the prompt response arrives.
 
 ```json
 {
@@ -375,8 +375,8 @@ When the retry starts, Redcode sends `"opencode/retry": null`. Clear any retry s
 
 ### Compaction marker
 
-If the client doesn't advertise `session.compaction`, Redcode reports compaction progress as `session_info_update` with
-`_meta["opencode/compaction"]`. Redcode always uses the marker for child session compactions.
+If the client doesn't advertise `session.compaction`, RedCode reports compaction progress as `session_info_update` with
+`_meta["opencode/compaction"]`. RedCode always uses the marker for child session compactions.
 
 ```json
 {
@@ -393,4 +393,4 @@ If the client doesn't advertise `session.compaction`, Redcode reports compaction
 | `error`     | `object` | Present when `status` is `failed`. Same shape as the [retry](#retry-status) `error`. |
 
 The marker doesn't include a summary. An automatic compaction can fail without a `started` marker. When the client
-loads a session, Redcode replays each completed or failed compaction as one marker.
+loads a session, RedCode replays each completed or failed compaction as one marker.
