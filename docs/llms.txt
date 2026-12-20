@@ -72,32 +72,6 @@
 - [Plugin RPC](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/rpc.md)
 - [Migrate plugins from V1](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/migrate-v1.md)
 
-## Console
-
-- [Console intro](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/index.md)
-- [Workspaces](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/workspaces.md)
-- [Members](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/members.md)
-- [SSO](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/sso.md)
-- [Directory sync](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/scim.md)
-- [Billing](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/billing.md)
-- [Budgets](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/budgets.md)
-- [Go](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/go.md)
-- [Console models](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/models.md)
-- [Console providers](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/providers.md)
-- [Console web search](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/websearch.md)
-- [API Overview](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/api/index.md)
-- [Inference API](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/api/inference.md)
-- [Model list API](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/api/models.md)
-- [Providers API](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/api/providers.md)
-- [Usage export API](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/api/usage-export.md)
-- [Harnesses](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/index.md)
-- [Claude Code](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/claude-code.md)
-- [Codex](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/codex.md)
-- [Hermes](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/hermes.md)
-- [OpenClaw](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/openclaw.md)
-- [Pi](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/pi.md)
-- [Raycast](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/harnesses/raycast.md)
-
 ## Troubleshooting & Resources
 
 - [Troubleshooting](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/troubleshooting.md)

@@ -12,7 +12,7 @@ inspection, and always block pushes. Add these ordered rules to `redcode.jsonc`:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "permissions": [
     { "action": "shell", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "git status *", "effect": "allow" },
@@ -156,7 +156,7 @@ To pre-approve external paths in `redcode.jsonc`:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "permissions": [
     { "action": "external_directory", "resource": "~/projects/reference/*", "effect": "allow" },
     { "action": "read", "resource": "~/projects/reference/*", "effect": "allow" },
@@ -169,7 +169,7 @@ Or allow all external directories explicitly if you want unattended cross-repo a
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "permissions": [
     { "action": "external_directory", "resource": "*", "effect": "allow" },
   ],
@@ -203,7 +203,7 @@ Shell permission checks use RedCode's built-in shell scanner across Bash, Zsh, P
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "policies": [
     {
       "permissions": [
@@ -255,7 +255,7 @@ Put shared rules at the top level and narrower rules under
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "permissions": [
     { "action": "shell", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "git status *", "effect": "allow" },

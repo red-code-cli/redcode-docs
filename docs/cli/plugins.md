@@ -15,8 +15,8 @@ to a remote server:
   "plugins": [
     "opencode.example",
     "opencode.example@1.0.0",
-    "@example/opencode-tui",
-    "@example/opencode-tui@1.0.0",
+    "@example/redcode-tui",
+    "@example/redcode-tui@1.0.0",
     "./plugins/status",
     "../plugins/status",
     "/home/user/plugins/status",
@@ -39,7 +39,7 @@ Pass plugin options with the object form:
 {
   "plugins": [
     {
-      "package": "@example/opencode-tui",
+      "package": "@example/redcode-tui",
       "options": {
         "compact": true
       }

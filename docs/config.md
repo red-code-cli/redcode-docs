@@ -3,11 +3,11 @@ title: "Config"
 description: "Configure RedCode in redcode.json or redcode.jsonc, and see where config files live, how they take precedence, and how to substitute variables."
 ---
 
-Create `redcode.jsonc` in your project to configure RedCode. Add the schema for editor validation (`https://opencode.ai/config.json` is kept intentionally for JSON schema compatibility), then set only the options you need.
+Create `redcode.jsonc` in your project to configure RedCode. Add the schema for editor validation (`https://redcode-docs.netlify.app/schema/config.json` is kept intentionally for JSON schema compatibility), then set only the options you need.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "model": "anthropic/claude-sonnet-5-5",
 }
 ```
@@ -20,7 +20,7 @@ RedCode supports JSON and JSONC. Use JSONC when you want comments or trailing co
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   // Use this model by default.
   "model": "anthropic/claude-sonnet-5-5",
 }
@@ -112,14 +112,14 @@ policies outrank all of them.
 ## Schema
 
 The complete RedCode configuration schema is available at
-[opencode.ai/config.json](https://opencode.ai/config.json).
+[redcode-docs.netlify.app/schema/config.json](https://redcode-docs.netlify.app/schema/config.json).
 
 Add the `$schema` field to your configuration file to enable validation and
 autocomplete in editors that support JSON Schema:
 
 ```json title="redcode.json"
 {
-  "$schema": "https://opencode.ai/config.json"
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json"
 }
 ```
 
@@ -521,7 +521,7 @@ accepts options.
 ```jsonc
 {
   "plugins": [
-    "opencode-example-plugin",
+    "redcode-example-plugin",
     {
       "package": "./plugins/local",
       "options": {
@@ -572,7 +572,7 @@ Use `{env:VARIABLE_NAME}` to substitute environment variables:
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "model": "{env:OPENCODE_MODEL}",
   "providers": {
     "anthropic": {
@@ -592,7 +592,7 @@ Use `{file:path/to/file}` to substitute the contents of a file:
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "openai": {
       "settings": {
@@ -625,7 +625,7 @@ All experimental settings live under the `experimental` key:
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "experimental": {
     "todo": true,
     "subagent_depth": 2,

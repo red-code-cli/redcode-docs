@@ -15,19 +15,6 @@ Run `/connect`, choose a provider, and enter its credentials. Then run `/models`
 /models
 ```
 
-## Go
-
-[RedCode Go](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/go.md) is an optional subscription for coding models tested by the RedCode team. Subscribe in the
-[console](https://opencode.ai/console), copy your API key, then connect it as **RedCode Go**.
-
-```text
-/connect
-# Select Redcode Go, then paste your API key.
-/models
-```
-
-See the [Go guide](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/go.md) for usage limits, endpoints, and privacy details.
-
 ## ChatGPT
 
 Use a ChatGPT Plus or Pro plan instead of an OpenAI API key. Connect **OpenAI**, then choose **Sign in with ChatGPT**
@@ -64,7 +51,7 @@ runtime package, endpoint, and first model together.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "acme": {
       "name": "Acme",
@@ -104,7 +91,7 @@ models, and connection still apply.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "anthropic": {
       "settings": {
@@ -123,7 +110,7 @@ Use `headers` for additional HTTP headers and `body` for JSON fields that should
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "openai": {
       "headers": {
@@ -143,7 +130,7 @@ Both fields can also be set on a model or variant when only part of a provider's
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "openai": {
       "models": {
@@ -172,7 +159,7 @@ WebSocket transport, `chunkTimeout` bounds the gap between frames instead and de
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "anthropic": {
       "settings": {
@@ -196,7 +183,7 @@ providers and gateways reject compressed bodies. OpenAI defaults to `"zstd"` whe
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "openai": {
       "settings": { "encoding": "none" },
@@ -212,7 +199,7 @@ implement the OpenAI request format.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "acme": {
       "package": "@opencode/ai/providers/openai-compatible",
@@ -257,7 +244,7 @@ You can also use an npm package such as `@acme/opencode-provider` or an absolute
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "acme": {
       "package": "@acme/opencode-provider",
@@ -274,7 +261,7 @@ ID sent to the provider.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "model": "openai/coding",
   "providers": {
     "openai": {
@@ -317,7 +304,7 @@ once, then connect an API key or use the Microsoft Entra ID session from the Azu
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "azure": {
       "settings": {
@@ -388,7 +375,7 @@ kept.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "azure": {
       "models": {
@@ -427,7 +414,7 @@ identity token file, or container credential URI activates the provider; a regio
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "amazon-bedrock": {
       "settings": {
@@ -444,7 +431,7 @@ VPC endpoint, set `baseURL` while keeping the same profile and region.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "amazon-bedrock": {
       "settings": {
@@ -471,7 +458,7 @@ gcloud auth application-default login
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "google-vertex": {
       "settings": {
@@ -541,7 +528,7 @@ model requests.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "ollama": {
       "settings": {
@@ -563,7 +550,7 @@ LM Studio and vLLM also have built-in local discovery. Their default endpoints a
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "lmstudio": {
       "settings": { "baseURL": "http://gpu-host:1234/v1" },
@@ -586,7 +573,7 @@ OpenRouter account, then refer to models with the full OpenRouter model ID after
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "model": "openrouter/anthropic/claude-sonnet-5.5",
 }
 ```
@@ -596,7 +583,7 @@ This preserves OpenRouter request and reasoning behavior.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "openrouter": {
       "settings": {
@@ -615,7 +602,7 @@ The configuration key becomes the provider prefix and each `models` key becomes 
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "model": "company/coder",
   "providers": {
     "company": {
@@ -659,7 +646,7 @@ sessions.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "openai": {
       "settings": { "transport": "http" },

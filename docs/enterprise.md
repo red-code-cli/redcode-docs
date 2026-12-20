@@ -21,7 +21,7 @@ On macOS, you can also deploy them with MDM as managed preferences for the `ai.r
 
 ```jsonc title="/etc/redcode/redcode.json"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "policies": [{ "action": "integration.use", "resource": "opencode", "effect": "deny" }],
 }
 ```
@@ -45,7 +45,7 @@ this statement doesn't affect them.
 A Console workspace can also offer free models. To block them:
 
 - In your own workspace, turn off **Free models** on the Console's Models tab. See
-  [RedCode models](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/providers.md#opencode-models).
+  RedCode models.
 - To hide free models in every account, set `OPENCODE_DISABLE_FREE_MODELS=1` on the RedCode service. See
   [free models](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/models.md#free-models).
 

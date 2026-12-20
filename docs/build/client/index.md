@@ -45,7 +45,7 @@ subscriber-local cancellation and use the base client's headers.
 
 ```ts
 const client = OpenCode.make({
-  baseUrl: "https://opencode.example.com",
+  baseUrl: "https://redcode.example.com",
   headers: {
     authorization: `Bearer ${process.env.OPENCODE_TOKEN}`,
   },

@@ -152,7 +152,7 @@ use the format `opencode/<model-id>`:
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "model": "opencode/gpt-6.1-sol",
 }
 ```

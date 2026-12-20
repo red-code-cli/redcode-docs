@@ -87,31 +87,6 @@ NAV_GROUPS: list[tuple[str, list[tuple[str, str]]]] = [
         ("Plugin RPC", "docs/build/plugins/rpc.md"),
         ("Migrate Plugins from V1", "docs/build/plugins/migrate-v1.md"),
     ]),
-    ("Console", [
-        ("Console Intro", "docs/console/index.md"),
-        ("Workspaces", "docs/console/workspaces.md"),
-        ("Members", "docs/console/members.md"),
-        ("SSO", "docs/console/sso.md"),
-        ("Directory Sync (SCIM)", "docs/console/scim.md"),
-        ("Billing", "docs/console/billing.md"),
-        ("Budgets", "docs/console/budgets.md"),
-        ("Go", "docs/console/go.md"),
-        ("Console Models", "docs/console/models.md"),
-        ("Console Providers", "docs/console/providers.md"),
-        ("Console Web Search", "docs/console/websearch.md"),
-        ("Console API Overview", "docs/console/api/index.md"),
-        ("Inference API", "docs/console/api/inference.md"),
-        ("Models API", "docs/console/api/models.md"),
-        ("Providers API", "docs/console/api/providers.md"),
-        ("Usage Export API", "docs/console/api/usage-export.md"),
-        ("Harnesses", "docs/console/harnesses/index.md"),
-        ("Claude Code", "docs/console/harnesses/claude-code.md"),
-        ("Codex", "docs/console/harnesses/codex.md"),
-        ("Hermes", "docs/console/harnesses/hermes.md"),
-        ("OpenClaw", "docs/console/harnesses/openclaw.md"),
-        ("Pi", "docs/console/harnesses/pi.md"),
-        ("Raycast", "docs/console/harnesses/raycast.md"),
-    ]),
     ("Troubleshooting & Resources", [
         ("Troubleshooting", "docs/troubleshooting.md"),
         ("Contributing", "CONTRIBUTING.md"),
@@ -720,9 +695,11 @@ def build() -> None:
     (OUT_DIR / "styles.css").write_text(STYLES.strip() + "\n", encoding="utf-8")
     (OUT_DIR / "app.js").write_text(SCRIPT.strip() + "\n", encoding="utf-8")
 
-    # Copy raw Markdown + llms.txt for direct agent consumption
+    # Copy raw Markdown + llms.txt + JSON schemas for direct agent & editor consumption
     shutil.copy2(DOCS_DIR / "llms.txt", OUT_DIR / "llms.txt")
     shutil.copytree(DOCS_DIR, OUT_DIR / "docs")
+    if (ROOT / "schema").exists():
+        shutil.copytree(ROOT / "schema", OUT_DIR / "schema")
 
     # Collect known pages in nav order + any ungrouped fallback
     nav_lookup: dict[str, tuple[str, str]] = {}
@@ -806,7 +783,7 @@ def build() -> None:
       {desc_html}
       {html_body}
       <footer class="page-footer">
-        <span>RedCode CLI documentation · Built on upstream OpenCode (MIT)</span>
+        <span>RedCode CLI documentation</span>
         <a href="{edit_url}" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
       </footer>
     </main>

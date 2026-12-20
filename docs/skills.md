@@ -71,12 +71,12 @@ Add more local directories or HTTP catalogs with the `skills` array in any `redc
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "skills": [
     "./team-skills",
-    "~/shared/opencode-skills",
+    "~/shared/redcode-skills",
     "/opt/company-skills",
-    "https://example.com/opencode/skills/",
+    "https://example.com/redcode/skills/",
   ],
 }
 ```
@@ -90,7 +90,7 @@ Add more local directories or HTTP catalogs with the `skills` array in any `redc
 
 Every discovered config file contributes its entries. `skills` arrays are combined rather than replaced.
 
-A connected [RedCode Console](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/index.md) workspace can also share skills.
+A connected remote workspace can also share skills.
 
 ## Catalogs
 

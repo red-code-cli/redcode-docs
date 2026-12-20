@@ -1640,7 +1640,7 @@ never both, and can pin single tokens with `overrides`.
 
 ```json
 {
-  "$schema": "https://opencode.ai/desktop-theme.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/desktop-theme.json",
   "name": "Midnight",
   "id": "midnight",
   "light": {

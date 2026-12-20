@@ -83,7 +83,7 @@ Configure image normalization in `redcode.json` or `redcode.jsonc`:
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "media": {
     "image": {
       "auto_resize": true,

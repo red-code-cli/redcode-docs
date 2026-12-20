@@ -73,4 +73,4 @@ The following are **not** distributed as official RedCode CLI release assets at 
 - Windows prebuilt binaries
 - Official RedCode Docker container images
 
-If you see references to `ghcr.io/anomalyco/opencode` or non-ARM64 installer scripts, those belong to upstream OpenCode rather than `red-code-cli/redcodecli` releases.
+Only the Linux ARM64 (`glibc` and `musl`) archives listed above are published in `red-code-cli/redcodecli` releases.

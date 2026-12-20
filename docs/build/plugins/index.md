@@ -61,7 +61,7 @@ plugin directories from other locations, add them to `plugins` in `redcode.json(
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "plugins": [
     "opencode-acme-plugin",
     "opencode-acme-plugin@1.2.0",

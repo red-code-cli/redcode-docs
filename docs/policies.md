@@ -5,7 +5,7 @@ description: "Allow or deny RedCode actions on named resources, with managed and
 
 Policies decide whether RedCode may perform an action on a named resource. They are
 authored under `policies` and can also be delivered by a connected
-[RedCode Console](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/index.md) workspace.
+remote workspace.
 
 Policies are separate from [permissions](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/permissions.md). Permissions are per-agent tool
 rules that can `allow`, `deny`, or `ask`. Policies are binary, never prompt, and only
@@ -17,7 +17,7 @@ Deny one provider everywhere by adding a statement to `redcode.jsonc`:
 
 ```jsonc
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "policies": [{ "action": "provider.use", "resource": "openai", "effect": "deny" }],
 }
 ```
@@ -300,7 +300,7 @@ A repository cannot re-enable a provider you deny globally:
 
 ## Console
 
-A workspace on the [RedCode Console](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/index.md) compiles its Providers and Tools
+A connected remote workspace compiles its Providers and Tools
 policies into regular `policies` statements in the workspace configuration. RedCode
 merges that configuration like a configuration file that ranks right below managed
 preferences and the system file, so an organization `deny` cannot be lifted by a

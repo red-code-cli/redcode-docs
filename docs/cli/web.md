@@ -29,7 +29,7 @@ When the server listens only on localhost, forward port `4444` from your machine
 ssh -L 4444:127.0.0.1:4444 my-server
 ```
 
-RedCode defaults to port **`4444`** across all release channels so it does not collide with an upstream OpenCode server. Print the active address with:
+RedCode defaults to port **`4444`** across all release channels. Print the active address with:
 
 ```bash
 redcode service status
@@ -112,7 +112,7 @@ curl -u redcode:a-long-secret http://127.0.0.1:4444/api/info
 
 ### Containers
 
-RedCode CLI does **not** currently publish an official Docker container image under `ghcr.io/anomalyco/opencode` (that registry hosts upstream OpenCode images).
+RedCode CLI does **not** currently publish an official Docker container image.
 
 If you build your own Linux ARM64 container around the standalone `redcode` binary:
 

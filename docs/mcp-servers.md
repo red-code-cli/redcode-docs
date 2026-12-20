@@ -32,7 +32,7 @@ To configure a server by hand, give it a unique name under `mcp.servers`. V2 doe
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "mcp": {
     "servers": {
       "my-server": {
@@ -93,7 +93,7 @@ Use configuration for other process options such as a working directory:
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "mcp": {
     "servers": {
       "everything": {
@@ -150,7 +150,7 @@ Use configuration for other options. Store secrets in environment variables rath
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "mcp": {
     "servers": {
       "context7": {
@@ -197,7 +197,7 @@ Most servers need only the URL:
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "mcp": {
     "servers": {
       "sentry": {
@@ -267,7 +267,7 @@ When a provider gives you client credentials, use V2's snake_case OAuth fields:
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "mcp": {
     "servers": {
       "company-tools": {
@@ -307,7 +307,7 @@ Timeouts are positive integer milliseconds. Set defaults under `mcp.timeout`; a 
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "mcp": {
     "timeout": {
       "startup": 45000,
@@ -339,7 +339,7 @@ RedCode probes every server for the 2026-07-28 revision by default and falls bac
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "mcp": {
     "servers": {
       "older": {
@@ -366,7 +366,7 @@ One RedCode server can have many directories open, and each one connects to ever
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "mcp": {
     "servers": {
       "cloudflare": {

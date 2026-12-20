@@ -309,7 +309,7 @@ $ redcode plugin list --builtin
 Install a plugin and add it to the global configuration.
 
 ```bash
-$ redcode plugin add @example/opencode-tui
+$ redcode plugin add @example/redcode-tui
 ```
 
 Check package plugins for updates.
@@ -327,7 +327,7 @@ $ redcode plugin update
 Remove a plugin from global configuration.
 
 ```bash
-$ redcode plugin remove @example/opencode-tui
+$ redcode plugin remove @example/redcode-tui
 ```
 
 View all subcommands and flags.

@@ -12,6 +12,8 @@ Official documentation for **RedCode CLI** (`redcode`, `v2.5.0`) — a terminal 
 | Project config | `.redcode/` |
 | Data directory | `~/.local/share/redcode` (database: `redcode.db`, override: `REDCODE_DB`) |
 
+- Website: [redcode-docs.netlify.app](https://redcode-docs.netlify.app)
+- JSON Schemas: [config.json](https://redcode-docs.netlify.app/schema/config.json) · [cli.json](https://redcode-docs.netlify.app/schema/cli.json) · [desktop-theme.json](https://redcode-docs.netlify.app/schema/desktop-theme.json)
 - Product repository: [red-code-cli/redcodecli](https://github.com/red-code-cli/redcodecli)
 - Latest release: [GitHub Releases](https://github.com/red-code-cli/redcodecli/releases/latest)
 - Agent index (`llms.txt`): [docs/llms.txt](docs/llms.txt)
@@ -98,14 +100,6 @@ On Alpine / `musl`, install `libstdc++` first (`apk add --no-cache libstdc++`). 
 - [SDK Overview](docs/build/sdk/index.md) · [Effect SDK](docs/build/sdk/effect.md) · [Cloudflare](docs/build/sdk/cloudflare.md)
 - [Building Plugins](docs/build/plugins/index.md) · [Server Plugins](docs/build/plugins/server.md) · [CLI Plugins](docs/build/plugins/cli.md) · [GUI Plugins](docs/build/plugins/gui/index.md) · [Effect Plugins](docs/build/plugins/effect.md) · [Effect Plugin RPC](docs/build/plugins/effect/rpc.md) · [Plugin RPC](docs/build/plugins/rpc.md) · [Migrate Plugins from V1](docs/build/plugins/migrate-v1.md)
 
-### Console
-
-- [Console Overview](docs/console/index.md) · [Workspaces](docs/console/workspaces.md) · [Members](docs/console/members.md) · [SSO](docs/console/sso.md) · [Directory Sync (SCIM)](docs/console/scim.md)
-- [Billing](docs/console/billing.md) · [Budgets](docs/console/budgets.md) · [Go](docs/console/go.md)
-- [Console Models](docs/console/models.md) · [Console Providers](docs/console/providers.md) · [Console Web Search](docs/console/websearch.md)
-- [Console API Overview](docs/console/api/index.md) · [Inference API](docs/console/api/inference.md) · [Models API](docs/console/api/models.md) · [Providers API](docs/console/api/providers.md) · [Usage Export API](docs/console/api/usage-export.md)
-- [Harnesses](docs/console/harnesses/index.md): [Claude Code](docs/console/harnesses/claude-code.md) · [Codex](docs/console/harnesses/codex.md) · [Hermes](docs/console/harnesses/hermes.md) · [OpenClaw](docs/console/harnesses/openclaw.md) · [Pi](docs/console/harnesses/pi.md) · [Raycast](docs/console/harnesses/raycast.md)
-
 ### Troubleshooting & Resources
 
 - [Troubleshooting](docs/troubleshooting.md) — service health, logs, ARM64/glibc/musl, port `4444`, WebSearch, Question tool, workspace conflicts, and profiling
@@ -117,6 +111,10 @@ On Alpine / `musl`, install `libstdc++` first (`apk add --no-cache libstdc++`). 
 - Core: [agent](docs/api/agent.md) · [automation](docs/api/automation.md) · [blob](docs/api/blob.md) · [command](docs/api/command.md) · [form](docs/api/form.md) · [generate](docs/api/generate.md) · [info](docs/api/info.md) · [location](docs/api/location.md) · [model](docs/api/model.md) · [permission](docs/api/permission.md) · [project](docs/api/project.md) · [provider](docs/api/provider.md) · [skill](docs/api/skill.md) · [vcs](docs/api/vcs.md) · [worktree](docs/api/worktree.md)
 - Sessions: [index](docs/api/session/index.md) · [active](docs/api/session/active.md) · [agent](docs/api/session/agent.md) · [command](docs/api/session/command.md) · [compact](docs/api/session/compact.md) · [context](docs/api/session/context.md) · [diff](docs/api/session/diff.md) · [fork](docs/api/session/fork.md) · [form](docs/api/session/form.md) · [generate](docs/api/session/generate.md) · [inbox](docs/api/session/inbox.md) · [interrupt](docs/api/session/interrupt.md) · [message](docs/api/session/message.md) · [model](docs/api/session/model.md) · [permission](docs/api/session/permission.md) · [prompt](docs/api/session/prompt.md) · [synthetic](docs/api/session/synthetic.md) · [wait](docs/api/session/wait.md)
 
-## Attribution
+## Schemas
 
-RedCode CLI builds on upstream OpenCode (MIT License) with RedCode-specific configuration isolation, agents, skills, tools, release packaging, and documentation. Required upstream package and schema identifiers (such as `@opencode/client` and `"$schema": "https://opencode.ai/config.json"`) are retained for compatibility.
+Editor validation schemas are hosted directly on RedCode Docs:
+
+- `https://redcode-docs.netlify.app/schema/config.json`
+- `https://redcode-docs.netlify.app/schema/cli.json`
+- `https://redcode-docs.netlify.app/schema/desktop-theme.json`

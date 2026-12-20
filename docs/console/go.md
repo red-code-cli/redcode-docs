@@ -184,7 +184,7 @@ the [model](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/doc
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "model": "opencode-go/kimi-k3",
 }
 ```

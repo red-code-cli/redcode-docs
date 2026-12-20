@@ -8,7 +8,7 @@ them. Formatters are disabled by default, so enable them in your configuration:
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "formatter": true,
 }
 ```
@@ -21,7 +21,7 @@ available.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "formatter": true,
 }
 ```
@@ -32,7 +32,7 @@ resets them to the built-ins.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "formatter": {},
 }
 ```
@@ -87,7 +87,7 @@ formatter needs both `command` and `extensions` to run.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "formatter": {
     "prettier": {
       "environment": {
@@ -184,7 +184,7 @@ formatting that a lower-priority file enabled, set it to `false`.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "formatter": false,
 }
 ```

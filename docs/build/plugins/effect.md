@@ -35,7 +35,7 @@ plugins.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "plugins": [
     "opencode-acme-effect-plugin",
     "opencode-acme-effect-plugin@1.2.0",

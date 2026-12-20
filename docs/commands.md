@@ -54,7 +54,7 @@ Define commands under `commands` in any RedCode JSON or JSONC [configuration fil
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "commands": {
     "review": {
       "description": "Review code for correctness",

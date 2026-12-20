@@ -111,7 +111,7 @@ Use the `instructions` array to add files, glob patterns, or HTTP(S) URLs alongs
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "instructions": [
     "CONTRIBUTING.md",
     "docs/guidelines/*.md",
@@ -134,6 +134,6 @@ Configured instructions load after `AGENTS.md` files, in the order they are list
 - Missing files are skipped. A URL that cannot be fetched is skipped, or keeps its last fetched content.
 - With `OPENCODE_DISABLE_PROJECT_CONFIG=1`, or when the workspace is outside the project, relative entries resolve against the global config directory.
 
-A connected [RedCode Console](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/index.md) workspace can also share instructions.
+A connected remote workspace can also share instructions.
 
 See [Config](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/config.md) for configuration locations and precedence.

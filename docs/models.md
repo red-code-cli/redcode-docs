@@ -44,7 +44,7 @@ Set `model` in `redcode.json` or `redcode.jsonc` to choose the default for new w
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "model": "anthropic/claude-sonnet-5-5",
 }
 ```
@@ -60,7 +60,7 @@ See [Config](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/do
 
 ## Free models
 
-Set `OPENCODE_DISABLE_FREE_MODELS=1` (or `true`) on the server process to hide [free RedCode models](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/console/models.md#free-models):
+Set `OPENCODE_DISABLE_FREE_MODELS=1` (or `true`) on the server process to hide free models:
 
 ```bash
 OPENCODE_DISABLE_FREE_MODELS=1 redcode serve
@@ -94,7 +94,7 @@ Define new variants, or replace catalog variants with the same ID, in the model'
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "openai": {
       "models": {
@@ -205,7 +205,7 @@ Use `modelID` to give an API model a friendlier catalog ID:
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "model": "openai/coding-default",
   "providers": {
     "openai": {
@@ -408,7 +408,7 @@ With Ollama listening at `http://127.0.0.1:11434`, select a discovered model wit
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "model": "ollama/gemma3:4b",
 }
 ```
@@ -442,7 +442,7 @@ provider ID:
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "model": "lmstudio/google/gemma-4-26b-a4b",
 }
 ```
@@ -474,7 +474,7 @@ With vLLM listening at `http://127.0.0.1:8000`, select a discovered model with t
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "model": "vllm/Qwen/Qwen3-Coder-30B-A3B-Instruct",
 }
 ```
@@ -511,7 +511,7 @@ For another OpenAI-compatible server, define its provider package, endpoint, and
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "model": "local/coder",
   "providers": {
     "local": {

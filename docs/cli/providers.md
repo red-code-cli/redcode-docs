@@ -102,7 +102,7 @@ Some providers also use their native ambient credential chain instead of an API-
 
 ```bash
 gcloud auth application-default login
-GOOGLE_CLOUD_PROJECT=my-project opencode
+GOOGLE_CLOUD_PROJECT=my-project redcode
 ```
 
 See [Providers](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/providers.md) for provider-specific and server-side setup.

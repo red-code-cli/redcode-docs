@@ -9,8 +9,8 @@ from an ACP client such as Zed. This example adds RedCode to Zed:
 ```json title="~/.config/zed/settings.json"
 {
   "agent_servers": {
-    "Redcode": {
-      "command": "opencode",
+    "RedCode": {
+      "command": "redcode",
       "args": ["acp"]
     }
   }
@@ -18,7 +18,7 @@ from an ACP client such as Zed. This example adds RedCode to Zed:
 ```
 
 Other ACP clients use the same command and `acp` argument, but their configuration file and field names may differ. If
-a graphical client can't find `redcode`, set `command` to the absolute path that `which opencode` prints.
+a graphical client can't find `redcode`, set `command` to the absolute path that `which redcode` prints.
 
 ## Authentication
 
@@ -55,7 +55,7 @@ If the client sets `clientCapabilities._meta["terminal-auth"]` to `true`, the au
   "id": "opencode-login",
   "name": "Login with opencode",
   "description": "Run `redcode auth login` in the terminal",
-  "_meta": { "terminal-auth": { "command": "opencode", "args": ["auth", "login"], "label": "Redcode Login" } }
+  "_meta": { "terminal-auth": { "command": "redcode", "args": ["auth", "login"], "label": "RedCode Login" } }
 }
 ```
 
@@ -68,7 +68,7 @@ If the client reports that the process exited or wrote invalid protocol output, 
 client's arguments. RedCode then writes its ACP and private server logs to stderr. Stdout carries only ACP messages.
 
 ```bash
-opencode --print-logs acp
+redcode --print-logs acp
 ```
 
 ## Protocol reference

@@ -58,7 +58,7 @@ your shell.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "claude-agent": {
       "settings": {
@@ -103,7 +103,7 @@ Then add models that use that folder:
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "claude-agent": {
       "models": {
@@ -134,7 +134,7 @@ Then list the folders:
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "providers": {
     "claude-agent": {
       "settings": { "configDir": ["~/.claude", "~/.claude-1"] },
@@ -153,7 +153,7 @@ plan instead of needing a search API key. Every model can use it. Select it in `
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "websearch": {
     "provider": "claude-agent",
   },

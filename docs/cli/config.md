@@ -28,7 +28,7 @@ There is no project-local CLI settings file. Add the published JSON Schema for v
 
 ```json title="cli.json"
 {
-  "$schema": "https://opencode.ai/v2/cli.json"
+  "$schema": "https://redcode-docs.netlify.app/schema/cli.json"
 }
 ```
 
@@ -53,7 +53,7 @@ V1 kept terminal client settings in `tui.json`. V2 reads it once, as a migration
 Set `REDCODE_CLI_CONFIG_CONTENT` to apply CLI settings from inline JSON:
 
 ```sh
-REDCODE_CLI_CONFIG_CONTENT='{"tabs":{"mode":"off"}}' opencode
+REDCODE_CLI_CONFIG_CONTENT='{"tabs":{"mode":"off"}}' redcode
 ```
 
 RedCode merges the inline settings over the global `cli.json`. Nested objects are merged, while arrays and scalar

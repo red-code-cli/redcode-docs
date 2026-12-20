@@ -37,7 +37,7 @@ Claude Agent is never picked automatically. Select it in `redcode.jsonc`:
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "websearch": {
     "provider": "claude-agent",
   },
@@ -52,7 +52,7 @@ Set a provider in `redcode.jsonc` to skip the selection prompt.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "websearch": {
     "provider": "tavily",
   },
@@ -63,7 +63,7 @@ Use `"random"` to choose an available provider automatically. Each session keeps
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "websearch": {
     "provider": "random",
   },
@@ -88,7 +88,7 @@ Web searches use the `websearch` permission action and the search query as the r
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "permissions": [
     {
       "action": "websearch",
@@ -107,7 +107,7 @@ Set `websearch` to `false` to remove the web search tool from model requests.
 
 ```jsonc title="redcode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://redcode-docs.netlify.app/schema/config.json",
   "websearch": false,
 }
 ```
