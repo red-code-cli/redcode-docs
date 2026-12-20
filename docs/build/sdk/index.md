@@ -25,11 +25,11 @@ release its router, Location services, fibers, and scoped plugin registrations:
 import { OpenCode } from "@opencode/sdk"
 
 await using opencode = await Redcode.create()
-const session = await opencode.sessions.create({
+const session = await redcode.sessions.create({
   location: { directory: "/workspace" },
 })
 
-await opencode.sessions.prompt({
+await redcode.sessions.prompt({
   sessionID: session.id,
   text: "Review the current changes",
 })

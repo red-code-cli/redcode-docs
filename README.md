@@ -1,6 +1,6 @@
 # RedCode Docs
 
-Official documentation for **RedCode CLI** (`redcode`, `v2.5.2`) — a terminal and web coding agent for Linux ARM64 (`glibc` and `musl`).
+Official documentation for **RedCode CLI** (`redcode`, `v2.5.3`) — a terminal and web coding agent for Linux ARM64 (`glibc` and `musl`).
 
 | Setting | Default |
 | --- | --- |

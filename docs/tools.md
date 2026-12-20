@@ -258,8 +258,8 @@ tools enforce the permissions they assert.
 
 ### Sessions
 
-The `opencode.session` Code Mode namespace contains session utilities. Without Code
-Mode they are listed as `opencode_session_rename` and `opencode_session_move`.
+The `redcode.session` Code Mode namespace contains session utilities. Without Code
+Mode they are listed as `redcode_session_rename` and `redcode_session_move`.
 
 - `rename` changes the title of the current session, or another session
   selected by `sessionID`.
@@ -273,7 +273,7 @@ Rename this session to "Timeout cleanup", then move it to the new worktree.
 
 ### Worktrees
 
-The `opencode` Code Mode namespace manages worktrees for the session's project:
+The `redcode` Code Mode namespace manages worktrees for the session's project:
 
 - `worktree_create` creates a worktree from a `name` and returns its
   `directory`. The project's worktree configuration selects the destination and

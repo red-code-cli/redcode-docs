@@ -21,10 +21,10 @@ import { Effect } from "effect"
 const program = Effect.scoped(
   Effect.gen(function* () {
     const opencode = yield* Redcode.create()
-    const session = yield* opencode.sessions.create({
+    const session = yield* redcode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
-    yield* opencode.sessions.prompt({
+    yield* redcode.sessions.prompt({
       sessionID: session.id,
       text: "Review the current changes",
     })
@@ -40,7 +40,7 @@ The embedded host uses the same schema values, declared errors, request options,
 
 ```ts
 const info = yield* opencode.server.info()
-const sessions = yield* opencode.sessions.list()
+const sessions = yield* redcode.sessions.list()
 ```
 
 ## Stream events
