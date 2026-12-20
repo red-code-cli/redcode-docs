@@ -63,7 +63,7 @@ redcode service set password "a-long-secret"
 redcode service set cors https://app.example.com,https://other.example.com
 
 # Pass an environment variable to the server process
-redcode service set env OPENCODE_LOG_LEVEL DEBUG
+redcode service set env REDCODE_LOG_LEVEL DEBUG
 ```
 
 Changing a setting stops the background server. Start it again to apply the new configuration:

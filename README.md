@@ -1,6 +1,6 @@
 # RedCode Docs
 
-Official documentation for **RedCode CLI** (`redcode`, `v2.5.0`) — a terminal and web coding agent for Linux ARM64 (`glibc` and `musl`).
+Official documentation for **RedCode CLI** (`redcode`, `v2.5.1`) — a terminal and web coding agent for Linux ARM64 (`glibc` and `musl`).
 
 | Setting | Default |
 | --- | --- |
@@ -84,7 +84,7 @@ On Alpine / `musl`, install `libstdc++` first (`apk add --no-cache libstdc++`). 
 
 - [Agents](docs/agents.md) — 14 visible built-in agents (`chat` default, `build`, `plan`, and 11 subagents), 3 hidden internal agents, and custom agents
 - [Tools](docs/tools.md) — built-in file, shell, web, image, interaction, browser, and engineering tools
-- [Skills](docs/skills.md) — 16 built-in skills, custom `SKILL.md` discovery, `metadata.opencode/autoinvoke`, and experimental MCP Skills
+- [Skills](docs/skills.md) — 16 built-in skills, custom `SKILL.md` discovery, `metadata.redcode/autoinvoke`, and experimental MCP Skills
 - [Web Search](docs/websearch.md) — search providers, failover, permissions, and disabling
 
 ### Integrations

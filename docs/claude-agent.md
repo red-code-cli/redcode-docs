@@ -22,10 +22,10 @@ as `claude-agent/opus#high`.
 
 You can also connect from the CLI with `auth login claude-agent`.
 
-RedCode finds `claude` on your `PATH`. To use another copy, set `OPENCODE_CLAUDE_PATH` on the server.
+RedCode finds `claude` on your `PATH`. To use another copy, set `REDCODE_CLAUDE_PATH` on the server.
 
 ```bash
-redcode service set env OPENCODE_CLAUDE_PATH /opt/claude/bin/claude
+redcode service set env REDCODE_CLAUDE_PATH /opt/claude/bin/claude
 ```
 
 ## How it works
@@ -175,6 +175,6 @@ See [Web search](https://raw.githubusercontent.com/red-code-cli/redcode-docs/mai
 
 | Error or symptom | Check |
 | --- | --- |
-| `Claude Code is not installed` | Install Claude Code, or set `OPENCODE_CLAUDE_PATH` to its path. |
+| `Claude Code is not installed` | Install Claude Code, or set `REDCODE_CLAUDE_PATH` to its path. |
 | `Claude Code is not logged in` | Run `claude auth login`, then connect Claude Agent again. With `configDir`, run the command the error shows for that folder. |
 | `Claude Code ... is too old` | Run `claude update`. |

@@ -27,7 +27,7 @@ Use consistent names across all pages:
 | Default Web UI port | `4444` |
 | Default workspace | `~/redcode-workspace` (`REDCODE_WORKSPACE_DIR`) |
 
-Keep runtime-required package/namespace names exact where the CLI binary requires them (for example `@opencode/client`, `metadata.opencode/autoinvoke`, and the `opencode` / `opencode.session` Code Mode namespaces). Editor schemas are hosted directly at `https://redcode-docs.netlify.app/schema/`.
+Keep runtime-required package/namespace names exact where the CLI binary requires them (for example `@opencode/client`, `metadata.redcode/autoinvoke`, and the `opencode` / `opencode.session` Code Mode namespaces). Editor schemas are hosted directly at `https://redcode-docs.netlify.app/schema/`.
 
 ## Writing rules
 

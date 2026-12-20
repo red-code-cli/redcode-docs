@@ -766,7 +766,7 @@ def build() -> None:
   <header class="topbar">
     <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation">Menu</button>
     <a class="brand" href="/"><span class="brand-mark">RC</span>RedCode Docs</a>
-    <span class="version-pill">v2.5.0</span>
+    <span class="version-pill">v2.5.1</span>
     <div class="search-wrap">
       <input class="search-input" id="search-input" type="search" placeholder="Search docs (Ctrl+K)" autocomplete="off" aria-label="Search documentation">
       <div class="search-results" id="search-results"></div>

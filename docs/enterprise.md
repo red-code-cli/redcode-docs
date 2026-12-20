@@ -46,7 +46,7 @@ A Console workspace can also offer free models. To block them:
 
 - In your own workspace, turn off **Free models** on the Console's Models tab. See
   RedCode models.
-- To hide free models in every account, set `OPENCODE_DISABLE_FREE_MODELS=1` on the RedCode service. See
+- To hide free models in every account, set `REDCODE_DISABLE_FREE_MODELS=1` on the RedCode service. See
   [free models](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/models.md#free-models).
 
 ## Require your Console workspace

@@ -60,16 +60,16 @@ See [Config](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/do
 
 ## Free models
 
-Set `OPENCODE_DISABLE_FREE_MODELS=1` (or `true`) on the server process to hide free models:
+Set `REDCODE_DISABLE_FREE_MODELS=1` (or `true`) on the server process to hide free models:
 
 ```bash
-OPENCODE_DISABLE_FREE_MODELS=1 redcode serve
+REDCODE_DISABLE_FREE_MODELS=1 redcode serve
 ```
 
 For the shared background server:
 
 ```bash
-redcode service set env OPENCODE_DISABLE_FREE_MODELS 1
+redcode service set env REDCODE_DISABLE_FREE_MODELS 1
 ```
 
 Free means an `redcode` or `opencode-go` model with no input price. These models disappear from the catalog and defaults;

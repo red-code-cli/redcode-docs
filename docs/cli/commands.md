@@ -488,7 +488,7 @@ $ redcode service set cors https://app.example.com
 Pass an environment variable to the server process.
 
 ```bash
-$ redcode service set env OPENCODE_LOG_LEVEL DEBUG
+$ redcode service set env REDCODE_LOG_LEVEL DEBUG
 ```
 
 Reset a setting to its default.
