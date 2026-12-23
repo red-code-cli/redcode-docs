@@ -1,121 +1,44 @@
 # RedCode Documentation
 
-> Official documentation for using, configuring, and extending RedCode CLI (`redcode`, v2.5.4, Linux ARM64 glibc/musl, default port `4444`, default primary agent `chat`, default workspace `~/redcode-workspace`, config at `~/.config/redcode/redcode.json(c)` and `.redcode/`, database at `~/.local/share/redcode/redcode.db`).
+> Official documentation for RedCode CLI (`redcode`, v2.6.0, developed by Roshan Hacker, Linux ARM64 glibc/musl, default port `4444`, default primary agent `chat`, default workspace `~/redcode-workspace`, config at `~/.config/redcode/redcode.json(c)` and `.redcode/`, database at `~/.local/share/redcode/redcode.db`).
 
 - Website: https://redcode-docs.netlify.app/
-- Full core corpus (`llms-full.txt`): https://redcode-docs.netlify.app/llms-full.txt
-- Sitemap: https://redcode-docs.netlify.app/sitemap.xml
-- Releases: https://github.com/red-code-cli/redcodecli/releases/latest
-- JSON Schemas: https://redcode-docs.netlify.app/schema/config.json | https://redcode-docs.netlify.app/schema/cli.json | https://redcode-docs.netlify.app/schema/desktop-theme.json
+- Full Docs: https://redcode-docs.netlify.app/llms-full.txt
+- Changelog: https://redcode-docs.netlify.app/changelog/
+- Source & Releases: https://github.com/red-code-cli/redcodecli
 
 ## Getting Started
+- [Introduction](https://redcode-docs.netlify.app/)
+- [Quickstart](https://redcode-docs.netlify.app/quickstart/)
+- [Platform Support](https://redcode-docs.netlify.app/platforms/)
+- [Changelog](https://redcode-docs.netlify.app/changelog/)
 
-- [Introduction](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/index.md)
-- [Quickstart](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/quickstart.md)
-- [Platform support](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/platforms.md)
-- [Migrate from V1](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/migrate-v1.md)
+## Core Concepts
+- [Configuration](https://redcode-docs.netlify.app/config/)
+- [Workspaces](https://redcode-docs.netlify.app/workspaces/)
+- [Server](https://redcode-docs.netlify.app/server/)
+- [Agents & Modes](https://redcode-docs.netlify.app/agents/)
+- [Tools & Code Mode](https://redcode-docs.netlify.app/tools/)
+- [Skills](https://redcode-docs.netlify.app/skills/)
+- [Slash Commands](https://redcode-docs.netlify.app/commands/)
+- [Persistent Mode](https://redcode-docs.netlify.app/persistent/)
+- [Permissions](https://redcode-docs.netlify.app/permissions/)
 
-## Configuration
+## Providers, CLI & Interfaces
+- [Providers & Gateway Discovery](https://redcode-docs.netlify.app/providers/)
+- [Models & Prompt Adapters](https://redcode-docs.netlify.app/models/)
+- [MCP Servers](https://redcode-docs.netlify.app/mcp-servers/)
+- [Plugins](https://redcode-docs.netlify.app/plugins/)
+- [CLI Overview](https://redcode-docs.netlify.app/cli/)
+- [CLI Settings](https://redcode-docs.netlify.app/cli/config/)
+- [Keybinds](https://redcode-docs.netlify.app/cli/keybinds/)
+- [Terminal UI (TUI)](https://redcode-docs.netlify.app/cli/tui/)
+- [Web UI](https://redcode-docs.netlify.app/cli/web/)
 
-- [Config](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/config.md)
-- [Workspaces](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/workspaces.md)
-- [Permissions](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/permissions.md)
-- [Providers](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/providers.md)
-- [Models](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/models.md)
-- [Instructions](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/instructions.md)
-- [References](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/references.md)
-- [Network](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/network.md)
-- [Policies](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/policies.md)
-- [Enterprise](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/enterprise.md)
-- [Themes](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/themes.md)
-- [Formatters](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/formatters.md)
-- [Snapshots](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/snapshots.md)
-- [Warming](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/warming.md)
-- [Compaction](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/compaction.md)
+## Build & Extend
+- [Server Plugins & Registry](https://redcode-docs.netlify.app/build/plugins/server/)
+- [HTTP API](https://redcode-docs.netlify.app/build/api/)
 
-## Using RedCode
-
-- [CLI intro](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/cli/index.md)
-- [CLI commands](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/cli/commands.md)
-- [TUI](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/cli/tui.md)
-- [Web UI](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/cli/web.md)
-- [CLI settings](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/cli/config.md)
-- [Keybinds](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/cli/keybinds.md)
-- [CLI plugins](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/cli/plugins.md)
-- [CLI providers](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/cli/providers.md)
-- [CLI theme](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/cli/theme.md)
-- [ACP](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/cli/acp.md)
-- [Commands](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/commands.md)
-- [Attachments](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/attachments.md)
-
-## Agents, Tools, and Skills
-
-- [Agents](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/agents.md)
-- [Tools](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/tools.md)
-- [Skills](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/skills.md)
-- [Web search](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/websearch.md)
-
-## Integrations
-
-- [MCP servers](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/mcp-servers.md)
-- [Plugins](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/plugins.md)
-- [Claude Agent](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/claude-agent.md)
-
-## Build & SDK
-
-- [Build on RedCode](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/index.md)
-- [JavaScript client](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/client/index.md)
-- [Effect client](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/client/effect.md)
-- [SDK overview](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/sdk/index.md)
-- [Effect SDK](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/sdk/effect.md)
-- [Cloudflare](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/sdk/cloudflare.md)
-- [Building plugins](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/index.md)
-- [Server plugins](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/server.md)
-- [Building TUI plugins](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/cli.md)
-- [GUI plugins](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/gui/index.md)
-- [Effect plugins](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/effect.md)
-- [Effect plugin RPC](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/effect/rpc.md)
-- [Plugin RPC](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/rpc.md)
-- [Migrate plugins from V1](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/build/plugins/migrate-v1.md)
-
-## Troubleshooting & Resources
-
-- [Troubleshooting](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/troubleshooting.md)
-- [Contributing](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/CONTRIBUTING.md)
-
-## HTTP API Reference
-
-- [API: api](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api.md)
-- [API: api/agent](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/agent.md)
-- [API: api/automation](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/automation.md)
-- [API: api/blob](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/blob.md)
-- [API: api/command](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/command.md)
-- [API: api/form](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/form.md)
-- [API: api/generate](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/generate.md)
-- [API: api/info](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/info.md)
-- [API: api/location](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/location.md)
-- [API: api/model](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/model.md)
-- [API: api/permission](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/permission.md)
-- [API: api/project](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/project.md)
-- [API: api/provider](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/provider.md)
-- [API: api/session/active](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/active.md)
-- [API: api/session/agent](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/agent.md)
-- [API: api/session/command](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/command.md)
-- [API: api/session/compact](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/compact.md)
-- [API: api/session/context](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/context.md)
-- [API: api/session/diff](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/diff.md)
-- [API: api/session/fork](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/fork.md)
-- [API: api/session/form](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/form.md)
-- [API: api/session/generate](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/generate.md)
-- [API: api/session/inbox](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/inbox.md)
-- [API: api/session/index](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/index.md)
-- [API: api/session/interrupt](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/interrupt.md)
-- [API: api/session/message](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/message.md)
-- [API: api/session/model](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/model.md)
-- [API: api/session/permission](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/permission.md)
-- [API: api/session/prompt](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/prompt.md)
-- [API: api/session/synthetic](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/synthetic.md)
-- [API: api/session/wait](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/session/wait.md)
-- [API: api/skill](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/skill.md)
-- [API: api/vcs](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/vcs.md)
-- [API: api/worktree](https://raw.githubusercontent.com/red-code-cli/redcode-docs/main/docs/api/worktree.md)
+## Operations
+- [Web Search](https://redcode-docs.netlify.app/websearch/)
+- [Troubleshooting](https://redcode-docs.netlify.app/troubleshooting/)
