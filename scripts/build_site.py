@@ -877,7 +877,6 @@ def build() -> None:
     </div>
     <a class="top-link" href="/llms.txt">llms.txt</a>
     <a class="top-link" href="{REPO_URL}/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
-    <a class="top-link" href="{DOCS_REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
     <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
   </header>
   <div class="layout">
@@ -890,8 +889,8 @@ def build() -> None:
         {html_body}
       </article>
       <footer class="page-footer">
-        <span>RedCode CLI documentation · v{REDCODE_VERSION}</span>
-        <span><a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <a href="{edit_url}" target="_blank" rel="noopener noreferrer">View source</a></span>
+        <span>RedCode CLI documentation · v{REDCODE_VERSION} · Proprietary software, © Roshan Hacker. All rights reserved.</span>
+        <span><a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <a href="/changelog/">Changelog</a></span>
       </footer>
     </main>
     {toc_block}

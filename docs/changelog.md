@@ -14,6 +14,8 @@ Official release history for **RedCode CLI** (developed by **Roshan Hacker**). R
   - `CodeModeRepl` (`redcode.repl`) — bounded per-session JSON key-value store (`set`, `get`, `delete`, `keys`, `summary`, `clear`; 64 keys / 256 KiB per key / 2 MiB per session).
   - `GatewayDiscoveryPlugin` (`redcode.provider.gateway-discovery`) — auto-discovers models from configured OpenAI-compatible gateways (`discovery: true` + `baseURL` `/models`).
 - **Additional `v2.6.x` Ports:** `classify` tool, `cross-session` (`redcode.session.create` & `redcode.session.prompt`), and default `subagent_depth` raised from `1` to `2`.
+- **RedCode Update, Restart & npm Animations:** Replaced upstream favicon/notification PNGs with the RedCode `[RC]` crimson icon, added a RedCode animated restart/reconnect screen (`◆ REDCODE`) and update dialog, added `npm` uninstall progress animation (`preuninstall`), and upgraded `npm/redcode-cli` to `v2.6.0`.
+- **Proprietary Licensing & Security Docs:** Removed open-source/MIT claims across package metadata and documentation (`UNLICENSED`, all rights reserved, © Roshan Hacker) and tightened security guidance.
 - **Clean Docs Rebuild:** Removed stub/unused pages and synced every doc strictly to verified `v2.6.0` functionality.
 
 ## v2.5.4

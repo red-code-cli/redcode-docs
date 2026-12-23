@@ -5,7 +5,8 @@
 - Website: https://redcode-docs.netlify.app/
 - Full Docs: https://redcode-docs.netlify.app/llms-full.txt
 - Changelog: https://redcode-docs.netlify.app/changelog/
-- Source & Releases: https://github.com/red-code-cli/redcodecli
+- Releases: https://github.com/red-code-cli/redcodecli/releases/latest
+- License: Proprietary software (not open-source). All rights reserved. © Roshan Hacker.
 
 ## Getting Started
 - [Introduction](https://redcode-docs.netlify.app/)

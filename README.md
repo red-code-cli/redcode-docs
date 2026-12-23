@@ -6,7 +6,8 @@ Official documentation for **RedCode CLI** (`redcode`, `v2.6.0`, developed by **
 - **LLM Index:** <https://redcode-docs.netlify.app/llms.txt>
 - **Full Docs Bundle:** <https://redcode-docs.netlify.app/llms-full.txt>
 - **Changelog:** <https://redcode-docs.netlify.app/changelog/>
-- **Source & Releases:** <https://github.com/red-code-cli/redcodecli>
+- **Releases:** <https://github.com/red-code-cli/redcodecli/releases/latest>
+- **License:** Proprietary software. All rights reserved. © Roshan Hacker.
 
 ## Build Locally
 
