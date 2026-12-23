@@ -1,6 +1,8 @@
 # RedCode Documentation
 
 > Official documentation for RedCode CLI (`redcode`, v2.6.0, developed by Roshan Hacker, Linux ARM64 glibc/musl, default port `4444`, default primary agent `chat`, default workspace `~/redcode-workspace`, config at `~/.config/redcode/redcode.json(c)` and `.redcode/`, database at `~/.local/share/redcode/redcode.db`).
+>
+> RedCode CLI is proprietary, closed-source software. It is not open source.
 
 - Website: https://redcode-docs.netlify.app/
 - Full Docs: https://redcode-docs.netlify.app/llms-full.txt
@@ -9,37 +11,37 @@
 - License: Proprietary software (not open-source). All rights reserved. © Roshan Hacker.
 
 ## Getting Started
-- [Introduction](https://redcode-docs.netlify.app/)
-- [Quickstart](https://redcode-docs.netlify.app/quickstart/)
-- [Platform Support](https://redcode-docs.netlify.app/platforms/)
-- [Changelog](https://redcode-docs.netlify.app/changelog/)
+- [Introduction](https://redcode-docs.netlify.app/): what RedCode CLI is, key defaults, FAQ
+- [Quickstart](https://redcode-docs.netlify.app/quickstart/): install with npm or tarball, update, first run
+- [Platform Support](https://redcode-docs.netlify.app/platforms/): Linux ARM64 glibc and musl builds
+- [Changelog](https://redcode-docs.netlify.app/changelog/): v2.6.0 back to v2.4.18
 
 ## Core Concepts
-- [Configuration](https://redcode-docs.netlify.app/config/)
-- [Workspaces](https://redcode-docs.netlify.app/workspaces/)
-- [Server](https://redcode-docs.netlify.app/server/)
-- [Agents & Modes](https://redcode-docs.netlify.app/agents/)
-- [Tools & Code Mode](https://redcode-docs.netlify.app/tools/)
-- [Skills](https://redcode-docs.netlify.app/skills/)
-- [Slash Commands](https://redcode-docs.netlify.app/commands/)
-- [Persistent Mode](https://redcode-docs.netlify.app/persistent/)
-- [Permissions](https://redcode-docs.netlify.app/permissions/)
+- [Configuration](https://redcode-docs.netlify.app/config/): config locations, keys, environment variables
+- [Workspaces](https://redcode-docs.netlify.app/workspaces/): workspace boundary and worktrees
+- [Server](https://redcode-docs.netlify.app/server/): background service on port 4444, auth, isolated mode
+- [Agents & Modes](https://redcode-docs.netlify.app/agents/): chat, plan, build, subagents, nesting depth
+- [Tools](https://redcode-docs.netlify.app/tools/): core tools, v2.6.0 additions, code intelligence suites
+- [Skills](https://redcode-docs.netlify.app/skills/): the redcode skill, custom and plugin skills
+- [Slash Commands](https://redcode-docs.netlify.app/commands/): session control and engineering workflows
+- [Persistent Mode](https://redcode-docs.netlify.app/persistent/): keep working until the goal is verified
+- [Permissions](https://redcode-docs.netlify.app/permissions/): security defaults and credential handling
 
 ## Providers, CLI & Interfaces
-- [Providers & Gateway Discovery](https://redcode-docs.netlify.app/providers/)
-- [Models & Prompt Adapters](https://redcode-docs.netlify.app/models/)
-- [MCP Servers](https://redcode-docs.netlify.app/mcp-servers/)
-- [Plugins](https://redcode-docs.netlify.app/plugins/)
-- [CLI Overview](https://redcode-docs.netlify.app/cli/)
-- [CLI Settings](https://redcode-docs.netlify.app/cli/config/)
-- [Keybinds](https://redcode-docs.netlify.app/cli/keybinds/)
-- [Terminal UI (TUI)](https://redcode-docs.netlify.app/cli/tui/)
-- [Web UI](https://redcode-docs.netlify.app/cli/web/)
+- [Providers & Gateway Discovery](https://redcode-docs.netlify.app/providers/): supported providers and /models discovery
+- [Models & Prompt Adapters](https://redcode-docs.netlify.app/models/): model references and prompt routing
+- [MCP Servers](https://redcode-docs.netlify.app/mcp-servers/): adding and authenticating MCP servers
+- [Plugins](https://redcode-docs.netlify.app/plugins/): external plugins and reload behaviour
+- [CLI Overview](https://redcode-docs.netlify.app/cli/): the redcode command surface
+- [CLI Settings](https://redcode-docs.netlify.app/cli/config/): cli.json and inline overrides
+- [Keybinds](https://redcode-docs.netlify.app/cli/keybinds/): leader key and binding formats
+- [Terminal UI (TUI)](https://redcode-docs.netlify.app/cli/tui/): Obsidian TUI behaviour
+- [Web UI](https://redcode-docs.netlify.app/cli/web/): embedded Web UI on port 4444
 
 ## Build & Extend
-- [Server Plugins & Registry](https://redcode-docs.netlify.app/build/plugins/server/)
-- [HTTP API](https://redcode-docs.netlify.app/build/api/)
+- [Server Plugins & Registry](https://redcode-docs.netlify.app/build/plugins/server/): redcode-plugins.ts and plugin context APIs
+- [HTTP API](https://redcode-docs.netlify.app/build/api/): REST API and OpenAPI document
 
 ## Operations
-- [Web Search](https://redcode-docs.netlify.app/websearch/)
-- [Troubleshooting](https://redcode-docs.netlify.app/troubleshooting/)
+- [Web Search](https://redcode-docs.netlify.app/websearch/): websearch tool behaviour and trust model
+- [Troubleshooting](https://redcode-docs.netlify.app/troubleshooting/): diagnostic order for common failures
