@@ -1,11 +1,31 @@
 ---
 title: Changelog
-description: Full release history for RedCode CLI, from v2.6.0 back to v2.4.18 — plugin registry, prompt files, cancel, classify, cross-session, repl and gateway discovery.
+description: Full release history for RedCode CLI, from v2.6.1 back to v2.4.18 — Web UI redesign, plugin registry, prompt files, cancel, classify, cross-session, repl and gateway discovery.
 ---
 
 # Changelog
 
 Official release history for **RedCode CLI** (developed by **Roshan Hacker**). RedCode checks this page and [`llms.txt`](/llms.txt) when answering version and feature questions, so it is written to be read by both people and machines.
+
+## v2.6.1
+
+Full responsive Web UI redesign with a two-panel desktop frame, Obsidian dark parity, crimson brand tokens and mobile-first ergonomics.
+
+| Area | Change |
+|---|---|
+| Theme tokens | Crisp alabaster light frame (`#F4F5F7` / `#FFFFFF`), Obsidian dark parity (`#101114` / `#17191D`), RedCode crimson accent (`#C82838` light / `#FF4655` dark) |
+| Desktop shell | Two-panel sidebar and rounded main canvas (`rounded-[16px]`), geometric `[RC]` mark, zero-padded project count pills and bottom workspace card |
+| Welcome view | Centered `max-w-[780px]` lane with floating composer card and four real quick-action chips (`Deep Research`, `Plan Architecture`, `Build & Ship`, `Find Images`) |
+| Mobile & tablet | `44px` mobile top bar with quick new-chat button, slide-up bottom drawer (`82dvh`, `>= 44px` tap targets), bottom-docked safe-area composer |
+| Links & polish | Replaced leftover desktop feedback link with <https://redcode-docs.netlify.app/> and added global `overflow-x: clip` guard |
+
+### Details
+
+- **RedCode crimson theme system** (`theme.css`): replaced legacy blue accent tokens (`#3964feff` / `#5686feff`) with restrained RedCode crimson across light and Obsidian dark themes, plus elevated canvas and composer shadows.
+- **Desktop sidebar and workspace card** (`shell.tsx`, `titlebar.tsx`, `recently-closed-tabs-menu.tsx`, `sidebar-customized.tsx`, `tab-nav.css`, `sidebar-toggle.tsx`): geometric `[RC]` mark, sleek left-aligned navigation actions (`New Chat`, `Search`, `Projects`, `Terminal`, `Automations`), zero-padded count pill badges on project rows, and a pinned RedCode Workspace + Settings card at the bottom.
+- **Redesigned welcome screen** (`new-session/view.tsx`, `new-session/layout.ts`): focused centered hero, floating composer, and four quick-action pills that pre-fill the composer prompt (preserving existing attachments) and restore focus.
+- **Responsive mobile experience** (`titlebar.tsx`, `titlebar.css`, `mobile-drawer.css`, `editor.css`, `index.css`): compact top bar with `[RC]` mark, session title, count badge and new-chat button; rounded slide-up mobile drawer with `>= 44px` targets and safe-area insets; welcome view docks the single `<Composer />` and scrollable quick-action row to the bottom (`env(safe-area-inset-bottom)`).
+- **Patch `#37` compatibility:** `editor.tsx` remains untouched so tap-to-focus, `inputMode="text"` and `rounded-[24px]` continue to work unchanged.
 
 ## v2.6.0
 
