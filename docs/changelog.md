@@ -1,11 +1,29 @@
 ---
 title: Changelog
-description: Full release history for RedCode CLI, from v2.6.1 back to v2.4.18 — Web UI redesign, plugin registry, prompt files, cancel, classify, cross-session, repl and gateway discovery.
+description: Full release history for RedCode CLI, from v2.6.2 back to v2.4.18 — modern composer, Web UI redesign, plugin registry, prompt files, cancel, classify, cross-session, repl and gateway discovery.
 ---
 
 # Changelog
 
 Official release history for **RedCode CLI** (developed by **Roshan Hacker**). RedCode checks this page and [`llms.txt`](/llms.txt) when answering version and feature questions, so it is written to be read by both people and machines.
+
+## v2.6.2
+
+Complete prompt box, mobile touch bar and active-chat surface polish built on top of the `v2.6.1` responsive Web UI redesign.
+
+| Area | Change |
+|---|---|
+| Desktop composer | Dedicated circular `+` attach button, `Tools` pill menu (`/` / `@` / `!`), elevated Obsidian dark card with rim highlight, focus crimson halo, `SHELL` mode banner and `size-9` gradient send button |
+| Mobile touch bar | Replaced the detached rectangular touch bar with a frosted floating pill deck (`+`, `/`, `@`, `!` circular pills + circular gradient send/stop button) |
+| Suggestions popover | Frosted floating `rounded-[20px]` menu with taller rows and crimson-tinted active selection |
+| Welcome & chat surfaces | `[RC]` crimson squircle hero emblem, desktop shortcut hint line, hairline user bubbles, `rounded-[14px]` code/mermaid/bash cards, pill thinking indicator, blurred mobile drawer backdrop and crimson sidebar active bar |
+
+### Details
+
+- **Modern prompt box (`editor.tsx`, `editor.css`):** added quick circular attach button, sleek `Tools` dropdown pill, inline `SHELL` indicator banner, fixed flat dark-mode composer slab (`#1D2026` with inner light rim), added crimson focus ring aura, and upgraded the circular send button (`size-9`, gradient crimson).
+- **Mobile touch bar redesign (`ComposerEditorTouchBar`):** replaced raw boxy rectangle controls with a frosted floating pill deck (`backdrop-blur-xl`), circular `40px` action buttons and a circular gradient crimson send/stop trigger.
+- **Patch `#37` compatibility:** `inputMode="text"`, `tabIndex`, tap-to-focus click delegation and `rounded-[24px]` remain preserved.
+- **Chat and shell polish (`new-session/view.tsx`, `message-part.css`, `markdown.css`, `session-turn.css`, `mobile-drawer.css`, `tab-nav.css`, `index.css`):** added `[RC]` squircle welcome mark, shortcut hint footer, refined user bubbles with crimson hairline, rounded code/mermaid/bash frames, pill thinking indicator, mobile drawer backdrop blur and active sidebar crimson accent bar.
 
 ## v2.6.1
 
